@@ -291,8 +291,8 @@
     },
     "projects": {
       "eyebrow": "Más del estudio",
-      "title": "Diez negocios. <br></br>Diez soluciones distintas.",
-      "description": "Desde hospitalidad y construcción hasta pedidos en línea, retail, inmobiliaria, salud, carpintería y turismo de montaña — descubre cómo puede verse la tecnología a medida.",
+      "title": "Once negocios. <br></br>Once soluciones distintas.",
+      "description": "Desde hospitalidad y construcción hasta pedidos en línea, retail, inmobiliaria, salud, carpintería, turismo de montaña y repostería artesanal — descubre cómo puede verse la tecnología a medida.",
       "viewCta": "Ver Proyecto",
       "demoCta": "Demo en Vivo",
       "allCta": "Explorar Todos los Proyectos",
@@ -305,7 +305,8 @@
         "odontologia-miguel-maya": "Salud · Odontología · Web",
         "dra-lida-uribe-berrio": "Salud · Salud Femenina · Web",
         "as-maderas": "Sitio Web Empresarial · Carpintería",
-        "glamping-el-paraiso": "Turismo y Hospitalidad"
+        "glamping-el-paraiso": "Turismo y Hospitalidad",
+        "cremebrulee": "Gastronomía / Repostería Artesanal"
       },
       "blurbs": {
         "cotinga-hotel-spa": "Un sitio de hospitalidad inmersivo junto con herramientas de operaciones hoteleras — habitaciones, spa, reservas y gestión.",
@@ -316,7 +317,8 @@
         "odontologia-miguel-maya": "Una experiencia web de alta estética dental que combina diseño elegante, presentación de tratamientos, galerías de resultados, reseñas de pacientes y contacto directo por WhatsApp. Desarrollada para ofrecer una navegación profesional, intuitiva y adaptable a cualquier dispositivo.",
         "dra-lida-uribe-berrio": "Un sitio web médico premium y adaptable que combina diseño elegante, navegación intuitiva, presentación profesional y contacto directo para solicitar citas.",
         "as-maderas": "Un sitio web elegante y adaptable para una empresa de carpintería en Medellín, con exhibición de muebles a medida, galería interactiva de proyectos y herramientas de cotización por WhatsApp.",
-        "glamping-el-paraiso": "Un sitio web premium y bilingüe para un refugio de montaña en Caramanta, que combina fotografía inmersiva, exploración turística y contacto directo por WhatsApp."
+        "glamping-el-paraiso": "Un sitio web premium y bilingüe para un refugio de montaña en Caramanta, que combina fotografía inmersiva, exploración turística y contacto directo por WhatsApp.",
+        "cremebrulee": "Una experiencia digital elegante para una marca de repostería artesanal en Medellín. Diseñamos un catálogo visual de creaciones personalizadas, colecciones de temporada y propuestas de talleres, con una identidad sofisticada e integración directa con WhatsApp."
       }
     },
     "solutions": {

@@ -2369,6 +2369,176 @@
         }
       },
       "verifiedSecondaryUrls": []
+    },
+    {
+      "id": "cremebrulee",
+      "prototypeId": "cremebrulee",
+      "displayOrder": 11,
+      "name": {
+        "en": "Crèmebrûlée — Artisan Pastry Website",
+        "es": "Crèmebrûlée — Sitio Web de Repostería Artesanal"
+      },
+      "industry": {
+        "en": "Food & Beverage / Artisan Pastry",
+        "es": "Gastronomía / Repostería Artesanal"
+      },
+      "eyebrow": {
+        "en": "FOOD & BEVERAGE · LIVE WEBSITE",
+        "es": "GASTRONOMÍA · SITIO WEB PUBLICADO"
+      },
+      "shortDescription": {
+        "en": "An elegant digital experience for an artisan pastry brand in Medellín. We created a visually rich showcase of custom desserts, seasonal collections, and workshop concepts, combining refined branding with direct WhatsApp communication.",
+        "es": "Una experiencia digital elegante para una marca de repostería artesanal en Medellín. Diseñamos un catálogo visual de creaciones personalizadas, colecciones de temporada y propuestas de talleres, con una identidad sofisticada e integración directa con WhatsApp."
+      },
+      "detailedDescription": {
+        "en": "Crèmebrûlée is an artisan pastry brand in Medellín led by Yessica Pino. CoreVia designed and developed an elegant digital presence that reflects the creativity, attention to detail, and personal character of the brand — a digital experience as special as every creation. The objective was to translate the brand's delicate visual identity into an intuitive website where visitors could discover custom desserts, explore seasonal collections, learn about the founder, and easily make contact. We built a responsive custom website featuring premium editorial typography; a warm ivory, blush, and burgundy visual identity; product photography with category navigation for personalized cakes, macarons, decorated cookies, and special editions; a seasonal Christmas collection; founder storytelling; pastry workshop and course concepts presented as illustrative proposals (contents and availability not yet confirmed); WhatsApp contact integration; and technical SEO foundations. The design brings together sophisticated typography, warm neutral tones, subtle burgundy accents, and detailed pastry photography to create a refined, welcoming browsing experience. The site is a visual catalog and contact experience — not an ecommerce checkout, payment gateway, or automated order-management platform.",
+        "es": "Crèmebrûlée es una marca de repostería artesanal de Medellín liderada por Yessica Pino. CoreVia diseñó y desarrolló una presencia digital elegante que refleja la creatividad, la atención al detalle y la esencia personal de la marca — una experiencia digital tan especial como cada creación. El objetivo fue trasladar la identidad visual delicada de la marca a un sitio web intuitivo, donde los visitantes pudieran descubrir postres personalizados, explorar colecciones de temporada, conocer a la fundadora y comunicarse fácilmente con el negocio. Creamos un sitio web personalizado y adaptable con tipografía editorial premium; una identidad en tonos marfil, blush y borgoña; fotografía de productos con navegación por categorías para tortas personalizadas, macarons, galletas decoradas y ediciones especiales; una colección navideña de temporada; la historia de la fundadora; propuestas de cursos y talleres de repostería presentadas como conceptos ilustrativos (contenidos y disponibilidad aún no confirmados); integración de contacto por WhatsApp; y bases de SEO técnico. El diseño combina tipografía sofisticada, tonos neutros cálidos, acentos borgoña y fotografía detallada de repostería para crear una experiencia de navegación refinada y acogedora. El sitio es un catálogo visual y canal de contacto — no un checkout de comercio electrónico, pasarela de pagos ni plataforma automatizada de gestión de pedidos."
+      },
+      "caseStudySummary": {
+        "en": "A live artisan pastry website for Crèmebrûlée in Medellín — custom dessert showcase, seasonal collections, founder storytelling, workshop concepts, and WhatsApp contact.",
+        "es": "Sitio web de repostería artesanal para Crèmebrûlée en Medellín — vitrina de creaciones, colecciones de temporada, historia de la fundadora, propuestas de talleres y contacto por WhatsApp."
+      },
+      "categoryTags": [
+        "websites"
+      ],
+      "featureHighlights": [
+        {
+          "en": "UI/UX Design",
+          "es": "Diseño UI/UX"
+        },
+        {
+          "en": "Web Development",
+          "es": "Desarrollo Web"
+        },
+        {
+          "en": "Responsive Design",
+          "es": "Diseño Adaptable"
+        },
+        {
+          "en": "Digital Catalog",
+          "es": "Catálogo Digital"
+        },
+        {
+          "en": "WhatsApp Integration",
+          "es": "Integración WhatsApp"
+        },
+        {
+          "en": "Technical SEO",
+          "es": "SEO Técnico"
+        },
+        {
+          "en": "Next.js · React · TypeScript · Tailwind · Vercel",
+          "es": "Next.js · React · TypeScript · Tailwind · Vercel"
+        }
+      ],
+      "accentColor": "#00AEEF",
+      "coverAssetId": "1.08.54",
+      "coverImage": "/images/portfolio/cremebrulee/cremebrulee-homepage-hero.png",
+      "screenshotGroups": [
+        {
+          "id": "website-experience",
+          "label": {
+            "en": "Website Experience",
+            "es": "Experiencia del sitio"
+          },
+          "screenshotAssetIds": [
+            "1.08.54",
+            "1.09.01",
+            "1.09.07",
+            "1.09.12",
+            "1.09.21"
+          ]
+        }
+      ],
+      "screenshots": [
+        {
+          "assetId": "1.08.54",
+          "exactOriginalFilename": "Screenshot 2026-11-17 at 1.08.54 PM.jpg",
+          "src": "/images/portfolio/cremebrulee/cremebrulee-homepage-hero.png",
+          "groupLabel": {
+            "en": "Website Experience",
+            "es": "Experiencia del sitio"
+          },
+          "alt": {
+            "en": "Crèmebrûlée — elegant homepage and custom cake showcase",
+            "es": "Crèmebrûlée — página principal elegante y exhibición de tortas personalizadas"
+          },
+          "optimizedBasename": "cremebrulee-homepage-hero.png"
+        },
+        {
+          "assetId": "1.09.01",
+          "exactOriginalFilename": "Screenshot 2026-11-17 at 1.09.01 PM.jpg",
+          "src": "/images/portfolio/cremebrulee/cremebrulee-product-creations.png",
+          "groupLabel": {
+            "en": "Website Experience",
+            "es": "Experiencia del sitio"
+          },
+          "alt": {
+            "en": "Crèmebrûlée — artisan creations and seasonal product categories",
+            "es": "Crèmebrûlée — creaciones artesanales y categorías de productos de temporada"
+          },
+          "optimizedBasename": "cremebrulee-product-creations.png"
+        },
+        {
+          "assetId": "1.09.07",
+          "exactOriginalFilename": "Screenshot 2026-11-17 at 1.09.07 PM.jpg",
+          "src": "/images/portfolio/cremebrulee/cremebrulee-founder-yessica-pino.png",
+          "groupLabel": {
+            "en": "Website Experience",
+            "es": "Experiencia del sitio"
+          },
+          "alt": {
+            "en": "Crèmebrûlée — founder storytelling and personalized brand presentation",
+            "es": "Crèmebrûlée — historia de la fundadora y presentación personalizada de la marca"
+          },
+          "optimizedBasename": "cremebrulee-founder-yessica-pino.png"
+        },
+        {
+          "assetId": "1.09.12",
+          "exactOriginalFilename": "Screenshot 2026-11-17 at 1.09.12 PM.jpg",
+          "src": "/images/portfolio/cremebrulee/cremebrulee-workshops-collections.png",
+          "groupLabel": {
+            "en": "Website Experience",
+            "es": "Experiencia del sitio"
+          },
+          "alt": {
+            "en": "Crèmebrûlée — pastry workshop concepts and seasonal collections",
+            "es": "Crèmebrûlée — propuestas de talleres de repostería y colecciones de temporada"
+          },
+          "optimizedBasename": "cremebrulee-workshops-collections.png"
+        },
+        {
+          "assetId": "1.09.21",
+          "exactOriginalFilename": "Screenshot 2026-11-17 at 1.09.21 PM.jpg",
+          "src": "/images/portfolio/cremebrulee/cremebrulee-instagram-footer.png",
+          "groupLabel": {
+            "en": "Website Experience",
+            "es": "Experiencia del sitio"
+          },
+          "alt": {
+            "en": "Crèmebrûlée — Instagram showcase and customer contact information",
+            "es": "Crèmebrûlée — galería de Instagram e información de contacto"
+          },
+          "optimizedBasename": "cremebrulee-instagram-footer.png"
+        }
+      ],
+      "demo": {
+        "url": "https://cremebrulee.vercel.app/",
+        "status": "website-demo",
+        "statusLabel": {
+          "en": "Live Website",
+          "es": "Sitio Web Publicado"
+        },
+        "disclaimer": {
+          "en": "Publicly deployed artisan pastry website · Medellín, Antioquia, Colombia · Next.js, React, TypeScript, Tailwind CSS, WhatsApp contact integration, Vercel · Portfolio presentation of a live deployment; workshops shown as illustrative concepts; not an ecommerce checkout or automated order platform · Not confirmation of a formal paid engagement or endorsement",
+          "es": "Sitio web de repostería artesanal desplegado públicamente · Medellín, Antioquia, Colombia · Next.js, React, TypeScript, Tailwind CSS, integración de contacto por WhatsApp, Vercel · Presentación en portafolio de un despliegue en vivo; talleres mostrados como conceptos ilustrativos; no es un checkout de comercio electrónico ni una plataforma automatizada de pedidos · No confirma un encargo formal pagado ni un respaldo"
+        },
+        "ctaLabel": {
+          "en": "View Live Website",
+          "es": "Ver Sitio Web"
+        }
+      },
+      "verifiedSecondaryUrls": []
     }
   ]
 }

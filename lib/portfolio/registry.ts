@@ -112,18 +112,18 @@ export function assertPortfolioIntegrity(): {
       project.screenshots.some((shot) => shot.assetId === project.coverAssetId)
   ).length;
 
-  if (portfolioProjects.length !== 10) {
+  if (portfolioProjects.length !== 11) {
     throw new Error(
-      `Expected 10 portfolio projects, found ${portfolioProjects.length}`
+      `Expected 11 portfolio projects, found ${portfolioProjects.length}`
     );
   }
-  if (screenshotCount !== 92) {
+  if (screenshotCount !== 97) {
     throw new Error(
-      `Expected 92 portfolio screenshots, found ${screenshotCount}`
+      `Expected 97 portfolio screenshots, found ${screenshotCount}`
     );
   }
-  if (coverCount !== 10) {
-    throw new Error(`Expected 10 cover images, found ${coverCount}`);
+  if (coverCount !== 11) {
+    throw new Error(`Expected 11 cover images, found ${coverCount}`);
   }
 
   return {

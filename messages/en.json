@@ -291,8 +291,8 @@
     },
     "projects": {
       "eyebrow": "More from the studio",
-      "title": "Ten businesses. <br></br>Ten different solutions.",
-      "description": "From hospitality and construction to online ordering, retail, real estate, healthcare, carpentry, and mountain tourism — discover what tailored technology can look like.",
+      "title": "Eleven businesses. <br></br>Eleven different solutions.",
+      "description": "From hospitality and construction to online ordering, retail, real estate, healthcare, carpentry, mountain tourism, and artisan pastry — discover what tailored technology can look like.",
       "viewCta": "View Project",
       "demoCta": "Live Demo",
       "allCta": "Explore All Projects",
@@ -305,7 +305,8 @@
         "odontologia-miguel-maya": "Healthcare · Dental · Web",
         "dra-lida-uribe-berrio": "Healthcare · Women's Health · Web",
         "as-maderas": "Business Website · Carpentry",
-        "glamping-el-paraiso": "Hospitality & Tourism"
+        "glamping-el-paraiso": "Hospitality & Tourism",
+        "cremebrulee": "Food & Beverage / Artisan Pastry"
       },
       "blurbs": {
         "cotinga-hotel-spa": "An immersive hospitality website paired with hotel operations tools — rooms, spa experiences, booking, and management.",
@@ -316,7 +317,8 @@
         "odontologia-miguel-maya": "A sophisticated dental website concept designed to bring together premium visual design, treatment information, before-and-after galleries, patient reviews, and seamless WhatsApp inquiries. Built to deliver a professional, intuitive experience across desktop and mobile devices.",
         "dra-lida-uribe-berrio": "A premium, responsive medical website combining elegant visual design, intuitive navigation, professional storytelling, and seamless appointment inquiries.",
         "as-maderas": "An elegant, responsive website for a Medellín carpentry business, featuring custom furniture showcases, an interactive project gallery, and WhatsApp quotation tools.",
-        "glamping-el-paraiso": "A premium bilingual website for a mountain retreat in Caramanta, combining immersive photography, local destination discovery, and direct WhatsApp inquiries."
+        "glamping-el-paraiso": "A premium bilingual website for a mountain retreat in Caramanta, combining immersive photography, local destination discovery, and direct WhatsApp inquiries.",
+        "cremebrulee": "An elegant digital experience for an artisan pastry brand in Medellín. We created a visually rich showcase of custom desserts, seasonal collections, and workshop concepts, combining refined branding with direct WhatsApp communication."
       }
     },
     "solutions": {

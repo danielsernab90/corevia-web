@@ -1,0 +1,47 @@
+{
+  "projectId": "cremebrulee",
+  "cover": "cremebrulee-homepage-hero.png",
+  "liveUrl": "https://cremebrulee.vercel.app/",
+  "images": [
+    {
+      "file": "cremebrulee-homepage-hero.png",
+      "order": 1,
+      "caption": {
+        "en": "Elegant homepage and custom cake showcase.",
+        "es": "Página principal elegante y exhibición de tortas personalizadas."
+      }
+    },
+    {
+      "file": "cremebrulee-product-creations.png",
+      "order": 2,
+      "caption": {
+        "en": "Artisan creations and seasonal product categories.",
+        "es": "Creaciones artesanales y categorías de productos de temporada."
+      }
+    },
+    {
+      "file": "cremebrulee-founder-yessica-pino.png",
+      "order": 3,
+      "caption": {
+        "en": "Founder storytelling and personalized brand presentation.",
+        "es": "Historia de la fundadora y presentación personalizada de la marca."
+      }
+    },
+    {
+      "file": "cremebrulee-workshops-collections.png",
+      "order": 4,
+      "caption": {
+        "en": "Pastry workshop concepts and seasonal collections.",
+        "es": "Propuestas de talleres de repostería y colecciones de temporada."
+      }
+    },
+    {
+      "file": "cremebrulee-instagram-footer.png",
+      "order": 5,
+      "caption": {
+        "en": "Instagram showcase and customer contact information.",
+        "es": "Galería de Instagram e información de contacto."
+      }
+    }
+  ]
+}

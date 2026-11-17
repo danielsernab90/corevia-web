@@ -189,6 +189,28 @@ export const SHOT_CAPTIONS: Readonly<Record<string, LocalizedText>> = {
     en: "WhatsApp inquiry call to action and branded footer",
     es: "Llamado a consultas por WhatsApp y pie de página de marca",
   },
+
+  // Crèmebrûlée — website walkthrough (timestamp order)
+  "1.08.54": {
+    en: "Elegant homepage and custom cake showcase.",
+    es: "Página principal elegante y exhibición de tortas personalizadas.",
+  },
+  "1.09.01": {
+    en: "Artisan creations and seasonal product categories.",
+    es: "Creaciones artesanales y categorías de productos de temporada.",
+  },
+  "1.09.07": {
+    en: "Founder storytelling and personalized brand presentation.",
+    es: "Historia de la fundadora y presentación personalizada de la marca.",
+  },
+  "1.09.12": {
+    en: "Pastry workshop concepts and seasonal collections.",
+    es: "Propuestas de talleres de repostería y colecciones de temporada.",
+  },
+  "1.09.21": {
+    en: "Instagram showcase and customer contact information.",
+    es: "Galería de Instagram e información de contacto.",
+  },
 };
 
 export function getShotCaption(assetId: string): LocalizedText | undefined {

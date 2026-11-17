@@ -32,6 +32,7 @@ const SECONDARY_PROJECT_IDS = [
   "dra-lida-uribe-berrio",
   "as-maderas",
   "glamping-el-paraiso",
+  "cremebrulee",
 ] as const;
 
 type SecondaryProjectId = (typeof SECONDARY_PROJECT_IDS)[number];
