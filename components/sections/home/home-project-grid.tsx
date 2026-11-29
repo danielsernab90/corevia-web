@@ -23,6 +23,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const SECONDARY_PROJECT_IDS = [
+  "cgs-operations-hub",
   "cotinga-hotel-spa",
   "dixie-remodeling",
   "perritos-gourmet",

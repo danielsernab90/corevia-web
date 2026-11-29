@@ -211,8 +211,44 @@ export const SHOT_CAPTIONS: Readonly<Record<string, LocalizedText>> = {
     en: "Instagram showcase and customer contact information.",
     es: "Galería de Instagram e información de contacto.",
   },
+  // CGS Operations Hub — Platform Screens (title; sentence in SHOT_DESCRIPTIONS)
+  "cgs-1.22.07": {
+    en: "Project Management Workspace",
+    es: "Gestión Integral de Proyectos",
+  },
+  "cgs-1.22.46": {
+    en: "Subcontractor Payment Management",
+    es: "Gestión de Pagos a Subcontratistas",
+  },
+  "cgs-1.23.16": {
+    en: "Purchase Order Management",
+    es: "Gestión de Órdenes de Compra",
+  },
+};
+
+/**
+ * Optional longer sentence shown under a screenshot title in the case page.
+ * Describes the interface view only — not claimed client outcomes.
+ */
+export const SHOT_DESCRIPTIONS: Readonly<Record<string, LocalizedText>> = {
+  "cgs-1.22.07": {
+    en: "Centralized project tracking, operational progress, financial performance, and team coordination.",
+    es: "Seguimiento centralizado de proyectos, avances operativos, desempeño financiero y coordinación de equipos.",
+  },
+  "cgs-1.22.46": {
+    en: "Financial oversight, pending subcontractor payments, and detailed reconciliation.",
+    es: "Control financiero, seguimiento de pagos pendientes y conciliación detallada de subcontratistas.",
+  },
+  "cgs-1.23.16": {
+    en: "Centralized purchase order management, payment tracking, and administrative traceability.",
+    es: "Gestión centralizada de órdenes de compra, seguimiento de pagos y trazabilidad administrativa.",
+  },
 };
 
 export function getShotCaption(assetId: string): LocalizedText | undefined {
   return SHOT_CAPTIONS[assetId];
+}
+
+export function getShotDescription(assetId: string): LocalizedText | undefined {
+  return SHOT_DESCRIPTIONS[assetId];
 }

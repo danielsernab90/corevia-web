@@ -8,6 +8,7 @@ import { Section } from "@/components/layout/section";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { staggerContainer, staggerItem } from "@/lib/motion";
+import { portfolioProjects } from "@/lib/portfolio/registry";
 import { cn } from "@/lib/utils";
 
 export function WorkHero() {
@@ -62,7 +63,7 @@ export function WorkHero() {
             variants={staggerItem}
             className="mt-6 max-w-xl font-sans text-body-lg text-[#b3c7d5]"
           >
-            {t("description")}
+            {t("description", { count: portfolioProjects.length })}
           </motion.p>
           <motion.div
             variants={staggerItem}

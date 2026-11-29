@@ -14,4 +14,9 @@ export {
   portfolioRegistry,
 } from "./registry";
 
-export { getShotCaption, SHOT_CAPTIONS } from "./shot-captions";
+export {
+  getShotCaption,
+  getShotDescription,
+  SHOT_CAPTIONS,
+  SHOT_DESCRIPTIONS,
+} from "./shot-captions";

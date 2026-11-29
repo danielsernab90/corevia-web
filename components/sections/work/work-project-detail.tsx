@@ -14,7 +14,10 @@ import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { localizeText } from "@/lib/portfolio/localize";
 import { getScreenshotGroup } from "@/lib/portfolio/registry";
-import { getShotCaption } from "@/lib/portfolio/shot-captions";
+import {
+  getShotCaption,
+  getShotDescription,
+} from "@/lib/portfolio/shot-captions";
 import type { PortfolioProject } from "@/types/portfolio";
 import { cn } from "@/lib/utils";
 import { requestOpenBooking } from "@/lib/booking-events";
@@ -69,6 +72,8 @@ export function WorkProjectDetail({
 
   const caption = getShotCaption(current.assetId);
   const captionText = caption ? localizeText(caption, locale) : null;
+  const description = getShotDescription(current.assetId);
+  const descriptionText = description ? localizeText(description, locale) : null;
 
   return (
     <article
@@ -87,12 +92,21 @@ export function WorkProjectDetail({
         <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3rem)] tracking-tight">
           {localizeText(project.name, locale)}
         </h2>
+        {project.subtitle ? (
+          <p className="mt-2 font-display text-lg tracking-tight text-[#d7e4ec]">
+            {localizeText(project.subtitle, locale)}
+          </p>
+        ) : null}
         <p className="mt-2 text-sm tracking-[0.08em] text-[#abc1cf] uppercase">
           {localizeText(project.industry, locale)}
         </p>
-        <p className="mt-4 max-w-3xl font-sans text-[15px] leading-relaxed text-[#c0d0d9]">
-          {localizeText(project.detailedDescription, locale)}
-        </p>
+        <div className="mt-4 max-w-3xl space-y-3 font-sans text-[15px] leading-relaxed text-[#c0d0d9]">
+          {localizeText(project.detailedDescription, locale)
+            .split("\n\n")
+            .map((paragraph) => (
+              <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+            ))}
+        </div>
 
         <div className="mt-6 flex flex-wrap gap-2">
           <a
@@ -240,6 +254,11 @@ export function WorkProjectDetail({
               })}
             </p>
           ) : null}
+          {descriptionText ? (
+            <p className="mt-3 font-sans text-sm leading-relaxed text-foreground/85">
+              {descriptionText}
+            </p>
+          ) : null}
           <p className="mt-4 font-sans text-sm leading-relaxed text-muted-foreground">
             {t("galleryHelp")}
           </p>
@@ -296,6 +315,38 @@ export function WorkProjectDetail({
           ) : null}
         </aside>
       </div>
+
+      {project.capabilities && project.capabilities.length > 0 ? (
+        <section
+          aria-labelledby={`${project.id}-capabilities`}
+          className="border-t border-border px-6 py-7 md:px-8 md:py-8"
+        >
+          <h3
+            id={`${project.id}-capabilities`}
+            className="font-display text-[1.4rem] tracking-tight text-foreground"
+          >
+            {t("capabilitiesLabel")}
+          </h3>
+          <ul className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+            {project.capabilities.map((capability) => (
+              <li key={capability.title.en} className="flex items-start gap-3">
+                <span
+                  aria-hidden
+                  className="mt-2 size-1.5 shrink-0 rounded-full bg-primary"
+                />
+                <div>
+                  <p className="text-sm font-semibold text-foreground">
+                    {localizeText(capability.title, locale)}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    {localizeText(capability.description, locale)}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <WorkLightbox
         open={lightboxOpen}

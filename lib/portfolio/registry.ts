@@ -97,6 +97,11 @@ export function getHomepageSecondaryProjects(): readonly PortfolioProject[] {
   );
 }
 
+/**
+ * Structural integrity checks. Totals are derived from the registry itself so
+ * adding a project never requires editing a hardcoded count — per-project
+ * screenshot counts are pinned in scripts/validate-portfolio-assets.mjs.
+ */
 export function assertPortfolioIntegrity(): {
   projectCount: number;
   screenshotCount: number;
@@ -112,19 +117,37 @@ export function assertPortfolioIntegrity(): {
       project.screenshots.some((shot) => shot.assetId === project.coverAssetId)
   ).length;
 
-  if (portfolioProjects.length !== 11) {
+  if (portfolioProjects.length === 0) {
+    throw new Error("Portfolio registry is empty");
+  }
+  if (coverCount !== portfolioProjects.length) {
     throw new Error(
-      `Expected 11 portfolio projects, found ${portfolioProjects.length}`
+      `Expected every project to have a cover image (${coverCount}/${portfolioProjects.length})`
     );
   }
-  if (screenshotCount !== 97) {
-    throw new Error(
-      `Expected 97 portfolio screenshots, found ${screenshotCount}`
-    );
+
+  const ids = new Set(portfolioProjects.map((project) => project.id));
+  if (ids.size !== portfolioProjects.length) {
+    throw new Error("Duplicate portfolio project ids");
   }
-  if (coverCount !== 11) {
-    throw new Error(`Expected 11 cover images, found ${coverCount}`);
+
+  const assetIds = portfolioProjects.flatMap((project) =>
+    project.screenshots.map((shot) => shot.assetId)
+  );
+  if (new Set(assetIds).size !== assetIds.length) {
+    throw new Error("Duplicate portfolio screenshot asset ids");
   }
+
+  const orders = portfolioProjects
+    .map((project) => project.displayOrder)
+    .sort((a, b) => a - b);
+  orders.forEach((order, index) => {
+    if (order !== index + 1) {
+      throw new Error(
+        `Portfolio displayOrder must be unique and contiguous from 1 (found ${orders.join(",")})`
+      );
+    }
+  });
 
   return {
     projectCount: portfolioProjects.length,

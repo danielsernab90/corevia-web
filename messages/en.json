@@ -291,12 +291,13 @@
     },
     "projects": {
       "eyebrow": "More from the studio",
-      "title": "Eleven businesses. <br></br>Eleven different solutions.",
-      "description": "From hospitality and construction to online ordering, retail, real estate, healthcare, carpentry, mountain tourism, and artisan pastry — discover what tailored technology can look like.",
+      "title": "Twelve businesses. <br></br>Twelve different solutions.",
+      "description": "From hospitality and construction to business operations, online ordering, retail, real estate, healthcare, carpentry, mountain tourism, and artisan pastry — discover what tailored technology can look like.",
       "viewCta": "View Project",
       "demoCta": "Live Demo",
       "allCta": "Explore All Projects",
       "categories": {
+        "cgs-operations-hub": "Business Software · Construction",
         "cotinga-hotel-spa": "Hospitality · Software + Web",
         "dixie-remodeling": "Home Services · Web Design",
         "perritos-gourmet": "Food Service · Ordering",
@@ -309,6 +310,7 @@
         "cremebrulee": "Food & Beverage / Artisan Pastry"
       },
       "blurbs": {
+        "cgs-operations-hub": "A custom operations platform for a construction company — project management, finance, workforce, purchase orders, and logistics in one environment.",
         "cotinga-hotel-spa": "An immersive hospitality website paired with hotel operations tools — rooms, spa experiences, booking, and management.",
         "dixie-remodeling": "A bilingual remodeling website with cinematic storytelling, project galleries, and estimate requests.",
         "perritos-gourmet": "A customer ordering journey from menu to checkout, with restaurant order-management tools.",
@@ -862,12 +864,12 @@
   "Work": {
     "meta": {
       "title": "Our Work",
-      "description": "Explore five CoreVia design and software demonstrations across construction, hospitality, home services, restaurants, and retail — with real interface screenshots and live demos."
+      "description": "Explore {count} CoreVia design and software demonstrations across construction, hospitality, home services, restaurants, and retail — with real interface screenshots and live demos."
     },
     "hero": {
       "eyebrow": "Our Work · The CoreVia Portfolio",
       "title": "Real ideas.<br></br><accent>Distinctive digital experiences.</accent>",
-      "description": "Explore five design and software projects across construction, hospitality, home services, restaurants, and retail. Each project includes real interface screenshots and a direct demo.",
+      "description": "Explore {count} design and software projects across construction, hospitality, home services, restaurants, and retail. Each project includes real interface screenshots and a direct demo.",
       "primaryCta": "Browse Projects",
       "secondaryCta": "Back to Home"
     },
@@ -980,6 +982,7 @@
       "expandImage": "Open screenshot full screen",
       "expandHint": "Click to expand",
       "screenshotCounter": "Screenshot {current} / {total}",
+      "capabilitiesLabel": "Platform capabilities",
       "galleryHelp": "Explore the product interface as captured in the original screenshots. Expand any image for a closer look, or move between views below.",
       "previous": "Previous",
       "next": "Next",

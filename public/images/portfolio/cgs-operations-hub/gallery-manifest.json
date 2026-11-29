@@ -1,0 +1,31 @@
+{
+  "projectId": "cgs-operations-hub",
+  "cover": "cgs-operations-project-management.webp",
+  "liveUrl": "https://cgs-operations.vercel.app",
+  "images": [
+    {
+      "file": "cgs-operations-project-management.webp",
+      "order": 1,
+      "caption": {
+        "en": "Centralized project tracking, operational progress, financial performance, and team coordination.",
+        "es": "Seguimiento centralizado de proyectos, avances operativos, desempeño financiero y coordinación de equipos."
+      }
+    },
+    {
+      "file": "cgs-operations-subcontractor-payments.webp",
+      "order": 2,
+      "caption": {
+        "en": "Financial oversight, pending subcontractor payments, and detailed reconciliation.",
+        "es": "Control financiero, seguimiento de pagos pendientes y conciliación detallada de subcontratistas."
+      }
+    },
+    {
+      "file": "cgs-operations-purchase-orders.webp",
+      "order": 3,
+      "caption": {
+        "en": "Centralized purchase order management, payment tracking, and administrative traceability.",
+        "es": "Gestión centralizada de órdenes de compra, seguimiento de pagos y trazabilidad administrativa."
+      }
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import { WorkExperience } from "@/components/sections/work/work-experience";
 import { routing } from "@/i18n/routing";
+import { portfolioProjects } from "@/lib/portfolio/registry";
 import { getLocaleAlternates, getShareOpenGraph, getSiteUrl } from "@/lib/site";
 
 type WorkPageProps = {
@@ -24,7 +25,7 @@ export async function generateMetadata({
   });
 
   const title = t("title");
-  const description = t("description");
+  const description = t("description", { count: portfolioProjects.length });
 
   return {
     title,

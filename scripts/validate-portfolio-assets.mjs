@@ -31,14 +31,22 @@ const expectedCounts = {
   "as-maderas": 7,
   "glamping-el-paraiso": 4,
   "cremebrulee": 5,
+  "cgs-operations-hub": 3,
 };
+const expectedProjectTotal = Object.keys(expectedCounts).length;
+const expectedScreenshotTotal = Object.values(expectedCounts).reduce(
+  (sum, count) => sum + count,
+  0
+);
 
 const errors = [];
 const seenAssetIds = new Set();
 const seenOriginals = new Set();
 
-if (registry.projects.length !== 11) {
-  errors.push(`Expected 11 projects, got ${registry.projects.length}`);
+if (registry.projects.length !== expectedProjectTotal) {
+  errors.push(
+    `Expected ${expectedProjectTotal} projects, got ${registry.projects.length}`
+  );
 }
 
 if (manifest.length !== 60) {
@@ -94,8 +102,104 @@ for (const project of registry.projects) {
   }
 }
 
-if (screenshotTotal !== 97) {
-  errors.push(`Expected 97 registry screenshots, got ${screenshotTotal}`);
+if (screenshotTotal !== expectedScreenshotTotal) {
+  errors.push(
+    `Expected ${expectedScreenshotTotal} registry screenshots, got ${screenshotTotal}`
+  );
+}
+
+// --- Ordering: unique + contiguous displayOrder; Summit & Stone stays flagship.
+const orders = registry.projects
+  .map((project) => project.displayOrder)
+  .sort((a, b) => a - b);
+orders.forEach((order, index) => {
+  if (order !== index + 1) {
+    errors.push(`displayOrder must be unique and contiguous (got ${orders})`);
+  }
+});
+const byOrder = (n) => registry.projects.find((p) => p.displayOrder === n);
+if (byOrder(1)?.id !== "summit-and-stone") {
+  errors.push("Summit & Stone must remain the flagship (displayOrder 1)");
+}
+
+// --- Bilingual completeness for every project.
+const bilingual = (value) =>
+  value && typeof value.en === "string" && value.en.trim() && typeof value.es === "string" && value.es.trim();
+for (const project of registry.projects) {
+  for (const key of ["name", "industry", "eyebrow", "shortDescription", "detailedDescription", "caseStudySummary"]) {
+    if (!bilingual(project[key])) errors.push(`${project.id}: ${key} missing en/es`);
+  }
+  for (const feature of project.featureHighlights) {
+    if (!bilingual(feature)) errors.push(`${project.id}: featureHighlight missing en/es`);
+  }
+  for (const shot of project.screenshots) {
+    if (!bilingual(shot.alt)) errors.push(`${project.id}/${shot.assetId}: alt missing en/es`);
+  }
+}
+
+// --- CGS Operations Hub registration.
+const cgs = registry.projects.find((p) => p.id === "cgs-operations-hub");
+if (!cgs) {
+  errors.push("cgs-operations-hub is not registered");
+} else {
+  if (cgs.displayOrder !== 2) errors.push("cgs-operations-hub must be displayOrder 2");
+  if (JSON.stringify(cgs.categoryTags) !== JSON.stringify(["software"])) {
+    errors.push("cgs-operations-hub must be tagged software only");
+  }
+  if (cgs.demo.url !== "https://cgs-operations.vercel.app") {
+    errors.push(`cgs-operations-hub demo URL is ${cgs.demo.url}`);
+  }
+  if (cgs.name.en !== "CGS Operations Hub" || cgs.name.es !== "CGS Operations Hub") {
+    errors.push("cgs-operations-hub name must be identical in EN and ES");
+  }
+  if (!cgs.capabilities || cgs.capabilities.length !== 10) {
+    errors.push("cgs-operations-hub must list 10 capabilities");
+  } else {
+    for (const capability of cgs.capabilities) {
+      if (!bilingual(capability.title) || !bilingual(capability.description)) {
+        errors.push("cgs-operations-hub capability missing en/es");
+      }
+    }
+  }
+  if (!/QuickBooks/.test(cgs.demo.disclaimer.en) || !/QuickBooks/.test(cgs.demo.disclaimer.es)) {
+    errors.push("cgs-operations-hub demo disclaimer must state the QuickBooks limitation");
+  }
+  const claimText = JSON.stringify(cgs).replace(/"src":"[^"]*"/g, "");
+  for (const pattern of [/\d+\s?%/, /\bsav(e|ed|es|ings)\b/i, /ahorr/i, /\bcertif/i]) {
+    // The only percentages allowed would be inside screenshots, never in copy.
+    if (pattern.test(claimText)) errors.push(`cgs-operations-hub copy matches unsupported-claim pattern ${pattern}`);
+  }
+
+  const captions = readFileSync(join(root, "lib/portfolio/shot-captions.ts"), "utf8");
+  for (const shot of cgs.screenshots) {
+    const key = `"${shot.assetId}"`;
+    if (captions.split(key).length - 1 < 2) {
+      errors.push(`${shot.assetId}: missing title and description in shot-captions.ts`);
+    }
+  }
+  const grid = readFileSync(join(root, "components/sections/home/home-project-grid.tsx"), "utf8");
+  if (!grid.includes(`"${cgs.id}"`)) errors.push("cgs-operations-hub missing from home grid");
+  for (const locale of ["en", "es"]) {
+    const messages = JSON.parse(readFileSync(join(root, `messages/${locale}.json`), "utf8"));
+    const home = messages.Home.projects;
+    if (!home.categories[cgs.id] || !home.blurbs[cgs.id]) {
+      errors.push(`${locale}: Home.projects category/blurb missing for ${cgs.id}`);
+    }
+  }
+}
+
+// --- Work hero/meta counts must be derived, never hardcoded.
+for (const locale of ["en", "es"]) {
+  const messages = JSON.parse(readFileSync(join(root, `messages/${locale}.json`), "utf8"));
+  for (const [label, text] of [
+    ["Work.meta.description", messages.Work.meta.description],
+    ["Work.hero.description", messages.Work.hero.description],
+  ]) {
+    if (!text.includes("{count}")) errors.push(`${locale}: ${label} must use {count}`);
+    if (/\b(five|six|cinco|seis|eleven|once|twelve|doce)\b/i.test(text)) {
+      errors.push(`${locale}: ${label} contains a hardcoded count word`);
+    }
+  }
 }
 
 if (errors.length) {

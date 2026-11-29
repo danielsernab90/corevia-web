@@ -375,9 +375,247 @@
       "verifiedSecondaryUrls": []
     },
     {
+      "id": "cgs-operations-hub",
+      "prototypeId": "cgs-operations-hub",
+      "displayOrder": 2,
+      "name": {
+        "en": "CGS Operations Hub",
+        "es": "CGS Operations Hub"
+      },
+      "subtitle": {
+        "en": "Enterprise Operations Management Platform",
+        "es": "Plataforma Integral de Gestión Empresarial"
+      },
+      "industry": {
+        "en": "Construction, Waterproofing & Business Operations",
+        "es": "Construcción, Impermeabilización y Operaciones Empresariales"
+      },
+      "eyebrow": {
+        "en": "BUSINESS SOFTWARE · CONSTRUCTION & OPERATIONS",
+        "es": "SOFTWARE EMPRESARIAL · CONSTRUCCIÓN Y OPERACIONES"
+      },
+      "shortDescription": {
+        "en": "A custom enterprise management platform for the construction industry, integrating project management, financial oversight, workforce coordination, logistics, and operational automation into one unified digital environment.",
+        "es": "Plataforma empresarial a la medida para el sector de la construcción que integra gestión de proyectos, control financiero, coordinación de personal, logística y automatización de procesos en un solo entorno digital."
+      },
+      "detailedDescription": {
+        "en": "CGS Operations Hub is a custom enterprise management platform for the construction industry, designed around the operating model of CGS LLC and CGS Waterproofing. It brings project management, financial oversight, workforce coordination, purchase orders, logistics, and operational automation into one unified digital environment.\n\nEach team member works from a personalized dashboard and a role-specific experience. Owners and project managers can follow active jobs, budgets and projected profit, subcontractor payouts, purchase orders, crew activity, and scheduled appointments without switching between disconnected tools.\n\nThis is a functional demonstration built with simulated business records. It illustrates how the platform can be configured for a construction and waterproofing company; it is not a live integration with QuickBooks or a payroll provider, and it does not process real financial transactions.",
+        "es": "CGS Operations Hub es una plataforma empresarial a la medida para el sector de la construcción, diseñada en torno al modelo operativo de CGS LLC y CGS Waterproofing. Integra gestión de proyectos, control financiero, coordinación de personal, órdenes de compra, logística y automatización de procesos en un solo entorno digital.\n\nCada integrante del equipo trabaja desde un panel personalizado y una experiencia específica para su rol. Propietarios y gerentes de proyecto pueden seguir trabajos activos, presupuestos y utilidad proyectada, pagos a subcontratistas, órdenes de compra, actividad del personal y citas programadas sin alternar entre herramientas desconectadas.\n\nEs una demostración funcional con registros empresariales simulados. Ilustra cómo puede configurarse la plataforma para una empresa de construcción e impermeabilización; no es una integración en vivo con QuickBooks ni con un proveedor de nómina, y no procesa transacciones financieras reales."
+      },
+      "caseStudySummary": {
+        "en": "CGS Operations Hub — a custom enterprise management platform for construction and waterproofing operations: projects, finance, workforce, purchase orders, logistics, and workflow automation, shown as a functional demonstration.",
+        "es": "CGS Operations Hub — plataforma empresarial a la medida para operaciones de construcción e impermeabilización: proyectos, finanzas, personal, órdenes de compra, logística y automatización de procesos, presentada como demostración funcional."
+      },
+      "categoryTags": [
+        "software"
+      ],
+      "featureHighlights": [
+        {
+          "en": "Business Software",
+          "es": "Software Empresarial"
+        },
+        {
+          "en": "Project Management",
+          "es": "Gestión de Proyectos"
+        },
+        {
+          "en": "Workflow Automation",
+          "es": "Automatización de Procesos"
+        },
+        {
+          "en": "Financial Management",
+          "es": "Gestión Financiera"
+        },
+        {
+          "en": "Workforce Management",
+          "es": "Gestión de Personal"
+        },
+        {
+          "en": "Logistics",
+          "es": "Logística"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": {
+            "en": "Personalized Dashboards",
+            "es": "Paneles personalizados"
+          },
+          "description": {
+            "en": "Role-aware dashboards that surface active projects, subcontractors, expenses, and pending payouts at a glance.",
+            "es": "Paneles según el rol que muestran de un vistazo proyectos activos, subcontratistas, gastos y pagos pendientes."
+          }
+        },
+        {
+          "title": {
+            "en": "Project Management",
+            "es": "Gestión de proyectos"
+          },
+          "description": {
+            "en": "A workspace for every job with status, schedule, progress, budget, and team context.",
+            "es": "Un espacio de trabajo por proyecto con estado, cronograma, avance, presupuesto y contexto del equipo."
+          }
+        },
+        {
+          "title": {
+            "en": "Financial Management",
+            "es": "Gestión financiera"
+          },
+          "description": {
+            "en": "Budget and profit views, invoiced revenue, expense tracking, and subcontractor payout reconciliation.",
+            "es": "Vistas de presupuesto y utilidad, ingresos facturados, control de gastos y conciliación de pagos a subcontratistas."
+          }
+        },
+        {
+          "title": {
+            "en": "Workforce & Payroll Monitoring",
+            "es": "Seguimiento de personal y nómina"
+          },
+          "description": {
+            "en": "Crew and field-activity views that support workforce coordination and payroll monitoring in the demonstration.",
+            "es": "Vistas del equipo y de la actividad en campo que apoyan la coordinación del personal y el seguimiento de nómina en la demostración."
+          }
+        },
+        {
+          "title": {
+            "en": "Purchase Order Management",
+            "es": "Gestión de órdenes de compra"
+          },
+          "description": {
+            "en": "A purchase order directory covering lifecycle, receipts, payment status, and fulfillment.",
+            "es": "Un directorio de órdenes de compra con ciclo de vida, recibos, estado de pago y entrega."
+          }
+        },
+        {
+          "title": {
+            "en": "Logistics & Equipment Management",
+            "es": "Logística y gestión de equipos"
+          },
+          "description": {
+            "en": "Tools to coordinate dumpsters, equipment, and deliveries across active jobs.",
+            "es": "Herramientas para coordinar contenedores, equipos y entregas en los trabajos activos."
+          }
+        },
+        {
+          "title": {
+            "en": "Interactive Calendar",
+            "es": "Calendario interactivo"
+          },
+          "description": {
+            "en": "An interactive calendar for leads, appointments, and scheduled work.",
+            "es": "Un calendario interactivo para prospectos, citas y trabajos programados."
+          }
+        },
+        {
+          "title": {
+            "en": "Workflow Automation",
+            "es": "Automatización de procesos"
+          },
+          "description": {
+            "en": "Status changes and notifications that move work between roles and keep teams informed.",
+            "es": "Cambios de estado y notificaciones que mueven el trabajo entre roles y mantienen informados a los equipos."
+          }
+        },
+        {
+          "title": {
+            "en": "Roles & Permissions",
+            "es": "Roles y permisos"
+          },
+          "description": {
+            "en": "Role-specific views for owners and project managers, shown with simulated demonstration accounts.",
+            "es": "Vistas específicas por rol para propietarios y gerentes de proyecto, mostradas con cuentas de demostración simuladas."
+          }
+        },
+        {
+          "title": {
+            "en": "Bilingual & Responsive Design",
+            "es": "Diseño bilingüe y adaptable"
+          },
+          "description": {
+            "en": "A full English and Spanish interface with a responsive layout across desktop and mobile.",
+            "es": "Una interfaz completa en inglés y español con un diseño adaptable a escritorio y móvil."
+          }
+        }
+      ],
+      "accentColor": "#00AEEF",
+      "coverAssetId": "cgs-1.22.07",
+      "coverImage": "/images/portfolio/cgs-operations-hub/cgs-operations-project-management.webp",
+      "screenshotGroups": [
+        {
+          "id": "platform-screens",
+          "label": {
+            "en": "Platform Screens",
+            "es": "Pantallas de la plataforma"
+          },
+          "screenshotAssetIds": [
+            "cgs-1.22.07",
+            "cgs-1.22.46",
+            "cgs-1.23.16"
+          ]
+        }
+      ],
+      "screenshots": [
+        {
+          "assetId": "cgs-1.22.07",
+          "exactOriginalFilename": "Screenshot 2026-11-28 at 1.22.07 PM.png",
+          "src": "/images/portfolio/cgs-operations-hub/cgs-operations-project-management.webp",
+          "groupLabel": {
+            "en": "Platform Screens",
+            "es": "Pantallas de la plataforma"
+          },
+          "alt": {
+            "en": "CGS Operations Hub project manager workspace with a project list, schedule progress, budget, and profit summary",
+            "es": "Espacio de trabajo del gerente de proyecto en CGS Operations Hub con lista de proyectos, avance del cronograma, presupuesto y resumen de utilidad"
+          },
+          "optimizedBasename": "cgs-operations-project-management.webp"
+        },
+        {
+          "assetId": "cgs-1.22.46",
+          "exactOriginalFilename": "Screenshot 2026-11-28 at 1.22.46 PM.png",
+          "src": "/images/portfolio/cgs-operations-hub/cgs-operations-subcontractor-payments.webp",
+          "groupLabel": {
+            "en": "Platform Screens",
+            "es": "Pantallas de la plataforma"
+          },
+          "alt": {
+            "en": "CGS Operations Hub subcontractor payouts pending dialog listing payments with a reconciliation total",
+            "es": "Ventana de pagos pendientes a subcontratistas en CGS Operations Hub con listado de pagos y total de conciliación"
+          },
+          "optimizedBasename": "cgs-operations-subcontractor-payments.webp"
+        },
+        {
+          "assetId": "cgs-1.23.16",
+          "exactOriginalFilename": "Screenshot 2026-11-28 at 1.23.16 PM.png",
+          "src": "/images/portfolio/cgs-operations-hub/cgs-operations-purchase-orders.webp",
+          "groupLabel": {
+            "en": "Platform Screens",
+            "es": "Pantallas de la plataforma"
+          },
+          "alt": {
+            "en": "CGS Operations Hub purchase order directory with projects, customers, payment status, amounts, and receipts",
+            "es": "Directorio de órdenes de compra en CGS Operations Hub con proyectos, clientes, estado de pago, montos y recibos"
+          },
+          "optimizedBasename": "cgs-operations-purchase-orders.webp"
+        }
+      ],
+      "demo": {
+        "url": "https://cgs-operations.vercel.app",
+        "status": "interactive-fictional-demo",
+        "statusLabel": {
+          "en": "Functional demonstration",
+          "es": "Demostración funcional"
+        },
+        "disclaimer": {
+          "en": "Simulated business records · No live QuickBooks, payroll, or financial transactions · No claim of production deployment",
+          "es": "Registros empresariales simulados · Sin QuickBooks, nómina ni transacciones financieras reales · No se reclama despliegue en producción"
+        }
+      },
+      "verifiedSecondaryUrls": []
+    },
+    {
       "id": "cotinga-hotel-spa",
       "prototypeId": "cotinga",
-      "displayOrder": 2,
+      "displayOrder": 3,
       "name": {
         "en": "Cotinga Hotel & Spa",
         "es": "Cotinga Hotel & Spa"
@@ -680,7 +918,7 @@
     {
       "id": "perritos-gourmet",
       "prototypeId": "perritos",
-      "displayOrder": 3,
+      "displayOrder": 4,
       "name": {
         "en": "Perritos Gourmet",
         "es": "Perritos Gourmet"
@@ -890,7 +1128,7 @@
     {
       "id": "dixie-remodeling",
       "prototypeId": "dixie",
-      "displayOrder": 4,
+      "displayOrder": 5,
       "name": {
         "en": "Dixie Remodeling",
         "es": "Dixie Remodeling"
@@ -1119,7 +1357,7 @@
     {
       "id": "la-gallinita",
       "prototypeId": "gallinita",
-      "displayOrder": 5,
+      "displayOrder": 6,
       "name": {
         "en": "La Gallinita",
         "es": "La Gallinita"
@@ -1398,7 +1636,7 @@
     {
       "id": "montana-inmobiliaria",
       "prototypeId": "montana-inmobiliaria",
-      "displayOrder": 6,
+      "displayOrder": 7,
       "name": {
         "en": "Montaña Inmobiliaria — Premium Real Estate Website",
         "es": "Montaña Inmobiliaria — Sitio Web Inmobiliario Premium"
@@ -1617,7 +1855,7 @@
     {
       "id": "odontologia-miguel-maya",
       "prototypeId": "odontologia-miguel-maya",
-      "displayOrder": 7,
+      "displayOrder": 8,
       "name": {
         "en": "Odontología Miguel Maya — Premium Dental Website",
         "es": "Odontología Miguel Maya — Sitio Web Odontológico Premium"
@@ -1829,7 +2067,7 @@
     {
       "id": "dra-lida-uribe-berrio",
       "prototypeId": "dra-lida-uribe-berrio",
-      "displayOrder": 8,
+      "displayOrder": 9,
       "name": {
         "en": "Dra. Lida Uribe Berrío",
         "es": "Dra. Lida Uribe Berrío"
@@ -2018,7 +2256,7 @@
     {
       "id": "as-maderas",
       "prototypeId": "as-maderas",
-      "displayOrder": 9,
+      "displayOrder": 10,
       "name": {
         "en": "AS MADERAS — Custom Carpentry & Furniture Website",
         "es": "AS MADERAS — Sitio Web de Carpintería y Muebles a Medida"
@@ -2218,7 +2456,7 @@
     {
       "id": "glamping-el-paraiso",
       "prototypeId": "glamping-el-paraiso",
-      "displayOrder": 10,
+      "displayOrder": 11,
       "name": {
         "en": "Glamping El Paraíso — A Premium Hospitality Website",
         "es": "Glamping El Paraíso — Una Experiencia Web Premium de Hospitalidad"
@@ -2373,7 +2611,7 @@
     {
       "id": "cremebrulee",
       "prototypeId": "cremebrulee",
-      "displayOrder": 11,
+      "displayOrder": 12,
       "name": {
         "en": "Crèmebrûlée — Artisan Pastry Website",
         "es": "Crèmebrûlée — Sitio Web de Repostería Artesanal"

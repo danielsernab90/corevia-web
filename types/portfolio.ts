@@ -50,6 +50,11 @@ export type PortfolioDemo = {
   ctaLabel?: LocalizedText;
 };
 
+export type PortfolioCapability = {
+  title: LocalizedText;
+  description: LocalizedText;
+};
+
 export type PortfolioProject = {
   /** Stable kebab-case ID used in routes and anchors. */
   id: string;
@@ -57,6 +62,8 @@ export type PortfolioProject = {
   prototypeId: string;
   displayOrder: number;
   name: LocalizedText;
+  /** Optional product descriptor shown under the project name on the case page. */
+  subtitle?: LocalizedText;
   industry: LocalizedText;
   eyebrow: LocalizedText;
   shortDescription: LocalizedText;
@@ -64,6 +71,8 @@ export type PortfolioProject = {
   caseStudySummary: LocalizedText;
   categoryTags: readonly PortfolioCategoryTag[];
   featureHighlights: readonly LocalizedText[];
+  /** Optional capability list (title + description) shown in the case page. */
+  capabilities?: readonly PortfolioCapability[];
   accentColor: string;
   coverAssetId: string;
   coverImage: string;
