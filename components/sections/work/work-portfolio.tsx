@@ -232,6 +232,11 @@ export function WorkPortfolio({
                     <h3 className="mt-2 font-display text-[1.8rem] tracking-tight text-foreground">
                       {localizeText(project.name, locale)}
                     </h3>
+                    {project.subtitle ? (
+                      <p className="mt-1 font-sans text-sm font-semibold text-foreground/80">
+                        {localizeText(project.subtitle, locale)}
+                      </p>
+                    ) : null}
                     <p className="mt-2 min-h-[2.75rem] font-sans text-sm leading-relaxed text-[#70838e]">
                       {localizeText(project.shortDescription, locale)}
                     </p>

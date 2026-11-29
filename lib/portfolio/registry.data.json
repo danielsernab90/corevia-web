@@ -399,8 +399,8 @@
         "es": "Plataforma empresarial a la medida para el sector de la construcción que integra gestión de proyectos, control financiero, coordinación de personal, logística y automatización de procesos en un solo entorno digital."
       },
       "detailedDescription": {
-        "en": "CGS Operations Hub is a custom enterprise management platform for the construction industry, designed around the operating model of CGS LLC and CGS Waterproofing. It brings project management, financial oversight, workforce coordination, purchase orders, logistics, and operational automation into one unified digital environment.\n\nEach team member works from a personalized dashboard and a role-specific experience. Owners and project managers can follow active jobs, budgets and projected profit, subcontractor payouts, purchase orders, crew activity, and scheduled appointments without switching between disconnected tools.\n\nThis is a functional demonstration built with simulated business records. It illustrates how the platform can be configured for a construction and waterproofing company; it is not a live integration with QuickBooks or a payroll provider, and it does not process real financial transactions.",
-        "es": "CGS Operations Hub es una plataforma empresarial a la medida para el sector de la construcción, diseñada en torno al modelo operativo de CGS LLC y CGS Waterproofing. Integra gestión de proyectos, control financiero, coordinación de personal, órdenes de compra, logística y automatización de procesos en un solo entorno digital.\n\nCada integrante del equipo trabaja desde un panel personalizado y una experiencia específica para su rol. Propietarios y gerentes de proyecto pueden seguir trabajos activos, presupuestos y utilidad proyectada, pagos a subcontratistas, órdenes de compra, actividad del personal y citas programadas sin alternar entre herramientas desconectadas.\n\nEs una demostración funcional con registros empresariales simulados. Ilustra cómo puede configurarse la plataforma para una empresa de construcción e impermeabilización; no es una integración en vivo con QuickBooks ni con un proveedor de nómina, y no procesa transacciones financieras reales."
+        "en": "CGS Operations Hub is a custom enterprise software platform designed to centralize construction projects, workforce management, logistics, financial oversight, and administrative operations across two business units: CGS LLC and CGS Waterproofing.\n\nThe platform combines personalized employee dashboards, project tracking, financial management, scheduling, purchase order management, subcontractor coordination, and automated operational workflows within a unified bilingual interface.\n\nDesigned around the responsibilities of different departments, the platform provides role-specific experiences for executives, project managers, accounting personnel, payroll administrators, inspectors, service technicians, and logistics teams.",
+        "es": "CGS Operations Hub es una plataforma de software empresarial desarrollada a la medida para centralizar la gestión de proyectos de construcción, personal, logística, procesos financieros y operaciones administrativas de dos unidades empresariales: CGS LLC y CGS Waterproofing.\n\nLa plataforma integra paneles personalizados por usuario, seguimiento de proyectos, control financiero, programación de actividades, gestión de órdenes de compra, coordinación de subcontratistas y automatización de flujos operativos dentro de una interfaz bilingüe y unificada.\n\nDiseñada según las responsabilidades de cada departamento, ofrece experiencias diferenciadas para directivos, gerentes de proyectos, personal contable, responsables de nómina, inspectores, técnicos de servicio y equipos de logística."
       },
       "caseStudySummary": {
         "en": "CGS Operations Hub — a custom enterprise management platform for construction and waterproofing operations: projects, finance, workforce, purchase orders, logistics, and workflow automation, shown as a functional demonstration.",
@@ -442,8 +442,8 @@
             "es": "Paneles personalizados"
           },
           "description": {
-            "en": "Role-aware dashboards that surface active projects, subcontractors, expenses, and pending payouts at a glance.",
-            "es": "Paneles según el rol que muestran de un vistazo proyectos activos, subcontratistas, gastos y pagos pendientes."
+            "en": "Interactive, customizable dashboards tailored to individual employee responsibilities, with drag-and-drop organization, compact operational summaries, and direct access to important workflows.",
+            "es": "Paneles interactivos y personalizables según las responsabilidades de cada empleado, con organización mediante arrastrar y soltar, resúmenes operativos y acceso directo a los procesos más importantes."
           }
         },
         {
@@ -452,8 +452,8 @@
             "es": "Gestión de proyectos"
           },
           "description": {
-            "en": "A workspace for every job with status, schedule, progress, budget, and team context.",
-            "es": "Un espacio de trabajo por proyecto con estado, cronograma, avance, presupuesto y contexto del equipo."
+            "en": "Centralized tracking of construction projects, progress, assignments, deadlines, budgets, expenses, and operational risks.",
+            "es": "Seguimiento centralizado de proyectos de construcción, avances, asignaciones, fechas de entrega, presupuestos, gastos y riesgos operativos."
           }
         },
         {
@@ -462,18 +462,18 @@
             "es": "Gestión financiera"
           },
           "description": {
-            "en": "Budget and profit views, invoiced revenue, expense tracking, and subcontractor payout reconciliation.",
-            "es": "Vistas de presupuesto y utilidad, ingresos facturados, control de gastos y conciliación de pagos a subcontratistas."
+            "en": "Financial oversight tools for project budgets, profitability, expenses, receipts, invoicing, and subcontractor payment tracking.",
+            "es": "Herramientas de control financiero para presupuestos, rentabilidad, gastos, comprobantes, facturación y seguimiento de pagos a subcontratistas."
           }
         },
         {
           "title": {
             "en": "Workforce & Payroll Monitoring",
-            "es": "Seguimiento de personal y nómina"
+            "es": "Control de personal y nómina"
           },
           "description": {
-            "en": "Crew and field-activity views that support workforce coordination and payroll monitoring in the demonstration.",
-            "es": "Vistas del equipo y de la actividad en campo que apoyan la coordinación del personal y el seguimiento de nómina en la demostración."
+            "en": "Employee attendance, clock-in and clock-out tracking, break monitoring, recorded working hours, and payroll-related operational visibility.",
+            "es": "Control de asistencia, registro de entradas y salidas, seguimiento de descansos, horas trabajadas y supervisión de información relacionada con la nómina."
           }
         },
         {
@@ -482,8 +482,8 @@
             "es": "Gestión de órdenes de compra"
           },
           "description": {
-            "en": "A purchase order directory covering lifecycle, receipts, payment status, and fulfillment.",
-            "es": "Un directorio de órdenes de compra con ciclo de vida, recibos, estado de pago y entrega."
+            "en": "Centralized purchase order records, payment status, expense tracking, supporting receipts, and administrative traceability.",
+            "es": "Gestión centralizada de órdenes de compra, estados de pago, seguimiento de gastos, comprobantes y trazabilidad administrativa."
           }
         },
         {
@@ -492,8 +492,8 @@
             "es": "Logística y gestión de equipos"
           },
           "description": {
-            "en": "Tools to coordinate dumpsters, equipment, and deliveries across active jobs.",
-            "es": "Herramientas para coordinar contenedores, equipos y entregas en los trabajos activos."
+            "en": "Coordination of equipment, dumpster deliveries, pickups, driver assignments, routes, and field operations.",
+            "es": "Coordinación de equipos, entregas y recogidas de contenedores, asignación de conductores, rutas y operaciones en campo."
           }
         },
         {
@@ -502,8 +502,8 @@
             "es": "Calendario interactivo"
           },
           "description": {
-            "en": "An interactive calendar for leads, appointments, and scheduled work.",
-            "es": "Un calendario interactivo para prospectos, citas y trabajos programados."
+            "en": "Role-specific scheduling with daily, weekly, rolling 30-day, and monthly calendar views, event filters, and direct access to scheduled activities.",
+            "es": "Programación de actividades según el perfil del usuario, con vistas diarias, semanales, de 30 días y mensuales, filtros de eventos y acceso directo a las actividades programadas."
           }
         },
         {
@@ -512,8 +512,8 @@
             "es": "Automatización de procesos"
           },
           "description": {
-            "en": "Status changes and notifications that move work between roles and keep teams informed.",
-            "es": "Cambios de estado y notificaciones que mueven el trabajo entre roles y mantienen informados a los equipos."
+            "en": "Integrated operational workflows for job assignments, inspections, approvals, notifications, and coordination between departments.",
+            "es": "Flujos operativos integrados para asignación de trabajos, inspecciones, aprobaciones, notificaciones y coordinación entre departamentos."
           }
         },
         {
@@ -522,8 +522,8 @@
             "es": "Roles y permisos"
           },
           "description": {
-            "en": "Role-specific views for owners and project managers, shown with simulated demonstration accounts.",
-            "es": "Vistas específicas por rol para propietarios y gerentes de proyecto, mostradas con cuentas de demostración simuladas."
+            "en": "Role-based application experiences designed around the responsibilities and information-access requirements of different departments.",
+            "es": "Experiencias diferenciadas según las responsabilidades y los niveles de acceso a la información de cada departamento."
           }
         },
         {
@@ -532,8 +532,8 @@
             "es": "Diseño bilingüe y adaptable"
           },
           "description": {
-            "en": "A full English and Spanish interface with a responsive layout across desktop and mobile.",
-            "es": "Una interfaz completa en inglés y español con un diseño adaptable a escritorio y móvil."
+            "en": "A responsive English and Spanish interface with light and dark themes, optimized for desktop, tablet, and mobile use.",
+            "es": "Interfaz adaptable en inglés y español, con modos claro y oscuro, optimizada para computadores, tablets y dispositivos móviles."
           }
         }
       ],
