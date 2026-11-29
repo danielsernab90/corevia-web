@@ -1,0 +1,31 @@
+{
+  "projectId": "ath-fitness",
+  "cover": "ath-fitness-homepage-hero.jpg",
+  "liveUrl": "https://ath-fitness.vercel.app",
+  "images": [
+    {
+      "file": "ath-fitness-homepage-hero.jpg",
+      "order": 1,
+      "caption": {
+        "en": "Cinematic hero featuring the gym storefront.",
+        "es": "Portada cinematográfica con la fachada del gimnasio."
+      }
+    },
+    {
+      "file": "ath-fitness-community-gallery.jpg",
+      "order": 2,
+      "caption": {
+        "en": "Community gallery with photos and video.",
+        "es": "Galería de la comunidad con fotos y video."
+      }
+    },
+    {
+      "file": "ath-fitness-location-contact.jpg",
+      "order": 3,
+      "caption": {
+        "en": "Location map, opening hours, and contact links.",
+        "es": "Mapa de ubicación, horarios y enlaces de contacto."
+      }
+    }
+  ]
+}

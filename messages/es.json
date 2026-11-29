@@ -291,8 +291,8 @@
     },
     "projects": {
       "eyebrow": "Más del estudio",
-      "title": "Doce negocios. <br></br>Doce soluciones distintas.",
-      "description": "Desde hospitalidad y construcción hasta operaciones empresariales, pedidos en línea, retail, inmobiliaria, salud, carpintería, turismo de montaña y repostería artesanal — descubre cómo puede verse la tecnología a medida.",
+      "title": "Trece negocios. <br></br>Trece soluciones distintas.",
+      "description": "Desde hospitalidad y construcción hasta operaciones empresariales, pedidos en línea, retail, inmobiliaria, salud, fitness, carpintería, turismo de montaña y repostería artesanal — descubre cómo puede verse la tecnología a medida.",
       "viewCta": "Ver Proyecto",
       "demoCta": "Demo en Vivo",
       "allCta": "Explorar Todos los Proyectos",
@@ -307,7 +307,8 @@
         "dra-lida-uribe-berrio": "Salud · Salud Femenina · Web",
         "as-maderas": "Sitio Web Empresarial · Carpintería",
         "glamping-el-paraiso": "Turismo y Hospitalidad",
-        "cremebrulee": "Gastronomía / Repostería Artesanal"
+        "cremebrulee": "Gastronomía / Repostería Artesanal",
+        "ath-fitness": "Fitness · Diseño web"
       },
       "blurbs": {
         "cgs-operations-hub": "Una plataforma operativa a la medida para una empresa de construcción: gestión de proyectos, finanzas, personal, órdenes de compra y logística en un solo entorno.",
@@ -320,7 +321,8 @@
         "dra-lida-uribe-berrio": "Un sitio web médico premium y adaptable que combina diseño elegante, navegación intuitiva, presentación profesional y contacto directo para solicitar citas.",
         "as-maderas": "Un sitio web elegante y adaptable para una empresa de carpintería en Medellín, con exhibición de muebles a medida, galería interactiva de proyectos y herramientas de cotización por WhatsApp.",
         "glamping-el-paraiso": "Un sitio web premium y bilingüe para un refugio de montaña en Caramanta, que combina fotografía inmersiva, exploración turística y contacto directo por WhatsApp.",
-        "cremebrulee": "Una experiencia digital elegante para una marca de repostería artesanal en Medellín. Diseñamos un catálogo visual de creaciones personalizadas, colecciones de temporada y propuestas de talleres, con una identidad sofisticada e integración directa con WhatsApp."
+        "cremebrulee": "Una experiencia digital elegante para una marca de repostería artesanal en Medellín. Diseñamos un catálogo visual de creaciones personalizadas, colecciones de temporada y propuestas de talleres, con una identidad sofisticada e integración directa con WhatsApp.",
+        "ath-fitness": "La presencia digital de un gimnasio de barrio en Medellín."
       }
     },
     "solutions": {

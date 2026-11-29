@@ -2777,6 +2777,146 @@
         }
       },
       "verifiedSecondaryUrls": []
+    },
+    {
+      "id": "ath-fitness",
+      "prototypeId": "ath-fitness",
+      "displayOrder": 13,
+      "name": {
+        "en": "ATH Fitness",
+        "es": "ATH Fitness"
+      },
+      "industry": {
+        "en": "Fitness / Neighborhood Gym",
+        "es": "Fitness / Gimnasio de barrio"
+      },
+      "eyebrow": {
+        "en": "Fitness · Website Design",
+        "es": "Fitness · Diseño web"
+      },
+      "shortDescription": {
+        "en": "A digital home for a neighborhood gym in Medellín.",
+        "es": "La presencia digital de un gimnasio de barrio en Medellín."
+      },
+      "detailedDescription": {
+        "en": "We built a website for ATH Fitness that brings the gym’s key information together in one place. Visitors can explore its community, check opening hours and group classes, review membership options, read Google reviews, find the location, and contact the gym through WhatsApp.",
+        "es": "Creamos un sitio web para ATH Fitness que reúne en un solo lugar la información principal del gimnasio. Las personas pueden conocer su comunidad, consultar los horarios de atención y las clases grupales, revisar los planes de membresía, leer reseñas de Google, encontrar la ubicación y comunicarse por WhatsApp."
+      },
+      "caseStudySummary": {
+        "en": "ATH Fitness — a website for a neighborhood gym in Medellín: community, opening hours and group classes, memberships, Google reviews, location, and WhatsApp contact.",
+        "es": "ATH Fitness — sitio web para un gimnasio de barrio en Medellín: comunidad, horarios y clases grupales, membresías, reseñas de Google, ubicación y contacto por WhatsApp."
+      },
+      "categoryTags": [
+        "websites"
+      ],
+      "featureHighlights": [
+        {
+          "en": "Responsive website for desktop and mobile",
+          "es": "Sitio web adaptable a computador y celular"
+        },
+        {
+          "en": "Cinematic hero featuring the gym storefront",
+          "es": "Portada cinematográfica con la fachada del gimnasio"
+        },
+        {
+          "en": "Weekly group-class schedule and opening hours",
+          "es": "Horarios de atención y calendario semanal de clases grupales"
+        },
+        {
+          "en": "Membership plans and pricing",
+          "es": "Planes de membresía y precios"
+        },
+        {
+          "en": "Google review carousel",
+          "es": "Carrusel de reseñas de Google"
+        },
+        {
+          "en": "Community gallery with photo and video",
+          "es": "Galería de la comunidad con fotos y video"
+        },
+        {
+          "en": "Location map and WhatsApp contact links",
+          "es": "Mapa de ubicación y enlaces de contacto por WhatsApp"
+        }
+      ],
+      "accentColor": "#00AEEF",
+      "coverAssetId": "ath-1.28.04",
+      "coverImage": "/images/portfolio/ath-fitness/ath-fitness-homepage-hero.jpg",
+      "screenshotGroups": [
+        {
+          "id": "website-experience",
+          "label": {
+            "en": "Website Experience",
+            "es": "Experiencia del sitio"
+          },
+          "screenshotAssetIds": [
+            "ath-1.28.04",
+            "ath-1.28.14",
+            "ath-1.28.20"
+          ]
+        }
+      ],
+      "screenshots": [
+        {
+          "assetId": "ath-1.28.04",
+          "exactOriginalFilename": "Screenshot 2026-11-28 at 1.28.04 PM.jpg",
+          "src": "/images/portfolio/ath-fitness/ath-fitness-homepage-hero.jpg",
+          "groupLabel": {
+            "en": "Website Experience",
+            "es": "Experiencia del sitio"
+          },
+          "alt": {
+            "en": "ATH Fitness homepage hero with the gym storefront, headline, and WhatsApp, directions, and video actions",
+            "es": "Portada de ATH Fitness con la fachada del gimnasio, el titular y las acciones de WhatsApp, cómo llegar y video"
+          },
+          "optimizedBasename": "ath-fitness-homepage-hero.jpg"
+        },
+        {
+          "assetId": "ath-1.28.14",
+          "exactOriginalFilename": "Screenshot 2026-11-28 at 1.28.14 PM.jpg",
+          "src": "/images/portfolio/ath-fitness/ath-fitness-community-gallery.jpg",
+          "groupLabel": {
+            "en": "Website Experience",
+            "es": "Experiencia del sitio"
+          },
+          "alt": {
+            "en": "ATH Fitness community section with a gallery of photos and a video",
+            "es": "Sección de comunidad de ATH Fitness con galería de fotos y un video"
+          },
+          "optimizedBasename": "ath-fitness-community-gallery.jpg"
+        },
+        {
+          "assetId": "ath-1.28.20",
+          "exactOriginalFilename": "Screenshot 2026-11-28 at 1.28.20 PM.jpg",
+          "src": "/images/portfolio/ath-fitness/ath-fitness-location-contact.jpg",
+          "groupLabel": {
+            "en": "Website Experience",
+            "es": "Experiencia del sitio"
+          },
+          "alt": {
+            "en": "ATH Fitness location and contact section with address, WhatsApp, social links, opening hours, and a map",
+            "es": "Sección de ubicación y contacto de ATH Fitness con dirección, WhatsApp, redes sociales, horarios y mapa"
+          },
+          "optimizedBasename": "ath-fitness-location-contact.jpg"
+        }
+      ],
+      "demo": {
+        "url": "https://ath-fitness.vercel.app",
+        "status": "website-demo",
+        "statusLabel": {
+          "en": "Live Website",
+          "es": "Sitio Web Publicado"
+        },
+        "disclaimer": {
+          "en": "Publicly deployed neighborhood-gym website · Medellín, Antioquia, Colombia · Portfolio presentation of a live deployment; WhatsApp supports direct contact, not automated bookings or payments · Not confirmation of a formal paid engagement or endorsement",
+          "es": "Sitio web de gimnasio de barrio desplegado públicamente · Medellín, Antioquia, Colombia · Presentación en portafolio de un despliegue en vivo; WhatsApp permite contacto directo, no reservas ni pagos automatizados · No confirma un encargo formal pagado ni un respaldo"
+        },
+        "ctaLabel": {
+          "en": "Visit Live Website",
+          "es": "Visitar sitio web"
+        }
+      },
+      "verifiedSecondaryUrls": []
     }
   ]
 }

@@ -291,8 +291,8 @@
     },
     "projects": {
       "eyebrow": "More from the studio",
-      "title": "Twelve businesses. <br></br>Twelve different solutions.",
-      "description": "From hospitality and construction to business operations, online ordering, retail, real estate, healthcare, carpentry, mountain tourism, and artisan pastry — discover what tailored technology can look like.",
+      "title": "Thirteen businesses. <br></br>Thirteen different solutions.",
+      "description": "From hospitality and construction to business operations, online ordering, retail, real estate, healthcare, fitness, carpentry, mountain tourism, and artisan pastry — discover what tailored technology can look like.",
       "viewCta": "View Project",
       "demoCta": "Live Demo",
       "allCta": "Explore All Projects",
@@ -307,7 +307,8 @@
         "dra-lida-uribe-berrio": "Healthcare · Women's Health · Web",
         "as-maderas": "Business Website · Carpentry",
         "glamping-el-paraiso": "Hospitality & Tourism",
-        "cremebrulee": "Food & Beverage / Artisan Pastry"
+        "cremebrulee": "Food & Beverage / Artisan Pastry",
+        "ath-fitness": "Fitness · Website Design"
       },
       "blurbs": {
         "cgs-operations-hub": "A custom operations platform for a construction company — project management, finance, workforce, purchase orders, and logistics in one environment.",
@@ -320,7 +321,8 @@
         "dra-lida-uribe-berrio": "A premium, responsive medical website combining elegant visual design, intuitive navigation, professional storytelling, and seamless appointment inquiries.",
         "as-maderas": "An elegant, responsive website for a Medellín carpentry business, featuring custom furniture showcases, an interactive project gallery, and WhatsApp quotation tools.",
         "glamping-el-paraiso": "A premium bilingual website for a mountain retreat in Caramanta, combining immersive photography, local destination discovery, and direct WhatsApp inquiries.",
-        "cremebrulee": "An elegant digital experience for an artisan pastry brand in Medellín. We created a visually rich showcase of custom desserts, seasonal collections, and workshop concepts, combining refined branding with direct WhatsApp communication."
+        "cremebrulee": "An elegant digital experience for an artisan pastry brand in Medellín. We created a visually rich showcase of custom desserts, seasonal collections, and workshop concepts, combining refined branding with direct WhatsApp communication.",
+        "ath-fitness": "A digital home for a neighborhood gym in Medellín."
       }
     },
     "solutions": {

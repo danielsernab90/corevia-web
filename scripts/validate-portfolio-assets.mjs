@@ -32,6 +32,7 @@ const expectedCounts = {
   "glamping-el-paraiso": 4,
   "cremebrulee": 5,
   "cgs-operations-hub": 3,
+  "ath-fitness": 3,
 };
 const expectedProjectTotal = Object.keys(expectedCounts).length;
 const expectedScreenshotTotal = Object.values(expectedCounts).reduce(
@@ -184,6 +185,38 @@ if (!cgs) {
     const home = messages.Home.projects;
     if (!home.categories[cgs.id] || !home.blurbs[cgs.id]) {
       errors.push(`${locale}: Home.projects category/blurb missing for ${cgs.id}`);
+    }
+  }
+}
+
+// --- ATH Fitness registration.
+const ath = registry.projects.find((p) => p.id === "ath-fitness");
+if (!ath) {
+  errors.push("ath-fitness is not registered");
+} else {
+  if (JSON.stringify(ath.categoryTags) !== JSON.stringify(["websites"])) {
+    errors.push("ath-fitness must be tagged websites only");
+  }
+  if (ath.demo.url !== "https://ath-fitness.vercel.app") {
+    errors.push(`ath-fitness demo URL is ${ath.demo.url}`);
+  }
+  if (ath.demo.ctaLabel?.en !== "Visit Live Website" || ath.demo.ctaLabel?.es !== "Visitar sitio web") {
+    errors.push("ath-fitness demo ctaLabel must be Visit Live Website / Visitar sitio web");
+  }
+  if (ath.featureHighlights.length !== 7) errors.push("ath-fitness must list 7 features");
+  if (ath.screenshots[0]?.assetId !== ath.coverAssetId) {
+    errors.push("ath-fitness hero must be the cover and first screenshot");
+  }
+  const captions = readFileSync(join(root, "lib/portfolio/shot-captions.ts"), "utf8");
+  for (const shot of ath.screenshots) {
+    if (!captions.includes(`"${shot.assetId}"`)) errors.push(`${shot.assetId}: missing caption`);
+  }
+  const grid = readFileSync(join(root, "components/sections/home/home-project-grid.tsx"), "utf8");
+  if (!grid.includes(`"${ath.id}"`)) errors.push("ath-fitness missing from home grid");
+  for (const locale of ["en", "es"]) {
+    const home = JSON.parse(readFileSync(join(root, `messages/${locale}.json`), "utf8")).Home.projects;
+    if (!home.categories[ath.id] || !home.blurbs[ath.id]) {
+      errors.push(`${locale}: Home.projects category/blurb missing for ${ath.id}`);
     }
   }
 }

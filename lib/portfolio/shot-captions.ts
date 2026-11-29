@@ -224,6 +224,10 @@ export const SHOT_CAPTIONS: Readonly<Record<string, LocalizedText>> = {
     en: "Purchase Order Management",
     es: "Gestión de Órdenes de Compra",
   },
+  // ATH Fitness — Website Experience
+  "ath-1.28.04": { en: "Cinematic hero", es: "Portada cinematográfica" },
+  "ath-1.28.14": { en: "Community gallery", es: "Galería de la comunidad" },
+  "ath-1.28.20": { en: "Location & contact", es: "Ubicación y contacto" },
 };
 
 /**
@@ -242,6 +246,18 @@ export const SHOT_DESCRIPTIONS: Readonly<Record<string, LocalizedText>> = {
   "cgs-1.23.16": {
     en: "Centralized purchase order management, payment tracking, and administrative traceability.",
     es: "Gestión centralizada de órdenes de compra, seguimiento de pagos y trazabilidad administrativa.",
+  },
+  "ath-1.28.04": {
+    en: "Cinematic hero featuring the gym storefront.",
+    es: "Portada cinematográfica con la fachada del gimnasio.",
+  },
+  "ath-1.28.14": {
+    en: "Community gallery with photos and video.",
+    es: "Galería de la comunidad con fotos y video.",
+  },
+  "ath-1.28.20": {
+    en: "Location map, opening hours, and contact links.",
+    es: "Mapa de ubicación, horarios y enlaces de contacto.",
   },
 };
 
