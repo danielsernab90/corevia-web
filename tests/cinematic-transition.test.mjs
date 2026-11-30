@@ -3,53 +3,47 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import {
-  CINEMATIC_WHITE_COLOR,
-  CINEMATIC_WHITE_EASING,
-  CINEMATIC_WHITE_FADE_OUT_MS,
-  CINEMATIC_WHITE_REVEAL_MS,
-  resolveWhiteCrossfadeTimings,
+  CINEMATIC_CROSSFADE_EASING,
+  CINEMATIC_CROSSFADE_MS,
+  resolveCrossfadeDurationMs,
 } from "../lib/cinematic.ts";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const intro = read("components/cinematic/cinematic-intro.tsx");
+const cinematicLib = read("lib/cinematic.ts");
 
-test("white crossfade is ~3 s: 1.5 s fade to white + 1.5 s reveal, pure #FFFFFF", () => {
-  assert.equal(CINEMATIC_WHITE_COLOR, "#FFFFFF");
-  assert.equal(CINEMATIC_WHITE_FADE_OUT_MS, 1500);
-  assert.equal(CINEMATIC_WHITE_REVEAL_MS, 1500);
-  assert.deepEqual(resolveWhiteCrossfadeTimings(false), {
-    fadeOutMs: 1500,
-    revealMs: 1500,
-    totalMs: 3000,
-  });
-  // Continuous ease-in-out sine on both halves (no linear/ease-out hard edges).
-  assert.equal(CINEMATIC_WHITE_EASING, "cubic-bezier(0.37, 0, 0.63, 1)");
+test("direct crossfade is exactly 1500 ms with ease-in-out sine", () => {
+  assert.equal(CINEMATIC_CROSSFADE_MS, 1500);
+  assert.equal(resolveCrossfadeDurationMs(false), 1500);
+  assert.equal(CINEMATIC_CROSSFADE_EASING, "cubic-bezier(0.37, 0, 0.63, 1)");
 });
 
-test("reduced motion gets a substantially shorter crossfade", () => {
-  const reduced = resolveWhiteCrossfadeTimings(true);
-  assert.ok(reduced.totalMs <= 300, `reduced total ${reduced.totalMs}`);
-  assert.ok(reduced.totalMs < resolveWhiteCrossfadeTimings(false).totalMs / 5);
+test("reduced motion reveals immediately", () => {
+  assert.equal(resolveCrossfadeDurationMs(true), 0);
 });
 
-test("autoplay no longer fades the overlay by media time; the veil owns the hand-off", () => {
+test("no white/black overlay logic or obsolete constants remain", () => {
+  const code = (intro + cinematicLib).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+  assert.equal(/WHITE|[Vv]eil|whiteVeil|#FFFFFF|#fff\b/.test(code), false);
+  assert.equal(/data-cinematic-veil/.test(code), false);
+});
+
+test("autoplay holds the final frame; the crossfade owns the hand-off", () => {
   const sync = intro.slice(
     intro.indexOf("const syncOverlayVisuals"),
     intro.indexOf("const enterWebsiteMode")
   );
-  assert.match(sync, /autoplaying/);
   assert.match(sync, /autoplaying \? 1 :/);
-  // The old abrupt 0.23 s ease-out hand-off is gone.
   assert.equal(/CINEMATIC_FADE_DURATION\}s ease-out/.test(intro), false);
-  assert.equal(/Math\.round\(CINEMATIC_FADE_DURATION \* 1000\)/.test(intro), false);
 });
 
-test("the veil exists only during the crossfade and is removed afterwards", () => {
-  assert.match(intro, /\{whiteVeil \? \(/);
-  assert.match(intro, /setWhiteVeil\(true\)/);
-  assert.match(intro, /setWhiteVeil\(false\)/);
-  // Overlay never blocks input once the reveal starts, and is cleaned up at the end.
-  const effect = intro.slice(intro.indexOf("// White crossfade"), intro.indexOf("Wheel/touch"));
+test("the overlay itself fades 1 -> 0 once, then hands off cleanly", () => {
+  assert.match(intro, /setCrossfading\(true\)/);
+  assert.match(intro, /setCrossfading\(false\)/);
+  const effect = intro.slice(intro.indexOf("// Direct crossfade"), intro.indexOf("Wheel/touch"));
+  assert.match(effect, /overlay\.style\.opacity = "1"/);
+  assert.match(effect, /overlay\.style\.opacity = "0"/);
+  assert.match(effect, /opacity \$\{durationMs\}ms \$\{CINEMATIC_CROSSFADE_EASING\}/);
   assert.match(effect, /pointerEvents = "none"/);
   assert.match(effect, /overlay\.style\.transition = ""/);
   assert.match(effect, /enterWebsiteMode\(\)/);
