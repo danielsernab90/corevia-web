@@ -1,3 +1,4 @@
+import { LocalizedPageJsonLd } from "@/components/seo/page-json-ld";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -30,6 +31,7 @@ export default async function HomePage({ params }: HomePageProps) {
    */
   return (
     <>
+      <LocalizedPageJsonLd locale={locale} namespace="Metadata" />
       <CinematicPreload />
       <CinematicIntro />
       <BookingShell>

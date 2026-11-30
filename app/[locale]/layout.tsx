@@ -127,7 +127,7 @@ export default async function LocaleLayout({
         className="min-h-dvh font-sans antialiased"
         suppressHydrationWarning
       >
-        <OrganizationJsonLd />
+        <OrganizationJsonLd locale={locale} />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

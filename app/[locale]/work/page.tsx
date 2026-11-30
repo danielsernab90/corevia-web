@@ -1,3 +1,4 @@
+import { PageJsonLd } from "@/components/seo/page-json-ld";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -48,5 +49,18 @@ export default async function WorkPage({ params }: WorkPageProps) {
 
   setRequestLocale(rawLocale);
 
-  return <WorkExperience />;
+  const t = await getTranslations({ locale: rawLocale, namespace: "Work.meta" });
+
+  return (
+    <>
+      <PageJsonLd
+        locale={rawLocale}
+        path="/work"
+        name={t("title")}
+        description={t("description", { count: portfolioProjects.length })}
+        type="CollectionPage"
+      />
+      <WorkExperience />
+    </>
+  );
 }

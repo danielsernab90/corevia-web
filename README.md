@@ -108,10 +108,18 @@ utils/            Small pure helpers (as needed)
 ## Deployment (Vercel)
 
 1. Import this repository in Vercel
-2. Set `NEXT_PUBLIC_SITE_URL` to `https://corevia-software.vercel.app`
+2. Set `NEXT_PUBLIC_SITE_URL` to `https://corevia-software.com` (a `*.vercel.app` value is ignored and falls back to the production domain)
 3. Deploy (framework preset: Next.js)
 
-Primary production host: `https://corevia-software.vercel.app`  
-Legacy alias `corevia-web-iota.vercel.app` permanently redirects (308) to the primary host.
+Primary production host: `https://corevia-software.com`  
+`www.corevia-software.com` and the legacy Vercel hostnames (`corevia-software.vercel.app`, `coreviasoftware.vercel.app`, `corevia-web-iota.vercel.app`) permanently redirect (308) to the primary host via Vercel project domain settings.
+
+Technical SEO check (sitemap, robots, canonical, hreflang, JSON-LD, metadata):
+
+```bash
+npm run build && npm run start:local   # in one terminal
+npm run validate:seo                    # in another; defaults to http://127.0.0.1:3002
+npm run validate:seo -- --base https://corevia-software.com   # against production
+```
 
 No custom `vercel.json` is required for the current setup.

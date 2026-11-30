@@ -1,3 +1,4 @@
+import { LocalizedPageJsonLd } from "@/components/seo/page-json-ld";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -48,6 +49,8 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
   const t = await getTranslations("Privacy");
 
   return (
+    <>
+    <LocalizedPageJsonLd locale={rawLocale} path="/privacy" namespace="Privacy.meta" />
     <LegalDocument
       title={t("title")}
       lastUpdatedLabel={t("lastUpdatedLabel")}
@@ -59,5 +62,6 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
         body: t(`sections.${key}.body`),
       }))}
     />
+    </>
   );
 }

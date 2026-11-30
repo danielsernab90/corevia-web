@@ -1,3 +1,5 @@
+import { PageJsonLd } from "@/components/seo/page-json-ld";
+import { serviceGroupKeys } from "@/lib/services";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -47,5 +49,24 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
 
   setRequestLocale(rawLocale);
 
-  return <ServicesExperience />;
+  const t = await getTranslations({ locale: rawLocale, namespace: "Services" });
+  const services = serviceGroupKeys.map((key) => ({
+    key,
+    name: t(`groups.items.${key}.title`),
+    description: t(`groups.items.${key}.summary`),
+  }));
+
+  return (
+    <>
+      <PageJsonLd
+        locale={rawLocale}
+        path="/services"
+        name={t("meta.title")}
+        description={t("meta.description")}
+        type="CollectionPage"
+        services={services}
+      />
+      <ServicesExperience />
+    </>
+  );
 }

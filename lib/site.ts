@@ -1,11 +1,30 @@
 /**
- * Site-wide constants used for SEO and absolute URLs.
- * Prefer NEXT_PUBLIC_SITE_URL in Vercel; fallback matches the primary production host.
+ * Official production origin. Every canonical, hreflang, Open Graph, sitemap,
+ * robots and JSON-LD URL is built from this.
  */
+export const PRODUCTION_SITE_URL = "https://corevia-software.com";
+
+/**
+ * NEXT_PUBLIC_SITE_URL may override the origin (e.g. http://localhost:3000 in
+ * local development). Missing, invalid, or *.vercel.app values are ignored so a
+ * stale environment variable can never put a deployment hostname into SEO
+ * metadata again.
+ */
+function resolveSiteUrl(): string {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (!raw) return PRODUCTION_SITE_URL;
+  try {
+    const url = new URL(raw);
+    if (url.hostname.endsWith(".vercel.app")) return PRODUCTION_SITE_URL;
+    return url.origin;
+  } catch {
+    return PRODUCTION_SITE_URL;
+  }
+}
+
 export const siteConfig = {
   name: "CoreVia",
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://corevia-software.vercel.app",
+  url: resolveSiteUrl(),
   localeDefault: "en",
   locales: ["en", "es"] as const,
 } as const;

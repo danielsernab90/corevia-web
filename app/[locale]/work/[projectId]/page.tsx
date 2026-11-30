@@ -1,3 +1,4 @@
+import { PageJsonLd } from "@/components/seo/page-json-ld";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -26,6 +27,15 @@ export function generateStaticParams() {
   );
 }
 
+/**
+ * Project names that already carry a descriptor ("Name — Premium … Website")
+ * are used as-is; the "— Our Work" suffix is only added to bare names, which
+ * keeps every project title unique and within a sensible length.
+ */
+function projectPageTitle(name: string, withSuffix: (name: string) => string) {
+  return name.includes(" — ") ? name : withSuffix(name);
+}
+
 export async function generateMetadata({
   params,
 }: WorkProjectPageProps): Promise<Metadata> {
@@ -45,7 +55,7 @@ export async function generateMetadata({
 
   const name = localizeText(project.name, locale);
   const description = localizeText(project.caseStudySummary, locale);
-  const title = t("title", { name });
+  const title = projectPageTitle(name, (n) => t("title", { name: n }));
 
   return {
     title,
@@ -73,5 +83,22 @@ export default async function WorkProjectPage({ params }: WorkProjectPageProps) 
 
   setRequestLocale(rawLocale);
 
-  return <WorkProjectPageExperience prototypeId={project.prototypeId} />;
+  const locale = rawLocale as AppLocale;
+  const tMeta = await getTranslations({ locale, namespace: "Work.meta" });
+  const tProject = await getTranslations({ locale, namespace: "Work.projectMeta" });
+  const name = localizeText(project.name, locale);
+
+  return (
+    <>
+      <PageJsonLd
+        locale={locale}
+        path={`/work/${project.prototypeId}`}
+        name={projectPageTitle(name, (n) => tProject("title", { name: n }))}
+        description={localizeText(project.caseStudySummary, locale)}
+        crumbName={name}
+        trail={[{ name: tMeta("title"), path: "/work" }]}
+      />
+      <WorkProjectPageExperience prototypeId={project.prototypeId} />
+    </>
+  );
 }

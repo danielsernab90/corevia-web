@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import { ReferralExperience } from "@/components/sections/referral/referral-experience";
 import { routing } from "@/i18n/routing";
+import { getLocaleAlternates } from "@/lib/site";
 
 type ReferralPageProps = {
   params: Promise<{ locale: string }>;
@@ -25,6 +26,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    alternates: getLocaleAlternates(locale, "/referral"),
     robots: {
       index: false,
       follow: false,

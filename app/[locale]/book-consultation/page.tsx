@@ -1,3 +1,4 @@
+import { LocalizedPageJsonLd } from "@/components/seo/page-json-ld";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -49,5 +50,14 @@ export default async function BookConsultationPage({
 
   setRequestLocale(rawLocale);
 
-  return <BookConsultationExperience />;
+  return (
+    <>
+      <LocalizedPageJsonLd
+        locale={rawLocale}
+        path="/book-consultation"
+        namespace="BookConsultation.meta"
+      />
+      <BookConsultationExperience />
+    </>
+  );
 }

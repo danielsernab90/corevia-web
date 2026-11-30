@@ -1,3 +1,4 @@
+import { LocalizedPageJsonLd } from "@/components/seo/page-json-ld";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -27,7 +28,8 @@ export async function generateMetadata({
   const description = t("description");
 
   return {
-    title,
+    // Title already names the brand; skip the "| CoreVia" template suffix.
+    title: { absolute: title },
     description,
     openGraph: getShareOpenGraph(locale, {
       title,
@@ -47,5 +49,14 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
   setRequestLocale(rawLocale);
 
-  return <AboutExperience />;
+  return (
+    <>
+      <LocalizedPageJsonLd
+        locale={rawLocale}
+        path="/about"
+        namespace="About.meta" type="AboutPage"
+      />
+      <AboutExperience />
+    </>
+  );
 }

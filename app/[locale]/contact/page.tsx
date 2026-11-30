@@ -1,3 +1,4 @@
+import { LocalizedPageJsonLd } from "@/components/seo/page-json-ld";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -47,5 +48,14 @@ export default async function ContactPage({ params }: ContactPageProps) {
 
   setRequestLocale(rawLocale);
 
-  return <ContactExperience />;
+  return (
+    <>
+      <LocalizedPageJsonLd
+        locale={rawLocale}
+        path="/contact"
+        namespace="Contact.meta" type="ContactPage"
+      />
+      <ContactExperience />
+    </>
+  );
 }

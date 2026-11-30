@@ -2,20 +2,36 @@ import {
   COLOMBIA_WHATSAPP_E164_DIGITS,
   US_PHONE_E164_DIGITS,
 } from "@/lib/contact";
-import { getSiteUrl, ogImage, siteConfig } from "@/lib/site";
+import { getOgImage, getSiteUrl, resolveSiteLocale, siteConfig } from "@/lib/site";
+
+/** Stable entity identifiers shared by every page and both languages. */
+const siteRoot = () => `${getSiteUrl()}/`;
+export const ORGANIZATION_ID = () => `${siteRoot()}#organization`;
+export const WEBSITE_ID = () => `${siteRoot()}#website`;
+
+const ORGANIZATION_DESCRIPTION = {
+  en: "Custom software, digital platforms, and AI-powered tools built for how businesses actually work.",
+  es: "Software a medida, plataformas digitales y herramientas con IA creadas para cómo trabajan realmente las empresas.",
+} as const;
 
 /**
- * Organization structured data from verified public brand facts only.
- * No invented addresses, ratings, or awards.
+ * Organization + WebSite structured data from verified public brand facts only.
+ * No invented addresses, registration IDs, ratings, reviews, or awards.
+ * The same Organization @id is used in English and Spanish; only the
+ * description and share image follow the page language.
  */
-export function OrganizationJsonLd() {
-  const data = {
-    "@context": "https://schema.org",
+export function OrganizationJsonLd({ locale }: { locale: string }) {
+  const code = resolveSiteLocale(locale);
+
+  const organization = {
     "@type": "Organization",
+    "@id": ORGANIZATION_ID(),
     name: siteConfig.name,
-    url: getSiteUrl(),
+    alternateName: "CoreVia Software",
+    url: siteRoot(),
     logo: getSiteUrl("/logos/corevia-nav-logo-light.png"),
-    image: getSiteUrl(ogImage.url),
+    image: getSiteUrl(getOgImage(code).url),
+    description: ORGANIZATION_DESCRIPTION[code],
     sameAs: [
       "https://www.instagram.com/corevia_software/",
       "https://www.facebook.com/coreviasoftware/",
@@ -36,14 +52,26 @@ export function OrganizationJsonLd() {
         areaServed: ["US", "CO"],
       },
     ],
-    description:
-      "Custom software, digital platforms, and AI-powered tools built for how businesses actually work.",
+  };
+
+  const website = {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID(),
+    url: siteRoot(),
+    name: "CoreVia Software",
+    inLanguage: [...siteConfig.locales],
+    publisher: { "@id": ORGANIZATION_ID() },
   };
 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [organization, website],
+        }),
+      }}
     />
   );
 }

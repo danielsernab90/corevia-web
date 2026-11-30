@@ -4,7 +4,12 @@ import { routing } from "@/i18n/routing";
 import { portfolioProjects } from "@/lib/portfolio/registry";
 import { getLocalizedPath, getSiteUrl, siteConfig } from "@/lib/site";
 
-/** Static customer-facing paths (locale prefix applied below). */
+/**
+ * Static indexable paths (locale prefix applied below). Every entry must be a
+ * 200 page whose canonical equals its sitemap URL; noindex pages such as
+ * /referral are intentionally excluded. <lastmod> is omitted on purpose: there
+ * is no reliable per-page content date, and a build timestamp is misleading.
+ */
 const STATIC_PATHS = [
   "",
   "/services",
@@ -14,12 +19,10 @@ const STATIC_PATHS = [
   "/book-consultation",
   "/privacy",
   "/terms",
-  "/referral",
   "/empezar",
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
   const entries: MetadataRoute.Sitemap = [];
 
   for (const locale of routing.locales) {
@@ -33,7 +36,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
       entries.push({
         url: getSiteUrl(getLocalizedPath(locale, path)),
-        lastModified,
         alternates: {
           languages: {
             ...languages,
@@ -56,7 +58,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
       entries.push({
         url: getSiteUrl(getLocalizedPath(locale, path)),
-        lastModified,
         alternates: {
           languages: {
             ...languages,

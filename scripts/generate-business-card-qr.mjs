@@ -1,7 +1,7 @@
 import QRCode from "qrcode";
 import fs from "fs";
 
-const url = "https://corevia-software.vercel.app/es/empezar";
+const url = "https://corevia-software.com/es/empezar";
 
 fs.mkdirSync("./public/qr", { recursive: true });
 

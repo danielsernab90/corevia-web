@@ -1,3 +1,4 @@
+import { LocalizedPageJsonLd } from "@/components/seo/page-json-ld";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -48,6 +49,8 @@ export default async function TermsPage({ params }: TermsPageProps) {
   const t = await getTranslations("Terms");
 
   return (
+    <>
+    <LocalizedPageJsonLd locale={rawLocale} path="/terms" namespace="Terms.meta" />
     <LegalDocument
       title={t("title")}
       lastUpdatedLabel={t("lastUpdatedLabel")}
@@ -58,5 +61,6 @@ export default async function TermsPage({ params }: TermsPageProps) {
         body: t(`sections.${key}.body`),
       }))}
     />
+    </>
   );
 }
