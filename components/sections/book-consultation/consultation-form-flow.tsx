@@ -6,6 +6,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type FormEvent,
 } from "react";
@@ -120,6 +121,7 @@ export function ConsultationFormFlow({
   const tConfirm = useTranslations("BookConsultation.confirmation");
 
   const [step, setStep] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
   const [form, setForm] = useState<ConsultationFormData>(initialForm);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -264,7 +266,7 @@ export function ConsultationFormFlow({
       }
 
       // Server confirmed the inquiry was stored — the only place a lead is counted.
-      trackGenerateLead();
+      trackGenerateLead(containerRef.current);
       setStep(CONFIRMATION_STEP);
     } catch (error) {
       console.error("[inquiry] Network error:", error);
@@ -325,6 +327,7 @@ export function ConsultationFormFlow({
 
   return (
     <div
+      ref={containerRef}
       className={cn(
         "flex min-h-0 flex-1 flex-col overflow-hidden bg-background",
         variant === "inline" && "rounded-2xl border border-border",

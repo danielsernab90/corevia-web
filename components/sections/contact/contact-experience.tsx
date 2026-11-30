@@ -119,6 +119,7 @@ export function ContactExperience() {
 
             <FadeUp
               id="contact-form"
+              data-analytics-location="contact_form"
               className="min-w-0 scroll-mt-28 rounded-[18px] border border-border bg-card p-5 shadow-[0_12px_40px_rgb(15_23_42/0.04)] md:p-6"
             >
               <p className="text-caption font-semibold tracking-[0.12em] text-primary uppercase">

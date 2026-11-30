@@ -9,6 +9,9 @@ export const routing = defineRouting({
   defaultLocale: "en",
   localePrefix: "always",
   localeDetection: true,
+  // HTML <head> alternates + sitemap.xml are the canonical hreflang source;
+  // next-intl's HTTP Link header points x-default to non-prefixed redirecting URLs.
+  alternateLinks: false,
   localeCookie: {
     name: "NEXT_LOCALE",
     maxAge: 60 * 60 * 24 * 365,

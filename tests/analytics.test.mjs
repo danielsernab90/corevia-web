@@ -289,3 +289,13 @@ test("cta_location uses explicit markers, never bare header/dialog tags", () => 
   assert.equal(getCtaLocation(fakeEl({ parent: section })), "services-heading");
   assert.equal(getCtaLocation(null), undefined);
 });
+
+test("mobile menu booking button passes event so cta_location resolves to mobile_menu", () => {
+  const src = read("components/layout/MobileMenu.tsx");
+  assert.match(src, /requestOpenBooking\(event\)/);
+});
+
+test("consultation form passes container ref so generate_lead captures its placement", () => {
+  const src = read("components/sections/book-consultation/consultation-form-flow.tsx");
+  assert.match(src, /trackGenerateLead\(containerRef\.current\)/);
+});

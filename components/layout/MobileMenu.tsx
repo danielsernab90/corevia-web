@@ -176,9 +176,9 @@ export function MobileMenu({ open, onClose, brandLabel }: MobileMenuProps) {
                   type="button"
                   size="cta"
                   className="mt-2 w-full justify-center whitespace-normal text-center"
-                  onClick={() => {
+                  onClick={(event) => {
+                    requestOpenBooking(event);
                     onClose();
-                    requestOpenBooking();
                   }}
                 >
                   {t("primaryCta")}

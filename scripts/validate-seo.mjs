@@ -152,13 +152,14 @@ async function checkPages(entries) {
     }
     const html = await res.text();
     const xRobots = res.headers.get("x-robots-tag") ?? "";
-    pages.set(e.loc, { e, html, head: parseHead(html), xRobots });
+    const linkHeader = res.headers.get("link") ?? "";
+    pages.set(e.loc, { e, html, head: parseHead(html), xRobots, linkHeader });
   }
 
   const titles = new Map();
   const descriptions = new Map();
 
-  for (const [loc, { e, html, head, xRobots }] of pages) {
+  for (const [loc, { e, html, head, xRobots, linkHeader }] of pages) {
     const path = loc.slice(SITE.length);
     const locale = path.split("/")[1];
 
@@ -193,6 +194,17 @@ async function checkPages(entries) {
     const sitemapAlt = Object.fromEntries(e.alternates);
     for (const [k, v] of Object.entries(alt)) {
       if (sitemapAlt[k] !== v) fail(`${loc}: sitemap alternate ${k} (${sitemapAlt[k]}) != page (${v})`);
+    }
+    // if HTTP Link hreflang headers are present, they must agree with the page
+    if (linkHeader && /hreflang=/i.test(linkHeader)) {
+      const headerAlts = Object.fromEntries(
+        [...linkHeader.matchAll(/<([^>]+)>\s*;\s*rel="alternate"\s*;\s*hreflang="([^"]+)"/gi)].map(
+          (m) => [m[2], m[1]]
+        )
+      );
+      for (const [k, v] of Object.entries(alt)) {
+        if (headerAlts[k] !== v) fail(`${loc}: HTTP Link hreflang ${k} (${headerAlts[k]}) != page (${v})`);
+      }
     }
 
     // Title / description
