@@ -12,7 +12,12 @@ import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { AnalyticsTracker } from "@/components/analytics/analytics-tracker";
-import { GtmConsentDefaults, GtmLoader } from "@/components/analytics/gtm";
+import {
+  GtmConsentDefaults,
+  GtmLoader,
+  isGtmEnabled,
+} from "@/components/analytics/gtm";
+import { CookieConsent } from "@/components/consent/cookie-consent";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { buildPortfolioAnalyticsIndex } from "@/lib/portfolio/analytics-index";
 import {
@@ -152,6 +157,7 @@ export default async function LocaleLayout({
               <div className="flex-1">{children}</div>
               <Footer />
             </div>
+            {isGtmEnabled() ? <CookieConsent /> : null}
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

@@ -50,6 +50,7 @@
     "designSystems": "Design systems",
     "privacy": "Privacy Policy",
     "terms": "Terms",
+    "cookiePreferences": "Cookie preferences",
     "copyright": "© {year} CoreVia. All rights reserved.",
     "whatsappLabel": "WhatsApp (Colombia)",
     "usPhoneLabel": "United States"
@@ -1271,6 +1272,37 @@
       }
     }
   },
+  "CookieConsent": {
+    "banner": {
+      "title": "Your privacy, your choice",
+      "description": "We use essential cookies to run this site. With your permission, we also use analytics cookies to understand how the site is used and advertising cookies to measure our campaigns. You can change your choice at any time under “Cookie preferences” in the footer.",
+      "privacyLink": "Privacy Policy"
+    },
+    "acceptAll": "Accept All",
+    "rejectAll": "Reject Non-Essential",
+    "customize": "Customize Preferences",
+    "save": "Save Preferences",
+    "close": "Close",
+    "alwaysActive": "Always active",
+    "preferences": {
+      "title": "Cookie preferences",
+      "description": "Choose which optional cookies CoreVia may use. Essential cookies are always on because the site cannot work without them."
+    },
+    "categories": {
+      "essential": {
+        "title": "Essential",
+        "description": "Keep the site secure and remember your language, theme, and cookie choices."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "description": "Google Analytics (through Google Tag Manager) helps us understand which pages are visited and how the site performs. We never send your name, email, phone number, or form answers."
+      },
+      "advertising": {
+        "title": "Advertising & personalization",
+        "description": "Allows Google to measure the results of our advertising and personalize ads. Off unless you turn it on."
+      }
+    }
+  },
   "Privacy": {
     "meta": {
       "title": "Privacy Policy",
@@ -1278,7 +1310,7 @@
     },
     "title": "Privacy Policy",
     "lastUpdatedLabel": "Last updated",
-    "lastUpdated": "July 24, 2026",
+    "lastUpdated": "November 30, 2026",
     "intro": "CoreVia (“we,” “us,” “our”) respects your privacy. This policy explains what information we collect through this website and how we use it.",
     "sections": {
       "collect": {
@@ -1288,6 +1320,10 @@
       "use": {
         "heading": "How We Use Your Information",
         "body": "We use this information solely to respond to your inquiry, discuss your project, and provide a quote. We do not sell, rent, or share your information with third parties for marketing purposes."
+      },
+      "cookies": {
+        "heading": "Cookies & Analytics",
+        "body": "We use essential cookies and browser storage to keep this site secure and remember your language, theme, and cookie choices. Analytics cookies (Google Analytics 4, loaded through Google Tag Manager) and advertising cookies are used only if you allow them. Until you do, Google tags may send limited, cookieless measurement signals that do not use analytics or advertising identifiers. We never send your name, email address, phone number, or form answers to Google Analytics. You can change or withdraw your choice at any time under “Cookie preferences” in the footer; withdrawing removes the related Google cookies from your browser."
       },
       "retention": {
         "heading": "Data Retention",

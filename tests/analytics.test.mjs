@@ -17,13 +17,25 @@ import {
   pushGtmEvent,
   sanitizeParams,
 } from "../lib/analytics/gtm-events.ts";
+import { runInNewContext } from "node:vm";
+
 import { getCtaLocation } from "../lib/analytics/cta-location.ts";
+import { buildGtmLoaderScript, parseGtmId } from "../lib/analytics/gtm-snippet.ts";
 import {
-  CONSENT_DENIED_REGIONS,
+  ACCEPT_ALL,
+  CONSENT_MAX_AGE_DAYS,
+  CONSENT_SIGNALS,
+  CONSENT_STORAGE_KEY,
+  CONSENT_UPDATE_EVENT,
+  DEFAULT_CONSENT_STATE,
+  REJECT_ALL,
   buildConsentDefaultScript,
-  buildGtmLoaderScript,
-  parseGtmId,
-} from "../lib/analytics/gtm-snippet.ts";
+  parseStoredConsent,
+  saveConsent,
+  toConsentState,
+} from "../lib/analytics/consent.ts";
+
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
 const ORIGIN = "https://corevia-software.com";
 const portfolio = {
@@ -190,28 +202,158 @@ test("GTM loader loads the container once and installs no direct gtag.js", () =>
   assert.equal(script.includes("G-53RMTWP0FY"), false);
 });
 
-test("consent defaults deny advertising everywhere and analytics in EEA/UK/CH", () => {
-  const script = buildConsentDefaultScript();
-  const defaults = [...script.matchAll(/g\('consent','default',(\{.*?\})\);/g)].map((m) => m[1]);
-  assert.equal(defaults.length, 2);
-  for (const d of defaults) {
-    for (const signal of ["ad_storage", "ad_user_data", "ad_personalization"]) {
-      assert.match(d, new RegExp(`${signal}:'denied'`));
+/* ---------------------------------------------------------- consent mode v2 */
+
+const DAY = 24 * 60 * 60 * 1000;
+
+/** Execute the real inline <head> script with a given localStorage value. */
+function runHeadScript(stored) {
+  const dataLayer = [];
+  const window = {
+    dataLayer,
+    localStorage: { getItem: (key) => (key === CONSENT_STORAGE_KEY ? stored ?? null : null) },
+  };
+  runInNewContext(buildConsentDefaultScript(), { window, Date, JSON });
+  // gtag() pushes `arguments` objects; normalise them for assertions.
+  return dataLayer.map((entry) => Array.from(entry));
+}
+
+test("first visit: every optional signal is denied by default, everywhere", () => {
+  const commands = runHeadScript(null);
+  assert.equal(commands.length, 2);
+  const [[cmd, type, state], [set, key, on]] = commands;
+  assert.deepEqual([cmd, type], ["consent", "default"]);
+  assert.deepEqual({ ...state }, DEFAULT_CONSENT_STATE);
+  assert.equal("region" in state, false, "one global default, no regional auto-grant");
+  for (const signal of CONSENT_SIGNALS) assert.ok(signal in state, signal);
+  assert.equal(state.analytics_storage, "denied");
+  assert.equal(state.ad_storage, "denied");
+  assert.equal(state.security_storage, "granted");
+  assert.deepEqual([set, key, on], ["set", "ads_data_redaction", true]);
+});
+
+test("returning visitor: the saved choice is re-applied before GTM loads", () => {
+  for (const choice of [ACCEPT_ALL, REJECT_ALL, { analytics: true, advertising: false }]) {
+    const stored = JSON.stringify({ v: 1, ts: Date.now() - DAY, ...choice });
+    const commands = runHeadScript(stored);
+    assert.equal(commands.length, 3);
+    const [, , update] = commands[2];
+    assert.deepEqual(commands[2].slice(0, 2), ["consent", "update"]);
+    const expected = toConsentState(choice);
+    for (const [signal, value] of Object.entries(update)) {
+      assert.equal(value, expected[signal], `${signal} for ${JSON.stringify(choice)}`);
     }
   }
-  assert.match(defaults[0], /analytics_storage:'denied'/);
-  assert.match(defaults[0], /region:\[/);
-  assert.match(defaults[1], /analytics_storage:'granted'/);
-  assert.doesNotMatch(defaults[1], /region/);
-  for (const code of ["ES", "FR", "DE", "GB", "CH"]) {
-    assert.ok(CONSENT_DENIED_REGIONS.includes(code), code);
+});
+
+test("expired, outdated or malformed choices are ignored (banner asks again)", () => {
+  const old = Date.now() - (CONSENT_MAX_AGE_DAYS + 1) * DAY;
+  for (const raw of [
+    JSON.stringify({ v: 1, ts: old, analytics: true, advertising: true }),
+    JSON.stringify({ v: 0, ts: Date.now(), analytics: true, advertising: true }),
+    JSON.stringify({ v: 1, ts: Date.now(), analytics: "yes", advertising: true }),
+    "{not json",
+  ]) {
+    assert.equal(runHeadScript(raw).length, 2, raw);
+    assert.equal(parseStoredConsent(raw), null, raw);
   }
-  assert.ok(!CONSENT_DENIED_REGIONS.includes("CO") && !CONSENT_DENIED_REGIONS.includes("US"));
+  const valid = JSON.stringify({ v: 1, ts: Date.now(), analytics: true, advertising: false });
+  assert.deepEqual(
+    { ...parseStoredConsent(valid), ts: 0 },
+    { v: 1, ts: 0, analytics: true, advertising: false }
+  );
+});
+
+test("analytics and advertising consent are independent", () => {
+  const analyticsOnly = toConsentState({ analytics: true, advertising: false });
+  assert.equal(analyticsOnly.analytics_storage, "granted");
+  for (const s of ["ad_storage", "ad_user_data", "ad_personalization", "personalization_storage"]) {
+    assert.equal(analyticsOnly[s], "denied", s);
+  }
+  const adsOnly = toConsentState({ analytics: false, advertising: true });
+  assert.equal(adsOnly.analytics_storage, "denied");
+  assert.equal(adsOnly.ad_user_data, "granted");
+});
+
+test("saveConsent stores the choice, updates Google and clears withdrawn cookies", () => {
+  const original = globalThis.window;
+  const storage = new Map();
+  const written = [];
+  const document = {
+    get cookie() {
+      return "_ga=GA1.1.1; _ga_ABC=GS1; _gcl_au=1.1; NEXT_LOCALE=es";
+    },
+    set cookie(value) {
+      written.push(value);
+    },
+  };
+  try {
+    globalThis.window = {
+      dataLayer: [],
+      document,
+      location: { hostname: "www.corevia-software.com" },
+      localStorage: {
+        getItem: (k) => storage.get(k) ?? null,
+        setItem: (k, v) => storage.set(k, v),
+      },
+    };
+    saveConsent({ analytics: true, advertising: false }, 1_000);
+
+    const [command, event] = window.dataLayer;
+    assert.equal(Object.prototype.toString.call(command), "[object Arguments]");
+    assert.deepEqual(Array.from(command), [
+      "consent",
+      "update",
+      toConsentState({ analytics: true, advertising: false }),
+    ]);
+    assert.deepEqual(event, {
+      event: CONSENT_UPDATE_EVENT,
+      consent_analytics: "granted",
+      consent_advertising: "denied",
+    });
+    assert.deepEqual(JSON.parse(storage.get(CONSENT_STORAGE_KEY)), {
+      v: 1,
+      ts: 1_000,
+      analytics: true,
+      advertising: false,
+    });
+
+    // Advertising withdrawn: only ad cookies are expired, on every parent domain.
+    assert.ok(written.every((c) => c.startsWith("_gcl_au=;")), written.join(" | "));
+    assert.ok(written.some((c) => c.includes("domain=.corevia-software.com")));
+    assert.ok(written.every((c) => c.includes("Max-Age=0")));
+
+    written.length = 0;
+    saveConsent(REJECT_ALL, 2_000);
+    const cleared = new Set(written.map((c) => c.split("=")[0]));
+    assert.deepEqual([...cleared].sort(), ["_ga", "_ga_ABC", "_gcl_au"]);
+    assert.equal(cleared.has("NEXT_LOCALE"), false, "essential cookies are never touched");
+  } finally {
+    globalThis.window = original;
+  }
+});
+
+test("consent UI: equal-weight choices, no pre-ticked optional categories", () => {
+  const src = read("components/consent/cookie-consent.tsx");
+  for (const action of ["commit(ACCEPT_ALL)", "commit(REJECT_ALL)", "openPreferences"]) {
+    assert.ok(src.includes(action), action);
+  }
+  assert.match(src, /stored \? \{ analytics: stored\.analytics, advertising: stored\.advertising \} : REJECT_ALL/);
+  for (const locale of ["en", "es"]) {
+    const messages = JSON.parse(read(`messages/${locale}.json`));
+    const c = messages.CookieConsent;
+    assert.ok(c.acceptAll && c.rejectAll && c.customize && c.save, locale);
+    assert.ok(messages.Footer.cookiePreferences, `${locale} footer link`);
+    assert.ok(messages.Privacy.sections.cookies, `${locale} privacy disclosure`);
+  }
+  const es = JSON.parse(read("messages/es.json")).CookieConsent;
+  assert.deepEqual(
+    [es.acceptAll, es.rejectAll, es.customize],
+    ["Aceptar todas", "Rechazar las no esenciales", "Personalizar preferencias"]
+  );
 });
 
 /* ------------------------------------------------- source-level regressions */
-
-const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
 test("generate_lead fires once, only after a confirmed successful submission", () => {
   const src = read("components/sections/book-consultation/consultation-form-flow.tsx");
@@ -237,6 +379,8 @@ test("no direct GA4 installation and no hard-coded container ids in source", () 
     "components/analytics/analytics-tracker.tsx",
     "lib/analytics/gtm-events.ts",
     "lib/analytics/gtm-snippet.ts",
+    "lib/analytics/consent.ts",
+    "components/consent/cookie-consent.tsx",
   ];
   for (const file of files) {
     const src = read(file);

@@ -5,6 +5,7 @@
 export const privacySectionKeys = [
   "collect",
   "use",
+  "cookies",
   "retention",
   "clientPlatforms",
   "contact",

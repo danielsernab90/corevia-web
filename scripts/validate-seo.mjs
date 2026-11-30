@@ -302,6 +302,9 @@ async function checkPages(entries) {
       if (!/analytics_storage:'denied'/.test(html) || !/ad_user_data:'denied'/.test(html)) {
         fail(`${loc}: consent defaults are missing denied signals`);
       }
+      if (/(analytics_storage|ad_storage|ad_user_data|ad_personalization):'granted'/.test(html)) {
+        fail(`${loc}: an optional consent signal is granted by default`);
+      }
     } else if (gtmIds.size > 1) {
       fail(`${loc}: multiple GTM ids ${[...gtmIds].join(",")}`);
     }

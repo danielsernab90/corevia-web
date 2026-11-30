@@ -3,6 +3,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { FacebookIcon } from "@/components/icons/facebook-icon";
 import { InstagramIcon } from "@/components/icons/instagram-icon";
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
+import { isGtmEnabled } from "@/components/analytics/gtm";
+import { CookiePreferencesButton } from "@/components/consent/cookie-preferences-button";
 import { Container } from "@/components/layout/container";
 import { Divider } from "@/components/shared/divider";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
@@ -151,6 +153,11 @@ export async function Footer() {
             >
               {t("terms")}
             </Link>
+            {isGtmEnabled() ? (
+              <CookiePreferencesButton className="inline-flex min-h-9 cursor-pointer items-center px-1 text-caption text-[#94aab8] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+                {t("cookiePreferences")}
+              </CookiePreferencesButton>
+            ) : null}
             <LanguageSwitcher surface="onDark" />
             <ThemeToggle className="border-white/20 bg-transparent text-secondary-foreground hover:bg-white/10 hover:text-secondary-foreground" />
           </div>

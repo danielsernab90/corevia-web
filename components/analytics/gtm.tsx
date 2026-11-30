@@ -1,10 +1,7 @@
 import Script from "next/script";
 
-import {
-  buildConsentDefaultScript,
-  buildGtmLoaderScript,
-  parseGtmId,
-} from "@/lib/analytics/gtm-snippet";
+import { buildConsentDefaultScript } from "@/lib/analytics/consent";
+import { buildGtmLoaderScript, parseGtmId } from "@/lib/analytics/gtm-snippet";
 
 /**
  * Google Tag Manager bootstrap (container id from NEXT_PUBLIC_GTM_ID).
@@ -14,11 +11,15 @@ import {
  *   variable for the Production environment only.
  * - GTM is the single tag-management layer; the GA4 Google tag is configured
  *   inside the container. No direct gtag.js is installed anywhere.
- * - The consent-defaults script runs synchronously in <head>; the container
- *   itself loads asynchronously after hydration (no render blocking).
+ * - The consent-defaults script runs synchronously in <head> (and re-applies a
+ *   saved choice); the container itself loads asynchronously after hydration.
  */
+export function isGtmEnabled(): boolean {
+  return parseGtmId(process.env.NEXT_PUBLIC_GTM_ID) !== null;
+}
+
 export function GtmConsentDefaults() {
-  if (!parseGtmId(process.env.NEXT_PUBLIC_GTM_ID)) return null;
+  if (!isGtmEnabled()) return null;
 
   return (
     <script
