@@ -181,6 +181,14 @@ export function WorkPortfolio({
               if (!cover) return null;
               const isActive = project.prototypeId === activeProject?.prototypeId;
               const accent = project.accentColor;
+              // The flagship spans the row in the "All" view. Whatever is
+              // left is laid out two per row, so an odd remainder would leave
+              // the final card alone: give it the wide treatment instead.
+              const isFlagship = index === 0 && filter === "all";
+              const pairedCount = filtered.length - (filter === "all" ? 1 : 0);
+              const isWide =
+                isFlagship ||
+                (pairedCount % 2 === 1 && index === filtered.length - 1);
 
               return (
                 <article
@@ -190,7 +198,7 @@ export function WorkPortfolio({
                     isActive
                       ? "border-primary shadow-[0_16px_40px_rgb(15_23_42/0.08)]"
                       : "border-[#dce4e8] hover:-translate-y-0.5 hover:shadow-[0_14px_36px_#15344b19] motion-reduce:transform-none",
-                    index === 0 && filter === "all" && "md:col-span-2"
+                    isWide && "md:col-span-2"
                   )}
                 >
                   <button
@@ -201,7 +209,7 @@ export function WorkPortfolio({
                     <div
                       className={cn(
                         "relative overflow-hidden bg-muted",
-                        index === 0 && filter === "all"
+                        isWide
                           ? "aspect-[2.2] md:aspect-[2.6]"
                           : "aspect-[1.9]"
                       )}
@@ -211,7 +219,7 @@ export function WorkPortfolio({
                         alt={localizeText(cover.alt, locale)}
                         fill
                         sizes={
-                          index === 0 && filter === "all"
+                          isWide
                             ? "100vw"
                             : "(max-width: 768px) 100vw, 50vw"
                         }

@@ -30,7 +30,6 @@ const SECONDARY_PROJECT_IDS = [
   "la-gallinita",
   "montana-inmobiliaria",
   "odontologia-miguel-maya",
-  "dra-lida-uribe-berrio",
   "as-maderas",
   "glamping-el-paraiso",
   "cremebrulee",
@@ -85,7 +84,11 @@ export function HomeProjectGrid() {
         </SectionReveal>
 
         <Stagger className="mt-12 grid gap-6 sm:grid-cols-2">
-          {projects.map((project) => {
+          {projects.map((project, index) => {
+            // With an odd number of cards the last one would sit alone in the
+            // two-column grid; let it span the row as a horizontal card.
+            const isWide =
+              projects.length % 2 === 1 && index === projects.length - 1;
             if (!isSecondaryProjectId(project.id)) {
               throw new Error(`Unexpected homepage project ${project.id}`);
             }
@@ -98,9 +101,22 @@ export function HomeProjectGrid() {
             const blurb = t(`blurbs.${project.id}`);
 
             return (
-              <StaggerItem key={project.id}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card shadow-[0_12px_40px_rgb(15_23_42/0.04)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_48px_rgb(15_23_42/0.08)] motion-reduce:transform-none">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+              <StaggerItem
+                key={project.id}
+                className={cn(isWide && "sm:col-span-2")}
+              >
+                <article
+                  className={cn(
+                    "group flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card shadow-[0_12px_40px_rgb(15_23_42/0.04)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_48px_rgb(15_23_42/0.08)] motion-reduce:transform-none",
+                    isWide && "sm:flex-row"
+                  )}
+                >
+                  <div
+                    className={cn(
+                      "relative aspect-[16/10] overflow-hidden bg-muted",
+                      isWide && "sm:w-1/2 sm:shrink-0"
+                    )}
+                  >
                     <Image
                       src={cover.src}
                       alt={localizeText(cover.alt, locale)}
@@ -109,14 +125,24 @@ export function HomeProjectGrid() {
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     />
                   </div>
-                  <div className="flex flex-1 flex-col p-5 md:p-6">
+                  <div
+                    className={cn(
+                      "flex flex-1 flex-col p-5 md:p-6",
+                      isWide && "sm:justify-center"
+                    )}
+                  >
                     <p className="text-[11px] font-semibold tracking-[0.12em] text-primary uppercase">
                       {category}
                     </p>
                     <h3 className="mt-2 font-display text-h3 tracking-tight text-foreground">
                       {localizeText(project.name, locale)}
                     </h3>
-                    <p className="mt-2 flex-1 font-sans text-sm leading-relaxed text-muted-foreground">
+                    <p
+                      className={cn(
+                        "mt-2 font-sans text-sm leading-relaxed text-muted-foreground",
+                        !isWide && "flex-1"
+                      )}
+                    >
                       {blurb}
                     </p>
                     <div className="mt-5 flex flex-wrap gap-2">

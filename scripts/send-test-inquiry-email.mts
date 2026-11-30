@@ -36,7 +36,8 @@ function loadEnvLocal(): void {
 loadEnvLocal();
 
 const apiKey = process.env.RESEND_API_KEY?.trim();
-const to = process.env.INQUIRY_NOTIFY_EMAIL?.trim() || "danielsernab90@gmail.com";
+const to =
+  process.env.INQUIRY_NOTIFY_EMAIL?.trim() || "coreviasoftware1@gmail.com";
 const from =
   process.env.INQUIRY_FROM_EMAIL?.trim() ||
   "Corevia Inquiries <onboarding@resend.dev>";
@@ -99,15 +100,9 @@ const { subject, text, html } = buildInquiryEmail(
   }
 );
 
-const masked =
-  apiKey.length > 8
-    ? `${apiKey.slice(0, 5)}…${apiKey.slice(-4)} (len ${apiKey.length})`
-    : `<len ${apiKey.length}>`;
-
 console.log(
   `Sending ${useFallback ? "FALLBACK (no-schedule)" : "CALENDLY (booked)"} test email`
 );
-console.log(`  key:  ${masked}`);
 console.log(`  from: ${from}`);
 console.log(`  to:   ${to}`);
 console.log(`  subj: ${subject}`);

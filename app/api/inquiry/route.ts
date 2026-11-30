@@ -90,7 +90,8 @@ async function sendInquiryEmailNotification(
   meta: { dbSaved: boolean }
 ): Promise<{ sent: boolean; skippedReason?: string }> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const to = process.env.INQUIRY_NOTIFY_EMAIL?.trim() || "danielsernab90@gmail.com";
+  const to =
+    process.env.INQUIRY_NOTIFY_EMAIL?.trim() || "coreviasoftware1@gmail.com";
   const from =
     process.env.INQUIRY_FROM_EMAIL?.trim() || "Corevia Inquiries <onboarding@resend.dev>";
 
@@ -101,13 +102,8 @@ async function sendInquiryEmailNotification(
     return { sent: false, skippedReason: "RESEND_API_KEY not configured" };
   }
 
-  const maskedKey =
-    apiKey.length > 8
-      ? `${apiKey.slice(0, 5)}…${apiKey.slice(-4)} (len ${apiKey.length})`
-      : `<len ${apiKey.length}>`;
-  console.log(
-    `[inquiry] Attempting to send email via Resend — key ${maskedKey}, from="${from}", to="${to}"`
-  );
+  // Never log the API key (or any part of it) or the recipient/customer data.
+  console.log("[inquiry] Sending notification email via Resend.");
 
   try {
     const resend = new Resend(apiKey);
@@ -115,7 +111,7 @@ async function sendInquiryEmailNotification(
       dbSaved: meta.dbSaved,
       dbPath: getCommandStationDbPath(),
     });
-    const { error } = await resend.emails.send({
+    const { data: accepted, error } = await resend.emails.send({
       from,
       to: [to],
       subject,
@@ -128,6 +124,10 @@ async function sendInquiryEmailNotification(
       return { sent: false, skippedReason: error.message };
     }
 
+    // Resend accepted the request; this is dispatch, not inbox delivery.
+    console.log(
+      `[inquiry] Resend accepted notification email — messageId=${accepted?.id ?? "unknown"}`
+    );
     return { sent: true };
   } catch (error) {
     console.error("[inquiry] Resend email threw:", error);
