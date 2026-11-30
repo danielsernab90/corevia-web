@@ -9,6 +9,7 @@ import {
   getPageContext,
   getProjectIdFromPath,
   pushGtmEvent,
+  stripLocale,
   type PortfolioAnalyticsIndex,
 } from "@/lib/analytics/gtm-events";
 
@@ -18,9 +19,10 @@ type AnalyticsTrackerProps = {
 
 /**
  * One passive, document-level listener classifies link clicks (WhatsApp,
- * phone, email, social, portfolio live sites, consultation and service CTAs),
+ * phone, email, social, portfolio live sites, service and consultation CTAs),
  * so tracking lives in one place instead of being scattered across ~25
- * components. It never calls preventDefault and never delays navigation.
+ * components. A click produces at most one custom event. It never calls
+ * preventDefault and never delays navigation.
  *
  * Page views are NOT sent from here: the GTM Google tag already sends the
  * initial page_view and history-change page views (Enhanced Measurement), and
@@ -50,15 +52,15 @@ export function AnalyticsTracker({ portfolio }: AnalyticsTrackerProps) {
           pageOrigin: window.location.origin,
           portfolio: portfolioRef.current,
           service: {
-            id: anchor.getAttribute("data-analytics-service-id") ?? undefined,
-            name: anchor.getAttribute("data-analytics-service-name") ?? undefined,
+            name: anchor.getAttribute("data-analytics-service") ?? undefined,
           },
+          cta: anchor.getAttribute("data-analytics-cta") ?? undefined,
         });
         if (results.length === 0) return;
 
         const context = {
           ...getPageContext(window.location.pathname),
-          cta_location: getCtaLocation(anchor),
+          button_location: getCtaLocation(anchor),
         };
         for (const { event: name, params } of results) {
           pushGtmEvent(name, { ...context, ...params });
@@ -76,19 +78,21 @@ export function AnalyticsTracker({ portfolio }: AnalyticsTrackerProps) {
     };
   }, []);
 
-  // One portfolio_project_view per project-page navigation.
+  // One view_portfolio per project-page navigation. Keyed without the locale
+  // prefix so switching language on the same project is not counted as a new view.
   useEffect(() => {
-    if (!pathname || lastViewedPath.current === pathname) return;
-    lastViewedPath.current = pathname;
+    if (!pathname) return;
+    const viewKey = stripLocale(pathname);
+    if (lastViewedPath.current === viewKey) return;
+    lastViewedPath.current = viewKey;
 
     const projectId = getProjectIdFromPath(pathname);
     if (!projectId) return;
     const projectName = portfolioRef.current.projects[projectId];
     if (!projectName) return;
 
-    pushGtmEvent("portfolio_project_view", {
+    pushGtmEvent("view_portfolio", {
       ...getPageContext(pathname),
-      project_id: projectId,
       project_name: projectName,
     });
   }, [pathname]);

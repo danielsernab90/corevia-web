@@ -10,6 +10,7 @@
  * (Relative `.ts` imports are intentional — see tsconfig allowImportingTsExtensions.)
  */
 
+import { sanitizeAttribution, type Attribution } from "./analytics/attribution.ts";
 import {
   companySizeOptions,
   industryOptions,
@@ -32,6 +33,11 @@ export type InquiryBody = ConsultationFormData & {
   language?: "en" | "es";
   /** Client-generated idempotency key (one per form instance). */
   submissionId?: string;
+  /**
+   * Consent-gated campaign attribution (first/latest touch) for CRM hand-off.
+   * Sanitised server-side; absent when the visitor did not consent.
+   */
+  attribution?: Attribution;
 };
 
 export type ParsedInquiry =
@@ -161,6 +167,7 @@ export function parseInquiryBody(raw: unknown): ParsedInquiry {
       scheduledViaCalendly,
       language,
       submissionId,
+      attribution: sanitizeAttribution(body.attribution) ?? undefined,
     },
   };
 }

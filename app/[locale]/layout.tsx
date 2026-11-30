@@ -11,7 +11,9 @@ import {
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { FloatingWhatsApp } from "@/components/shared/floating-whatsapp";
 import { AnalyticsTracker } from "@/components/analytics/analytics-tracker";
+import { AttributionCapture } from "@/components/analytics/attribution-capture";
 import {
   GtmConsentDefaults,
   GtmLoader,
@@ -139,6 +141,7 @@ export default async function LocaleLayout({
       >
         <GtmLoader />
         <AnalyticsTracker portfolio={buildPortfolioAnalyticsIndex()} />
+        <AttributionCapture />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -157,6 +160,7 @@ export default async function LocaleLayout({
               <div className="flex-1">{children}</div>
               <Footer />
             </div>
+            <FloatingWhatsApp />
             {isGtmEnabled() ? <CookieConsent /> : null}
           </NextIntlClientProvider>
         </ThemeProvider>

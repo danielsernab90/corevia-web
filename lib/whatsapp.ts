@@ -14,7 +14,7 @@ export const WHATSAPP_E164_DIGITS = COLOMBIA_WHATSAPP_E164_DIGITS;
 /** @deprecated Prefer WHATSAPP_E164_DIGITS */
 const WHATSAPP_PHONE = WHATSAPP_E164_DIGITS;
 
-type WhatsAppIntent = "default" | "referral" | "card";
+export type WhatsAppIntent = "default" | "referral" | "card" | "floating";
 
 const WHATSAPP_PREFILL: Record<WhatsAppIntent, Record<AppLocale, string>> = {
   default: {
@@ -24,6 +24,11 @@ const WHATSAPP_PREFILL: Record<WhatsAppIntent, Record<AppLocale, string>> = {
   referral: {
     en: "Hi, I came from a referral and want to learn more",
     es: "Hola, vengo de una referencia y quiero saber más",
+  },
+  /** Global floating button (visitor has not seen any page-specific context). */
+  floating: {
+    en: "Hello, I'm interested in learning more about CoreVia's digital solutions for my business.",
+    es: "Hola, estoy interesado en conocer más sobre las soluciones digitales de CoreVia para mi negocio.",
   },
   card: {
     en: "Hi! I scanned your Corevia business card and want to learn more.",

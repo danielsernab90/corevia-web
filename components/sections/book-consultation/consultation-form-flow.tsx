@@ -17,7 +17,8 @@ import {
   validateContactFields,
 } from "@/components/sections/book-consultation/booking-form-shared";
 import { getContactIssues } from "@/lib/consultation-validation";
-import { trackGenerateLead } from "@/lib/analytics/track";
+import { readAttribution } from "@/lib/analytics/attribution";
+import { trackFormStart, trackGenerateLead } from "@/lib/analytics/track";
 import { BrandCheckBadge } from "@/components/shared/brand-check-badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -142,6 +143,8 @@ export function ConsultationFormFlow({
   const submitLockRef = useRef(false);
   /** generate_lead fires at most once per form instance. */
   const leadTrackedRef = useRef(false);
+  /** form_start fires at most once per form instance. */
+  const formStartedRef = useRef(false);
   /**
    * Records whether Calendly confirmed a real booking, so the notification
    * email can say which path the client took. This never gates submission —
@@ -251,6 +254,30 @@ export function ConsultationFormFlow({
     );
   };
 
+  // form_start: the first real interaction (typing, choosing or pressing into a
+  // field) with this form instance. Focus alone is ignored because a dialog may
+  // focus its first field on open without any visitor action.
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const onInteract = (event: Event) => {
+      if (formStartedRef.current) return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (!target.closest("input, textarea, select, label")) return;
+      formStartedRef.current = true;
+      trackFormStart(container);
+    };
+    container.addEventListener("input", onInteract, true);
+    container.addEventListener("change", onInteract, true);
+    container.addEventListener("pointerdown", onInteract, true);
+    return () => {
+      container.removeEventListener("input", onInteract, true);
+      container.removeEventListener("change", onInteract, true);
+      container.removeEventListener("pointerdown", onInteract, true);
+    };
+  }, []);
+
   /**
    * Single submission path used by Submit inquiry (quick) and Finish (full).
    * Re-validates the required contact fields so no shortcut can bypass them.
@@ -285,6 +312,9 @@ export function ConsultationFormFlow({
           scheduledViaCalendly,
           source: inquirySource,
           submissionId,
+          // Consent-gated campaign attribution (null without consent). Goes to
+          // our own backend only — never to Google Analytics.
+          attribution: readAttribution(),
         }),
       });
 
@@ -303,7 +333,7 @@ export function ConsultationFormFlow({
       // counted, and never more than once per form instance.
       if (!leadTrackedRef.current) {
         leadTrackedRef.current = true;
-        trackGenerateLead(containerRef.current);
+        trackGenerateLead(containerRef.current, submissionId);
       }
       setStep(CONFIRMATION_STEP);
     } catch (error) {

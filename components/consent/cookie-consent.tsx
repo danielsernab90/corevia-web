@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -41,6 +41,7 @@ export function CookieConsent() {
   const [bannerOpen, setBannerOpen] = useState(false);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
   const [draft, setDraft] = useState<ConsentChoices>(REJECT_ALL);
+  const bannerRef = useRef<HTMLElement>(null);
 
   const openPreferences = useCallback(() => {
     const stored = readStoredConsent();
@@ -57,6 +58,28 @@ export function CookieConsent() {
     return () => window.removeEventListener(OPEN_COOKIE_PREFERENCES_EVENT, openPreferences);
   }, [openPreferences]);
 
+  // Publish the banner height so fixed floating controls (the WhatsApp button)
+  // can rise above it instead of overlapping its buttons.
+  const bannerVisible = bannerOpen && !preferencesOpen;
+  useEffect(() => {
+    const root = document.documentElement;
+    const banner = bannerRef.current;
+    if (!bannerVisible || !banner) {
+      root.style.removeProperty("--cookie-banner-offset");
+      return;
+    }
+    const publish = () =>
+      root.style.setProperty("--cookie-banner-offset", `${banner.offsetHeight}px`);
+    publish();
+    const observer =
+      typeof ResizeObserver === "function" ? new ResizeObserver(publish) : null;
+    observer?.observe(banner);
+    return () => {
+      observer?.disconnect();
+      root.style.removeProperty("--cookie-banner-offset");
+    };
+  }, [bannerVisible, ready]);
+
   const commit = useCallback((choices: ConsentChoices) => {
     saveConsent(choices);
     setBannerOpen(false);
@@ -69,6 +92,7 @@ export function CookieConsent() {
     <>
       {bannerOpen && !preferencesOpen ? (
         <motion.section
+          ref={bannerRef}
           aria-labelledby={titleId}
           aria-describedby={descriptionId}
           data-analytics-location="cookie_banner"

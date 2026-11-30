@@ -11,8 +11,8 @@ import {
   buildPayload,
   classifyLinkClick,
   getPageContext,
-  getPageType,
   getProjectIdFromPath,
+  isValidEventId,
   looksSensitive,
   pushGtmEvent,
   sanitizeParams,
@@ -48,14 +48,13 @@ const classify = (href, extra = {}) =>
 /* ---------------------------------------------------------------- payloads */
 
 test("payload carries only allowlisted parameters", () => {
-  const payload = buildPayload("service_click", {
-    service_id: "customSoftware",
-    service_name: "Custom Software",
+  const payload = buildPayload("view_service", {
+    service_name: "customSoftware",
     // @ts-expect-error — not allowlisted, must be dropped
     customer_name: "Ana Pérez",
   });
-  assert.equal(payload.event, "service_click");
-  assert.equal(payload.service_id, "customSoftware");
+  assert.equal(payload.event, "view_service");
+  assert.equal(payload.service_name, "customSoftware");
   assert.equal("customer_name" in payload, false);
   for (const key of Object.keys(payload)) {
     assert.ok(key === "event" || ALLOWED_PARAM_KEYS.includes(key), key);
@@ -63,9 +62,9 @@ test("payload carries only allowlisted parameters", () => {
 });
 
 test("absent keys are reset so GTM does not reuse stale values", () => {
-  const payload = buildPayload("language_switch", { from_locale: "en", to_locale: "es" });
-  assert.equal(payload.service_id, undefined);
-  assert.ok("service_id" in payload, "key present (as undefined) to overwrite GTM state");
+  const payload = buildPayload("language_switch", { previous_language: "en", selected_language: "es" });
+  assert.equal(payload.service_name, undefined);
+  assert.ok("service_name" in payload, "key present (as undefined) to overwrite GTM state");
 });
 
 test("personal data and sensitive strings are dropped", () => {
@@ -77,12 +76,13 @@ test("personal data and sensitive strings are dropped", () => {
   assert.equal(looksSensitive("CRM, Dashboards y Sistemas de Gestión"), false);
 
   const clean = sanitizeParams({
-    cta_location: "ana@example.com",
+    button_location: "ana@example.com",
     destination_domain: "https://wa.me/573243135964?text=Hola",
     service_name: "3243135964",
-    project_id: "summit",
+    project_name: "Summit",
+    page_path: "/en/work?email=a@b.co",
   });
-  assert.deepEqual(clean, { project_id: "summit" });
+  assert.deepEqual(clean, { project_name: "Summit" });
 });
 
 test("values longer than 100 characters are dropped", () => {
@@ -113,35 +113,54 @@ test("tel: and mailto: links never include the number or address", () => {
   assert.equal(JSON.stringify(buildPayload(mail.event, mail.params)).includes("example"), false);
 });
 
-test("social links map to a platform", () => {
+test("social links are generic cta_click events named after the platform", () => {
   assert.deepEqual(classify("https://www.instagram.com/corevia_software/")[0], {
-    event: "social_click",
-    params: { social_platform: "instagram", destination_domain: "www.instagram.com" },
+    event: "cta_click",
+    params: { cta_name: "instagram", destination_domain: "www.instagram.com" },
   });
-  assert.equal(classify("https://www.facebook.com/coreviasoftware/")[0].params.social_platform, "facebook");
+  assert.equal(classify("https://www.facebook.com/coreviasoftware/")[0].params.cta_name, "facebook");
 });
 
-test("portfolio live-site links carry stable id and domain only", () => {
+test("portfolio live-site links are demo_click with project name and domain only", () => {
   const [hit] = classify("https://construction-os-eta.vercel.app/");
-  assert.equal(hit.event, "portfolio_live_site_click");
+  assert.equal(hit.event, "demo_click");
   assert.deepEqual(hit.params, {
-    project_id: "summit",
     project_name: "Summit & Stone — Construction OS",
     destination_domain: "construction-os-eta.vercel.app",
   });
 });
 
-test("consultation links are recognised in both languages", () => {
-  assert.equal(classify("/en/book-consultation")[0].event, "consultation_click");
-  assert.equal(classify("/es/book-consultation/")[0].event, "consultation_click");
+test("consultation links are cta_click(book_consultation) in both languages", () => {
+  for (const href of ["/en/book-consultation", "/es/book-consultation/"]) {
+    assert.deepEqual(classify(href), [
+      { event: "cta_click", params: { cta_name: "book_consultation" } },
+    ]);
+  }
   assert.deepEqual(classify("/en/services"), []);
 });
 
-test("a service CTA fires service_click and (as it leads to booking) consultation_click", () => {
-  const events = classify("/es/book-consultation", {
-    service: { id: "aiAutomation", name: "IA y Automatización Inteligente" },
-  }).map((r) => r.event);
-  assert.deepEqual(events, ["service_click", "consultation_click"]);
+test("a service card CTA is exactly one view_service event (no double count)", () => {
+  const results = classify("/es/book-consultation", { service: { name: "aiAutomation" } });
+  assert.deepEqual(results, [{ event: "view_service", params: { service_name: "aiAutomation" } }]);
+});
+
+test("an explicit data-analytics-cta names the CTA; service markers still win", () => {
+  assert.deepEqual(classify("/en/about", { cta: "meet_the_team" }), [
+    { event: "cta_click", params: { cta_name: "meet_the_team" } },
+  ]);
+  assert.equal(classify("/en/x", { cta: "a", service: { name: "b" } })[0].event, "view_service");
+  assert.deepEqual(classify("https://example.org/", { cta: "a" }), [], "external links are not CTAs");
+});
+
+test("every link produces at most one event", () => {
+  const hrefs = [
+    "tel:+14706832542", "mailto:a@b.co", "https://wa.me/573243135964",
+    "https://www.instagram.com/x", "https://construction-os-eta.vercel.app/",
+    "/en/book-consultation", "/en/services",
+  ];
+  for (const href of hrefs) {
+    assert.ok(classify(href, { service: { name: "s" }, cta: "c" }).length <= 1, href);
+  }
 });
 
 test("unrelated, unsafe or malformed links produce no event", () => {
@@ -152,12 +171,13 @@ test("unrelated, unsafe or malformed links produce no event", () => {
 
 /* ------------------------------------------------------------ page context */
 
-test("page type and locale derive from the URL", () => {
-  assert.equal(getPageType("/en"), "home");
-  assert.equal(getPageType("/es/services"), "services");
-  assert.equal(getPageType("/en/work/summit"), "project");
-  assert.equal(getPageType("/es/book-consultation"), "book_consultation");
-  assert.deepEqual(getPageContext("/es/contact"), { page_locale: "es", page_type: "contact" });
+test("page_path and page_language derive from the URL (pathname only)", () => {
+  assert.deepEqual(getPageContext("/es/contact"), { page_path: "/es/contact", page_language: "es" });
+  assert.deepEqual(getPageContext("/en"), { page_path: "/en", page_language: "en" });
+  assert.deepEqual(getPageContext("/en/work/summit?utm_source=x#top"), {
+    page_path: "/en/work/summit",
+    page_language: "en",
+  });
   assert.equal(getProjectIdFromPath("/es/work/cgs-operations-hub"), "cgs-operations-hub");
   assert.equal(getProjectIdFromPath("/en/work"), undefined);
 });
@@ -168,10 +188,15 @@ test("pushGtmEvent pushes one object to dataLayer and never throws", () => {
   const original = globalThis.window;
   try {
     globalThis.window = { dataLayer: [] };
-    const payload = pushGtmEvent("generate_lead", { contact_method: "form", page_locale: "en" });
+    const payload = pushGtmEvent("generate_lead", { contact_method: "form", page_language: "en" });
     assert.equal(window.dataLayer.length, 1);
     assert.equal(window.dataLayer[0].event, "generate_lead");
     assert.equal(payload.contact_method, "form");
+    assert.ok(isValidEventId(payload.event_id), "every event carries a unique event_id");
+    const second = pushGtmEvent("generate_lead", { contact_method: "form" });
+    assert.notEqual(second.event_id, payload.event_id);
+    const own = pushGtmEvent("generate_lead", { event_id: "sub-abc12345" });
+    assert.equal(own.event_id, "sub-abc12345", "a caller-supplied id (submission id) is preserved");
 
     globalThis.window = { dataLayer: Object.freeze([]) }; // push() throws
     assert.equal(pushGtmEvent("generate_lead"), null);
@@ -416,7 +441,7 @@ function fakeEl({ tag = "div", attrs = {}, parent = null } = {}) {
   return el;
 }
 
-test("cta_location uses explicit markers, never bare header/dialog tags", () => {
+test("button_location uses explicit markers, never bare header/dialog tags", () => {
   const siteHeader = fakeEl({ tag: "header", attrs: { "data-analytics-location": "header" } });
   assert.equal(getCtaLocation(fakeEl({ parent: siteHeader })), "header");
 
@@ -441,5 +466,5 @@ test("mobile menu booking button passes event so cta_location resolves to mobile
 
 test("consultation form passes container ref so generate_lead captures its placement", () => {
   const src = read("components/sections/book-consultation/consultation-form-flow.tsx");
-  assert.match(src, /trackGenerateLead\(containerRef\.current\)/);
+  assert.match(src, /trackGenerateLead\(containerRef\.current, submissionId\)/);
 });

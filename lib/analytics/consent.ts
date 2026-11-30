@@ -28,6 +28,9 @@ export const OPEN_COOKIE_PREFERENCES_EVENT = "corevia:open-cookie-preferences";
 /** dataLayer event pushed after every saved choice (usable as a GTM trigger). */
 export const CONSENT_UPDATE_EVENT = "cookie_consent_update";
 
+/** Window event dispatched after every saved choice (detail = ConsentChoices). */
+export const CONSENT_CHANGED_WINDOW_EVENT = "corevia:consent-changed";
+
 export type ConsentChoices = { analytics: boolean; advertising: boolean };
 
 export type StoredConsent = ConsentChoices & { v: number; ts: number };
@@ -219,6 +222,9 @@ export function saveConsent(choices: ConsentChoices, now: number = Date.now()): 
     });
     if (!choices.analytics) clearCookies(ANALYTICS_COOKIE);
     if (!choices.advertising) clearCookies(ADVERTISING_COOKIE);
+    if (typeof w.dispatchEvent === "function") {
+      w.dispatchEvent(new CustomEvent(CONSENT_CHANGED_WINDOW_EVENT, { detail: choices }));
+    }
   } catch {
     // Consent handling must never break the page.
   }

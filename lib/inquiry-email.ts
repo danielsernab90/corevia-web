@@ -1,3 +1,4 @@
+import type { Attribution, AttributionTouch } from "@/lib/analytics/attribution";
 import type { ConsultationFormData } from "@/lib/consultation";
 import enMessages from "@/messages/en.json";
 
@@ -15,6 +16,8 @@ export type InquiryEmailInput = ConsultationFormData & {
   source?: string;
   /** True only when Calendly confirmed an actual booking via postMessage. */
   scheduledViaCalendly?: boolean;
+  /** Consent-gated campaign attribution captured by the website, if any. */
+  attribution?: Attribution;
 };
 
 export type InquiryEmailMeta = {
@@ -138,6 +141,7 @@ export function buildInquiryEmail(
         { label: "What this means", value: schedulingSummary(path) },
       ],
     },
+    ...attributionSections(data.attribution),
     {
       heading: "Submission Details",
       rows: [
@@ -163,6 +167,34 @@ export function buildInquiryEmail(
     text: renderText(sections, path),
     html: renderHtml(sections, path, data),
   };
+}
+
+function touchRows(prefix: string, touch: AttributionTouch): { label: string; value: string }[] {
+  const rows: { label: string; value: string }[] = [
+    { label: `${prefix} source`, value: orNotProvided(touch.utm_source) },
+    { label: `${prefix} medium`, value: orNotProvided(touch.utm_medium) },
+    { label: `${prefix} campaign`, value: orNotProvided(touch.utm_campaign) },
+    { label: `${prefix} landing page`, value: orNotProvided(touch.landing_page) },
+    { label: `${prefix} referrer`, value: touch.referrer ?? "Direct / none" },
+  ];
+  if (touch.utm_content) rows.push({ label: `${prefix} content`, value: touch.utm_content });
+  if (touch.utm_term) rows.push({ label: `${prefix} term`, value: touch.utm_term });
+  if (touch.fbclid) rows.push({ label: `${prefix} fbclid`, value: touch.fbclid });
+  return rows;
+}
+
+/** Marketing attribution for the business only; shown when the visitor consented. */
+function attributionSections(attribution?: Attribution): Section[] {
+  if (!attribution) return [];
+  return [
+    {
+      heading: "Campaign Attribution",
+      rows: [
+        ...touchRows("First touch:", attribution.first),
+        ...touchRows("Latest touch:", attribution.latest),
+      ],
+    },
+  ];
 }
 
 function renderText(sections: Section[], path: SchedulingPath): string {
