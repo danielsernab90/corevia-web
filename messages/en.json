@@ -565,6 +565,10 @@
       "finish": "Finish",
       "submit": "Submit Inquiry",
       "submitting": "Submitting…",
+      "skip": "Skip",
+      "submitInquiry": "Submit inquiry",
+      "requiredNote": "Only your name and phone number are required.",
+      "optionalStepNote": "Optional — skip anything you'd rather not answer.",
       "submitError": "Something went wrong saving your inquiry. Please try again.",
       "stepOf": "Step {current} of {total}",
       "steps": {
@@ -609,7 +613,8 @@
         "companySize": "Company Size",
         "otherService": "Please tell us what you're looking for.",
         "challenge": "Describe your challenge",
-        "selectPlaceholder": "Select an option"
+        "selectPlaceholder": "Select an option",
+        "optional": "Optional"
       },
       "leadSources": {
         "businessCard": "Business Card",

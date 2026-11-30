@@ -6,6 +6,7 @@ import {
   IsString,
   MaxLength,
   MinLength,
+  ValidateIf,
 } from "class-validator";
 
 /**
@@ -28,9 +29,15 @@ export class CreateLeadDto {
   @MaxLength(200)
   businessName?: string | null;
 
+  /**
+   * Optional: website inquiries only require name + phone. A missing or empty
+   * email is stored as "" (the column is NOT NULL); a provided one must be valid.
+   */
+  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined && value !== null && value !== "")
   @IsEmail()
   @MaxLength(320)
-  email!: string;
+  email?: string | null;
 
   @IsString()
   @IsNotEmpty()

@@ -35,6 +35,7 @@
   --color-warning-foreground: var(--warning-foreground);
   --color-error: var(--error);
   --color-error-foreground: var(--error-foreground);
+  --color-error-text: var(--error-text);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
@@ -180,6 +181,8 @@
   --warning-foreground: #0b0f19;
   --error: #ef4444;
   --error-foreground: #ffffff;
+  /* AA-contrast error copy on the page background (3.76:1 → 6.47:1). */
+  --error-text: #b91c1c;
   --destructive: var(--error);
 
   --border: #e4e8f1;
@@ -249,6 +252,7 @@
   --warning-foreground: #422006;
   --error: #ef4444;
   --error-foreground: #ffffff;
+  --error-text: #f87171;
   --destructive: var(--error);
 
   --border: rgb(228 232 241 / 14%);
@@ -444,6 +448,53 @@
 
   body {
     @apply bg-background font-sans text-body font-normal text-foreground;
+  }
+
+  /*
+   * Form controls — readability guarantees.
+   * Controls paint their own text/background from theme tokens; they must never
+   * inherit colour from a surrounding section (e.g. text-secondary-foreground
+   * inside a dark band), which previously produced white-on-white typing.
+   * color-scheme makes native UI (select popups, scrollbars, autofill) follow
+   * the *site* theme, including a manual toggle that differs from the OS.
+   */
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="select"] {
+    color-scheme: light;
+  }
+  .dark [data-slot="input"],
+  .dark [data-slot="textarea"],
+  .dark [data-slot="select"] {
+    color-scheme: dark;
+  }
+  [data-slot="select"] option {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  [data-slot="input"]::selection,
+  [data-slot="textarea"]::selection {
+    background-color: color-mix(in srgb, var(--ring) 35%, transparent);
+    color: var(--foreground);
+  }
+  /* Browser autofill forces its own colours; re-assert theme-aware ones. */
+  [data-slot="input"]:-webkit-autofill,
+  [data-slot="input"]:-webkit-autofill:hover,
+  [data-slot="input"]:-webkit-autofill:focus,
+  [data-slot="textarea"]:-webkit-autofill,
+  [data-slot="select"]:-webkit-autofill {
+    -webkit-text-fill-color: var(--foreground);
+    caret-color: var(--foreground);
+    -webkit-box-shadow: 0 0 0 1000px var(--background) inset;
+    box-shadow: 0 0 0 1000px var(--background) inset;
+    transition: background-color 600000s ease-in-out 0s;
+  }
+  [data-slot="input"]:autofill,
+  [data-slot="textarea"]:autofill,
+  [data-slot="select"]:autofill {
+    -webkit-text-fill-color: var(--foreground);
+    caret-color: var(--foreground);
+    box-shadow: 0 0 0 1000px var(--background) inset;
   }
 
   /* Fallback focus ring — components may refine with ring utilities */

@@ -16,6 +16,7 @@ import {
   Field,
   validateContactFields,
 } from "@/components/sections/book-consultation/booking-form-shared";
+import { getContactIssues } from "@/lib/consultation-validation";
 import { trackGenerateLead } from "@/lib/analytics/track";
 import { BrandCheckBadge } from "@/components/shared/brand-check-badge";
 import { Button } from "@/components/ui/button";
@@ -67,6 +68,14 @@ const initialForm: ConsultationFormData = {
 
 type FieldErrors = Partial<Record<keyof ConsultationFormData, string>>;
 
+/** One idempotency key per form instance (server replays repeat submits). */
+function createSubmissionId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `sub-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
 function buildCalendlySrc(
   baseUrl: string,
   data: ConsultationFormData
@@ -104,9 +113,11 @@ export type ConsultationFormFlowProps = {
 
 /**
  * Canonical consultation flow:
- * steps 0–3 collect data → step 4 optional Calendly + Done submits
- * /api/inquiry → step 5 confirmation only after a successful persist.
- * Calendly postMessage never gates success.
+ * step 0 collects the only REQUIRED data (full name + phone) plus optional
+ * contact extras; steps 1–3 are fully optional (Skip / Continue / Submit
+ * inquiry); step 4 optional Calendly + Finish. Every submission path calls the
+ * same `submitInquiry()` → /api/inquiry; step 5 confirmation shows only after a
+ * successful persist. Calendly postMessage never gates success.
  */
 export function ConsultationFormFlow({
   variant = "inline",
@@ -126,6 +137,11 @@ export function ConsultationFormFlow({
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionId] = useState(createSubmissionId);
+  /** Synchronous single-flight guard: state updates are too slow for rapid double clicks. */
+  const submitLockRef = useRef(false);
+  /** generate_lead fires at most once per form instance. */
+  const leadTrackedRef = useRef(false);
   /**
    * Records whether Calendly confirmed a real booking, so the notification
    * email can say which path the client took. This never gates submission —
@@ -202,43 +218,59 @@ export function ConsultationFormFlow({
     });
   };
 
-  const validateStep = (current: number): boolean => {
-    const nextErrors: FieldErrors = {};
-
-    if (current === 0) {
-      Object.assign(
-        nextErrors,
-        validateContactFields(form, {
-          required: t("errors.required"),
-          email: t("errors.email"),
-          phoneRequired: t("errors.phoneRequired"),
-          phone: t("errors.phone"),
-        })
-      );
-    }
-
-    if (current === 1) {
-      if (!form.industry) nextErrors.industry = t("errors.required");
-      if (!form.role) nextErrors.role = t("errors.required");
-      if (!form.companySize) nextErrors.companySize = t("errors.required");
-    }
-
-    if (current === 2) {
-      if (form.services.length === 0) nextErrors.services = t("errors.services");
-      if (form.services.includes("other") && !form.otherService.trim()) {
-        nextErrors.otherService = t("errors.otherService");
-      }
-    }
-
-    // Step 3 (challenge) is optional — no validation.
-
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
+  const contactMessages = {
+    required: t("errors.required"),
+    email: t("errors.email"),
+    phoneRequired: t("errors.phoneRequired"),
+    phone: t("errors.phone"),
   };
 
+  /**
+   * Only step 0 can block progress (full name + phone; email only if filled).
+   * Steps 1–3 are optional: nothing in them is ever required.
+   */
+  const validateStep = (current: number): boolean => {
+    const nextErrors: FieldErrors =
+      current === 0 ? validateContactFields(form, contactMessages) : {};
+    setErrors(nextErrors);
+    const valid = Object.keys(nextErrors).length === 0;
+    if (!valid) focusFirstInvalidField();
+    return valid;
+  };
+
+  /** Moves keyboard/screen-reader focus to the first field flagged invalid. */
+  const focusFirstInvalidField = () => {
+    // Wait for the error state to render so `aria-invalid` is in the DOM.
+    // (two frames: the step may also be switching back to the contact step)
+    window.requestAnimationFrame(() =>
+      window.requestAnimationFrame(() => {
+        containerRef.current
+          ?.querySelector<HTMLElement>('[aria-invalid="true"]')
+          ?.focus();
+      }),
+    );
+  };
+
+  /**
+   * Single submission path used by Submit inquiry (quick) and Finish (full).
+   * Re-validates the required contact fields so no shortcut can bypass them.
+   */
   const submitInquiry = async () => {
+    if (submitLockRef.current) return;
+
+    const contactErrors = validateContactFields(form, contactMessages);
+    if (Object.keys(contactErrors).length > 0) {
+      setErrors(contactErrors);
+      setSubmitError(null);
+      setStep(0);
+      focusFirstInvalidField();
+      return;
+    }
+
+    submitLockRef.current = true;
     setSubmitError(null);
     setIsSubmitting(true);
+    let succeeded = false;
 
     try {
       const response = await fetch("/api/inquiry", {
@@ -252,6 +284,7 @@ export function ConsultationFormFlow({
             : null,
           scheduledViaCalendly,
           source: inquirySource,
+          submissionId,
         }),
       });
 
@@ -265,13 +298,20 @@ export function ConsultationFormFlow({
         return;
       }
 
-      // Server confirmed the inquiry was stored — the only place a lead is counted.
-      trackGenerateLead(containerRef.current);
+      succeeded = true;
+      // Server confirmed the inquiry was stored — the only place a lead is
+      // counted, and never more than once per form instance.
+      if (!leadTrackedRef.current) {
+        leadTrackedRef.current = true;
+        trackGenerateLead(containerRef.current);
+      }
       setStep(CONFIRMATION_STEP);
     } catch (error) {
       console.error("[inquiry] Network error:", error);
       setSubmitError(t("submitError"));
     } finally {
+      // After success the lock stays closed; only failures may be retried.
+      if (!succeeded) submitLockRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -280,6 +320,14 @@ export function ConsultationFormFlow({
     if (!validateStep(step)) return;
     setSubmitError(null);
     // After challenge (step 3) → schedule; otherwise stay within 0–3.
+    setStep((prev) => Math.min(prev + 1, SCHEDULE_STEP));
+  };
+
+  /** Skip an all-optional step. Never offered on step 0, so required fields can't be bypassed. */
+  const goSkip = () => {
+    if (step === 0 || isSchedule) return;
+    setErrors({});
+    setSubmitError(null);
     setStep((prev) => Math.min(prev + 1, SCHEDULE_STEP));
   };
 
@@ -303,6 +351,19 @@ export function ConsultationFormFlow({
   }, [onRequestClose]);
 
   const progressLabel = t("stepOf", { current: step + 1, total: FORM_STEPS });
+
+  const isDataStep = step < FORM_STEPS;
+  const isOptionalStep = step > 0 && step < FORM_STEPS;
+  const requiredContactReady = (() => {
+    const issues = getContactIssues({
+      fullName: form.fullName,
+      phone: form.phone,
+    });
+    return !issues.fullName && !issues.phone;
+  })();
+  // Quick submit: always on optional steps (name/phone were validated to get
+  // here, and are re-checked on click); on step 0 only once they're valid.
+  const showQuickSubmit = isDataStep && (isOptionalStep || requiredContactReady);
 
   const stepTitle =
     step === 0
@@ -329,7 +390,9 @@ export function ConsultationFormFlow({
     <div
       ref={containerRef}
       className={cn(
-        "flex min-h-0 flex-1 flex-col overflow-hidden bg-background",
+        // The card paints its own background AND text colour so nothing inside
+        // inherits from a surrounding section (e.g. the white text of tone="dark").
+        "flex min-h-0 flex-1 flex-col overflow-hidden bg-background text-foreground",
         variant === "inline" && "rounded-2xl border border-border",
         className
       )}
@@ -377,6 +440,9 @@ export function ConsultationFormFlow({
               <Description className="mt-1 text-sm text-muted-foreground">
                 {stepDescription}
               </Description>
+              <p className="mt-1 text-caption text-muted-foreground">
+                {step === 0 ? t("requiredNote") : t("optionalStepNote")}
+              </p>
             </>
           )}
         </div>
@@ -409,6 +475,7 @@ export function ConsultationFormFlow({
                   fullName: t("fields.fullName"),
                   businessName: t("fields.businessName"),
                   businessNameOptional: t("fields.businessNameOptional"),
+                  optional: t("fields.optional"),
                   email: t("fields.email"),
                   phone: t("fields.phone"),
                   referredBy: t("fields.referredBy"),
@@ -433,6 +500,7 @@ export function ConsultationFormFlow({
                 <Field
                   id={`${idPrefix}industry`}
                   label={t("fields.industry")}
+                  hint={t("fields.optional")}
                   error={errors.industry}
                 >
                   <Select
@@ -457,6 +525,7 @@ export function ConsultationFormFlow({
                 <Field
                   id={`${idPrefix}role`}
                   label={t("fields.role")}
+                  hint={t("fields.optional")}
                   error={errors.role}
                 >
                   <Select
@@ -481,6 +550,7 @@ export function ConsultationFormFlow({
                 <Field
                   id={`${idPrefix}companySize`}
                   label={t("fields.companySize")}
+                  hint={t("fields.optional")}
                   error={errors.companySize}
                 >
                   <Select
@@ -536,15 +606,11 @@ export function ConsultationFormFlow({
                     );
                   })}
                 </div>
-                {errors.services ? (
-                  <p className="text-sm text-error" role="alert">
-                    {errors.services}
-                  </p>
-                ) : null}
                 {form.services.includes("other") ? (
                   <Field
                     id={`${idPrefix}otherService`}
                     label={t("fields.otherService")}
+                    hint={t("fields.optional")}
                     error={errors.otherService}
                   >
                     <Textarea
@@ -565,6 +631,7 @@ export function ConsultationFormFlow({
               <Field
                 id={`${idPrefix}challenge`}
                 label={t("fields.challenge")}
+                hint={t("fields.optional")}
                 error={errors.challenge}
               >
                 <Textarea
@@ -596,40 +663,86 @@ export function ConsultationFormFlow({
 
             <div aria-live="assertive" aria-atomic="true">
               {submitError ? (
-                <p className="mt-4 text-sm text-error" role="alert">
+                <p className="mt-4 text-sm text-error-text" role="alert">
                   {submitError}
                 </p>
               ) : null}
             </div>
           </div>
 
-          <div
-            className={cn(
-              "relative flex items-center gap-3 border-t border-border px-5 py-4 sm:px-6",
-              actionsAlign === "center" ? "justify-center" : "justify-between"
-            )}
-          >
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={goBack}
-              disabled={step === 0 || isSubmitting}
-              className={
-                actionsAlign === "center" ? "absolute left-5 sm:left-6" : undefined
-              }
+          {isDataStep ? (
+            <div className="flex flex-col-reverse gap-3 border-t border-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={goBack}
+                disabled={step === 0 || isSubmitting}
+                className="w-full sm:w-auto"
+              >
+                {t("back")}
+              </Button>
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+                {isOptionalStep || showQuickSubmit ? (
+                  <div className="order-2 grid auto-cols-fr grid-flow-col gap-2 sm:order-none sm:flex sm:gap-3">
+                    {isOptionalStep ? (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="lg"
+                        onClick={goSkip}
+                        disabled={isSubmitting}
+                      >
+                        {t("skip")}
+                      </Button>
+                    ) : null}
+                    {showQuickSubmit ? (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="lg"
+                        onClick={() => void submitInquiry()}
+                        disabled={isSubmitting}
+                      >
+                        {isSubmitting ? t("submitting") : t("submitInquiry")}
+                      </Button>
+                    ) : null}
+                  </div>
+                ) : null}
+                <Button
+                  type="submit"
+                  size="lg"
+                  disabled={isSubmitting}
+                  className="order-1 w-full sm:order-none sm:w-auto"
+                >
+                  {t("continue")}
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div
+              className={cn(
+                "relative flex items-center gap-3 border-t border-border px-5 py-4 sm:px-6",
+                actionsAlign === "center" ? "justify-center" : "justify-between"
+              )}
             >
-              {t("back")}
-            </Button>
-            <Button type="submit" size="lg" disabled={isSubmitting}>
-              {isSchedule
-                ? isSubmitting
-                  ? t("submitting")
-                  : t("finish")
-                : step === 3
-                  ? t("steps.schedule.continue")
-                  : t("continue")}
-            </Button>
-          </div>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={goBack}
+                disabled={isSubmitting}
+                className={
+                  actionsAlign === "center"
+                    ? "absolute left-5 sm:left-6"
+                    : undefined
+                }
+              >
+                {t("back")}
+              </Button>
+              <Button type="submit" size="lg" disabled={isSubmitting}>
+                {isSubmitting ? t("submitting") : t("finish")}
+              </Button>
+            </div>
+          )}
         </form>
       ) : (
         <div className="flex min-h-0 flex-1 flex-col">

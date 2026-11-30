@@ -23,7 +23,7 @@ export class LeadsService {
       firstName: dto.firstName.trim(),
       lastName: dto.lastName.trim(),
       businessName: normalizeOptional(dto.businessName),
-      email: dto.email.trim().toLowerCase(),
+      email: (dto.email ?? "").trim().toLowerCase(),
       phone: dto.phone.trim(),
       projectDescription: normalizeOptional(dto.projectDescription),
       leadSource: normalizeOptional(dto.leadSource),

@@ -7,20 +7,8 @@ import {
   insertCoreviaInquiry,
   getCommandStationDbPath,
 } from "@/lib/command-station-db";
-import {
-  companySizeOptions,
-  industryOptions,
-  isBusinessCardLeadSource,
-  leadSourceOptions,
-  roleOptions,
-  serviceOptions,
-  type ConsultationFormData,
-  type LeadSourceOption,
-} from "@/lib/consultation";
-import {
-  isValidEmail,
-  isValidPhone,
-} from "@/lib/consultation-validation";
+import { runOncePerSubmission, type StoredResult } from "@/lib/inquiry-dedupe";
+import { parseInquiryBody, type InquiryBody } from "@/lib/inquiry-validation";
 import { buildInquiryEmail } from "@/lib/inquiry-email";
 import {
   forwardLeadToCommandStation,
@@ -72,128 +60,6 @@ function redactHome(value: string | undefined): string | null {
   if (!value) return null;
   const home = os.homedir();
   return home ? value.split(home).join("~") : value;
-}
-
-type InquiryBody = ConsultationFormData & {
-  source?: string;
-  /** True only when Calendly confirmed a real booking on the schedule step. */
-  scheduledViaCalendly?: boolean;
-  /**
-   * Optional — frontend does not send this today.
-   * Derived from NEXT_LOCALE cookie / Accept-Language when missing.
-   */
-  language?: "en" | "es";
-};
-
-function isIndustry(value: string): value is ConsultationFormData["industry"] {
-  return value === "" || (industryOptions as readonly string[]).includes(value);
-}
-
-function isRole(value: string): value is ConsultationFormData["role"] {
-  return value === "" || (roleOptions as readonly string[]).includes(value);
-}
-
-function isCompanySize(
-  value: string
-): value is ConsultationFormData["companySize"] {
-  return (
-    value === "" || (companySizeOptions as readonly string[]).includes(value)
-  );
-}
-
-function isLeadSource(value: string): value is LeadSourceOption {
-  return (leadSourceOptions as readonly string[]).includes(value);
-}
-
-function parseBody(raw: unknown): { ok: true; data: InquiryBody } | { ok: false; error: string } {
-  if (!raw || typeof raw !== "object") {
-    return { ok: false, error: "Invalid JSON body." };
-  }
-
-  const body = raw as Record<string, unknown>;
-  const fullName = String(body.fullName ?? "").trim();
-  const businessName = String(body.businessName ?? "").trim();
-  const email = String(body.email ?? "").trim();
-  const phone = String(body.phone ?? "").trim();
-  const referredBy = String(body.referredBy ?? "").trim();
-  const leadSource = String(body.leadSource ?? "").trim();
-  const industry = String(body.industry ?? "").trim();
-  const role = String(body.role ?? "").trim();
-  const companySize = String(body.companySize ?? "").trim();
-  const otherService = String(body.otherService ?? "").trim();
-  const challenge = String(body.challenge ?? "").trim();
-  const source = String(body.source ?? "website").trim() || "website";
-  const scheduledViaCalendly = body.scheduledViaCalendly === true;
-  const languageRaw = body.language;
-  const language =
-    typeof languageRaw === "string" && languageRaw.trim()
-      ? normalizeLeadLanguage(languageRaw)
-      : undefined;
-
-  const servicesRaw = body.services;
-  const services = Array.isArray(servicesRaw)
-    ? servicesRaw.map((item) => String(item))
-    : [];
-
-  // challenge is optional — only contact essentials are required.
-  if (!fullName || !email || !phone) {
-    return { ok: false, error: "Missing required fields." };
-  }
-  if (!isValidEmail(email)) {
-    return { ok: false, error: "Invalid email address." };
-  }
-  if (!isValidPhone(phone)) {
-    return { ok: false, error: "Invalid phone number." };
-  }
-  if (!leadSource || !isLeadSource(leadSource)) {
-    return { ok: false, error: "Invalid lead source." };
-  }
-  // Null when hidden; optional free text when business-card attribution applies.
-  const businessCardFrom = isBusinessCardLeadSource(leadSource)
-    ? String(body.businessCardFrom ?? "").trim()
-    : null;
-  if (!industry || !isIndustry(industry) || industry === "") {
-    return { ok: false, error: "Invalid industry." };
-  }
-  if (!role || !isRole(role) || role === "") {
-    return { ok: false, error: "Invalid role." };
-  }
-  if (!companySize || !isCompanySize(companySize) || companySize === "") {
-    return { ok: false, error: "Invalid company size." };
-  }
-  if (services.length === 0) {
-    return { ok: false, error: "Select at least one service." };
-  }
-  for (const service of services) {
-    if (!(serviceOptions as readonly string[]).includes(service)) {
-      return { ok: false, error: "Invalid service selection." };
-    }
-  }
-  if (services.includes("other") && !otherService) {
-    return { ok: false, error: "Please describe the other service." };
-  }
-
-  return {
-    ok: true,
-    data: {
-      fullName,
-      businessName,
-      email,
-      phone,
-      referredBy,
-      leadSource,
-      businessCardFrom,
-      industry,
-      role,
-      companySize,
-      services: services as ConsultationFormData["services"],
-      otherService,
-      challenge,
-      source,
-      scheduledViaCalendly,
-      language,
-    },
-  };
 }
 
 /** Resolve UI language without requiring the consultation form to send it. */
@@ -302,22 +168,10 @@ async function persistInquiryFallback(
   return { dbSaved, dbError, email };
 }
 
-export async function POST(request: Request) {
-  let raw: unknown;
-  try {
-    raw = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
-  }
-
-  const parsed = parseBody(raw);
-  if (!parsed.ok) {
-    return NextResponse.json({ error: parsed.error }, { status: 400 });
-  }
-
-  const language = resolveRequestLanguage(request, parsed.data.language);
-  const inquiry: InquiryBody = { ...parsed.data, language };
-
+/** Persist + notify one validated inquiry. Returns the HTTP result to send. */
+async function processInquiry(
+  inquiry: InquiryBody
+): Promise<StoredResult<Record<string, unknown>>> {
   // 1) Primary path — shared NestJS Leads API (source of truth going forward).
   const leadPayload = mapInquiryToCreateLeadDto(inquiry);
   const nestResult = await forwardLeadToCoreviaApi(leadPayload);
@@ -327,13 +181,19 @@ export async function POST(request: Request) {
       `[inquiry] Forwarded lead to NestJS Leads API — id=${nestResult.id}`
     );
     scheduleCommandStationLeadForward(inquiry);
-    return NextResponse.json({
-      ok: true,
-      id: nestResult.id,
-      persistedVia: "corevia-api",
-      dbSaved: false,
-      emailNotification: { sent: false, skippedReason: "Persisted via NestJS Leads API" },
-    });
+    return {
+      status: 200,
+      body: {
+        ok: true,
+        id: nestResult.id,
+        persistedVia: "corevia-api",
+        dbSaved: false,
+        emailNotification: {
+          sent: false,
+          skippedReason: "Persisted via NestJS Leads API",
+        },
+      },
+    };
   }
 
   console.error(
@@ -349,8 +209,9 @@ export async function POST(request: Request) {
     console.error(
       `[inquiry] NestJS + BOTH fallback paths failed — nest="${nestResult.error}", db="${fallback.dbError}", email="${fallback.email.skippedReason}"`
     );
-    return NextResponse.json(
-      {
+    return {
+      status: 500,
+      body: {
         error:
           "Could not save your inquiry. Please try again or contact us another way.",
         diagnostics: {
@@ -363,17 +224,48 @@ export async function POST(request: Request) {
           coreviaApiConfigured: Boolean(process.env.COREVIA_API_URL?.trim()),
         },
       },
-      { status: 500 }
-    );
+    };
   }
 
   scheduleCommandStationLeadForward(inquiry);
 
-  return NextResponse.json({
-    ok: true,
-    id: fallbackId,
-    persistedVia: "fallback",
-    dbSaved: fallback.dbSaved,
-    emailNotification: fallback.email,
-  });
+  return {
+    status: 200,
+    body: {
+      ok: true,
+      id: fallbackId,
+      persistedVia: "fallback",
+      dbSaved: fallback.dbSaved,
+      emailNotification: fallback.email,
+    },
+  };
+}
+
+export async function POST(request: Request) {
+  let raw: unknown;
+  try {
+    raw = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
+  }
+
+  const parsed = parseInquiryBody(raw);
+  if (!parsed.ok) {
+    return NextResponse.json({ error: parsed.error }, { status: 400 });
+  }
+
+  const language = resolveRequestLanguage(request, parsed.data.language);
+  const inquiry: InquiryBody = { ...parsed.data, language };
+
+  // Same submissionId (double click, retry after a lost response) replays the
+  // first successful result — never a second lead, email, or CRM record.
+  const { result, replayed } = await runOncePerSubmission(
+    inquiry.submissionId,
+    () => processInquiry(inquiry)
+  );
+  if (replayed) {
+    console.log("[inquiry] Duplicate submission suppressed (replayed result).");
+  }
+
+  return NextResponse.json(result.body, { status: result.status });
 }

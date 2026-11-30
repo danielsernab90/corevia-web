@@ -13,6 +13,7 @@ import {
   type LeadSourceOption,
 } from "@/lib/consultation";
 import {
+  getContactIssues,
   isValidEmail,
   isValidPhone,
 } from "@/lib/consultation-validation";
@@ -34,9 +35,13 @@ export type ContactFieldErrors = Partial<
 
 export { isValidEmail, isValidPhone };
 
-/** Shared contact-step validation — phone required, business name optional. */
+/**
+ * Shared contact-step validation.
+ * Required: full name + phone. Email is optional and only checked when filled.
+ * Lead source / business / referral are optional and never error.
+ */
 export function validateContactFields(
-  form: ContactFormValues,
+  form: Pick<ContactFormValues, "fullName" | "phone" | "email">,
   messages: {
     required: string;
     email: string;
@@ -44,14 +49,13 @@ export function validateContactFields(
     phone: string;
   }
 ): ContactFieldErrors {
+  const issues = getContactIssues(form);
   const nextErrors: ContactFieldErrors = {};
 
-  if (!form.fullName.trim()) nextErrors.fullName = messages.required;
-  if (!form.email.trim()) nextErrors.email = messages.required;
-  else if (!isValidEmail(form.email)) nextErrors.email = messages.email;
-  if (!form.phone.trim()) nextErrors.phone = messages.phoneRequired;
-  else if (!isValidPhone(form.phone)) nextErrors.phone = messages.phone;
-  if (!form.leadSource) nextErrors.leadSource = messages.required;
+  if (issues.fullName) nextErrors.fullName = messages.required;
+  if (issues.phone === "required") nextErrors.phone = messages.phoneRequired;
+  else if (issues.phone === "invalid") nextErrors.phone = messages.phone;
+  if (issues.email) nextErrors.email = messages.email;
 
   return nextErrors;
 }
@@ -61,25 +65,35 @@ export function Field({
   label,
   hint,
   error,
+  required,
   children,
 }: {
   id: string;
   label: string;
   hint?: string;
   error?: string;
+  /** Visual marker only — validation is handled by the flow (form is noValidate). */
+  required?: boolean;
   children: ReactNode;
 }) {
   return (
     <div className="space-y-2">
       <div className="flex items-baseline justify-between gap-3">
-        <Label htmlFor={id}>{label}</Label>
+        <Label htmlFor={id}>
+          {label}
+          {required ? (
+            <span aria-hidden="true" className="ml-0.5 text-primary">
+              *
+            </span>
+          ) : null}
+        </Label>
         {hint ? (
           <span className="text-caption text-muted-foreground">{hint}</span>
         ) : null}
       </div>
       {children}
       {error ? (
-        <p className="text-sm text-error" role="alert">
+        <p id={`${id}-error`} className="text-sm text-error-text" role="alert">
           {error}
         </p>
       ) : null}
@@ -98,6 +112,8 @@ type BookingContactFieldsProps = {
     fullName: string;
     businessName: string;
     businessNameOptional: string;
+    /** Generic "Optional" hint for optional fields. */
+    optional: string;
     email: string;
     phone: string;
     referredBy: string;
@@ -139,13 +155,59 @@ export function BookingContactFields({
 
   return (
     <div className="space-y-4">
-      <Field id={id("fullName")} label={labels.fullName} error={errors.fullName}>
+      <Field
+        id={id("fullName")}
+        label={labels.fullName}
+        error={errors.fullName}
+        required
+      >
         <Input
           id={id("fullName")}
           autoComplete="name"
+          required
+          aria-required="true"
           value={form.fullName}
           aria-invalid={Boolean(errors.fullName)}
+          aria-describedby={errors.fullName ? id("fullName-error") : undefined}
           onChange={(e) => updateField("fullName", e.target.value)}
+          className="h-10"
+        />
+      </Field>
+      <Field
+        id={id("phone")}
+        label={labels.phone}
+        error={errors.phone}
+        required
+      >
+        <Input
+          id={id("phone")}
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          required
+          aria-required="true"
+          value={form.phone}
+          aria-invalid={Boolean(errors.phone)}
+          aria-describedby={errors.phone ? id("phone-error") : undefined}
+          onChange={(e) => updateField("phone", e.target.value)}
+          className="h-10"
+        />
+      </Field>
+      <Field
+        id={id("email")}
+        label={labels.email}
+        hint={labels.optional}
+        error={errors.email}
+      >
+        <Input
+          id={id("email")}
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          value={form.email}
+          aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? id("email-error") : undefined}
+          onChange={(e) => updateField("email", e.target.value)}
           className="h-10"
         />
       </Field>
@@ -161,29 +223,6 @@ export function BookingContactFields({
           value={form.businessName}
           aria-invalid={Boolean(errors.businessName)}
           onChange={(e) => updateField("businessName", e.target.value)}
-          className="h-10"
-        />
-      </Field>
-      <Field id={id("email")} label={labels.email} error={errors.email}>
-        <Input
-          id={id("email")}
-          type="email"
-          autoComplete="email"
-          value={form.email}
-          aria-invalid={Boolean(errors.email)}
-          onChange={(e) => updateField("email", e.target.value)}
-          className="h-10"
-        />
-      </Field>
-      <Field id={id("phone")} label={labels.phone} error={errors.phone}>
-        <Input
-          id={id("phone")}
-          type="tel"
-          autoComplete="tel"
-          required
-          value={form.phone}
-          aria-invalid={Boolean(errors.phone)}
-          onChange={(e) => updateField("phone", e.target.value)}
           className="h-10"
         />
       </Field>
@@ -204,12 +243,12 @@ export function BookingContactFields({
       <Field
         id={id("leadSource")}
         label={labels.leadSource}
+        hint={labels.optional}
         error={errors.leadSource}
       >
         <Select
           id={id("leadSource")}
           value={form.leadSource}
-          required
           aria-invalid={Boolean(errors.leadSource)}
           onChange={(e) => onLeadSourceChange(e.target.value)}
         >

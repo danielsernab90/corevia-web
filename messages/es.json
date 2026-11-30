@@ -565,6 +565,10 @@
       "finish": "Finalizar",
       "submit": "Enviar consulta",
       "submitting": "Enviando…",
+      "skip": "Omitir",
+      "submitInquiry": "Enviar solicitud",
+      "requiredNote": "Solo tu nombre y número de teléfono son obligatorios.",
+      "optionalStepNote": "Opcional — omite lo que prefieras no responder.",
       "submitError": "No pudimos guardar tu consulta. Inténtalo de nuevo.",
       "stepOf": "Paso {current} de {total}",
       "steps": {
@@ -609,7 +613,8 @@
         "companySize": "Tamaño de la Empresa",
         "otherService": "Cuéntanos qué estás buscando.",
         "challenge": "Describe tu desafío",
-        "selectPlaceholder": "Selecciona una opción"
+        "selectPlaceholder": "Selecciona una opción",
+        "optional": "Opcional"
       },
       "leadSources": {
         "businessCard": "Tarjeta de presentación",
