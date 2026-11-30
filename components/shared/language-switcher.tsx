@@ -31,9 +31,9 @@ export function LanguageSwitcher({
   const pathname = usePathname();
   const onDark = surface === "onDark";
 
-  function onLocaleChange(nextLocale: AppLocale) {
+  function onLocaleChange(nextLocale: AppLocale, source?: Element | null) {
     if (nextLocale === locale) return;
-    trackLanguageSwitch(locale, nextLocale);
+    trackLanguageSwitch(locale, nextLocale, source);
     router.replace(pathname, { locale: nextLocale });
   }
 
@@ -60,7 +60,7 @@ export function LanguageSwitcher({
             aria-checked={selected}
             aria-label={`${tLocale(localeShortKey[code])} — ${tLocale(code)}`}
             tabIndex={selected ? 0 : -1}
-            onClick={() => onLocaleChange(code)}
+            onClick={(event) => onLocaleChange(code, event.currentTarget)}
             onKeyDown={(event) => {
               if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
                 return;
@@ -74,7 +74,7 @@ export function LanguageSwitcher({
                   (index + delta + routing.locales.length) %
                     routing.locales.length
                 ];
-              onLocaleChange(next);
+              onLocaleChange(next, event.currentTarget);
             }}
             className={cn(
               "inline-flex min-h-9 min-w-9 items-center justify-center rounded-pill px-3 py-2 text-caption font-semibold tracking-wide uppercase transition-colors",

@@ -6,6 +6,8 @@
  * block the visitor-facing inquiry success path.
  */
 
+import type { Attribution } from "@/lib/analytics/attribution";
+import { buildCrmAttributionLines } from "@/lib/analytics/future-events";
 import type { ConsultationFormData } from "@/lib/consultation";
 
 export type CommandStationLeadPayload = {
@@ -32,6 +34,7 @@ function buildMessage(inquiry: {
   leadSource?: string | null;
   businessCardFrom?: string | null;
   language?: string | null;
+  attribution?: Attribution | null;
 }): string {
   const lines: string[] = [];
   const businessName = inquiry.businessName?.trim();
@@ -55,6 +58,8 @@ function buildMessage(inquiry: {
   if (referredBy) lines.push(`Referred by: ${referredBy}`);
   const language = inquiry.language?.trim();
   if (language) lines.push(`Language: ${language}`);
+  // Consent-gated campaign attribution (absent when the visitor declined).
+  lines.push(...buildCrmAttributionLines(inquiry.attribution));
   const challenge = inquiry.challenge?.trim();
   if (challenge) {
     lines.push("", "Challenge / project:", challenge);
@@ -81,6 +86,7 @@ export function mapInquiryToCommandStationLead(
   > & {
     source?: string;
     language?: string;
+    attribution?: Attribution | null;
   }
 ): CommandStationLeadPayload {
   return {

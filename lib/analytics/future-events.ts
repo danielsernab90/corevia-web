@@ -3,7 +3,7 @@
  *
  * Nothing in this file sends data anywhere and nothing calls it from the
  * website today. It exists so CRM / payment / Meta integrations are built on
- * one agreed shape instead of ad-hoc payloads. See docs/analytics/README.md.
+ * one agreed shape instead of ad-hoc payloads. See docs/analytics/COREVIA_ANALYTICS_TRACKING.md.
  *
  * Hard rules
  * - These events are produced by a trusted backend ONLY when something really
@@ -60,12 +60,66 @@ export function buildServerEventId(
 }
 
 /**
- * Planned mapping to Meta standard/custom events. Informational: enabling it
- * requires a real Pixel ID and Conversions API token supplied by the business.
+ * CRM record contract: the fields the CRM should hold per lead so that
+ * campaign performance and revenue can be attributed later. This is the
+ * agreed interface — the website supplies the "captured" group today (as text
+ * in the Command Station message and in the internal notification email); the
+ * "lifecycle" group is written by CRM staff/automation, never by the browser.
+ *
+ * `qualify_lead` / `close_convert_lead` may only be emitted from a real CRM
+ * transition of `status`; they are never simulated.
  */
-export const META_EVENT_MAP = {
-  generate_lead: { metaEvent: "Lead", kind: "standard", channels: ["pixel", "capi"] },
-  qualify_lead: { metaEvent: "QualifiedLead", kind: "custom", channels: ["capi"] },
-  close_convert_lead: { metaEvent: "ClosedLead", kind: "custom", channels: ["capi"] },
-  purchase: { metaEvent: "Purchase", kind: "standard", channels: ["capi"] },
-} as const;
+export type CrmLeadStatus = "new" | "qualified" | "proposal_sent" | "converted" | "lost";
+
+export type CrmLeadRecord = {
+  // Captured by the website at submission time (consent-gated).
+  lead_id: string;
+  created_at: string;
+  lead_source?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  /** `ad_id` (or `utm_content`) identifying the ad creative. */
+  ad_creative?: string;
+  landing_page?: string;
+  referrer?: string;
+  service_of_interest?: string;
+  contact_method: "form" | "whatsapp" | "phone" | "email";
+  language: "en" | "es";
+  // Lifecycle — owned by the CRM.
+  status: CrmLeadStatus;
+  qualified_at?: string;
+  proposal_sent_at?: string;
+  converted_at?: string;
+  contract_value?: number;
+  collected_revenue?: number;
+  currency?: string;
+};
+
+/**
+ * Flatten the FIRST touch (what originally brought the visitor) and the latest
+ * touch into labelled lines for a CRM message/notes field. Pure; returns no
+ * lines when the visitor did not consent to attribution capture.
+ * `fbclid` is deliberately excluded (advertising identifier — email/CAPI only).
+ */
+export function buildCrmAttributionLines(attribution: Attribution | undefined | null): string[] {
+  if (!attribution) return [];
+  const describe = (label: string, touch: Attribution["first"]) => {
+    const parts: string[] = [];
+    if (touch.utm_source) parts.push(`source=${touch.utm_source}`);
+    if (touch.utm_medium) parts.push(`medium=${touch.utm_medium}`);
+    if (touch.utm_campaign) parts.push(`campaign=${touch.utm_campaign}`);
+    if (touch.utm_content) parts.push(`content=${touch.utm_content}`);
+    if (touch.utm_term) parts.push(`term=${touch.utm_term}`);
+    if (touch.utm_id) parts.push(`campaign_id=${touch.utm_id}`);
+    if (touch.ad_id) parts.push(`ad_id=${touch.ad_id}`);
+    if (touch.referrer) parts.push(`referrer=${touch.referrer}`);
+    if (touch.landing_page) parts.push(`landing=${touch.landing_page}`);
+    return parts.length ? `${label}: ${parts.join(" ")}` : null;
+  };
+  const first = describe("First touch", attribution.first);
+  const latest = describe("Latest touch", attribution.latest);
+  const same = JSON.stringify({ ...attribution.first, ts: 0 }) ===
+    JSON.stringify({ ...attribution.latest, ts: 0 });
+  return [first, same ? null : latest].filter((line): line is string => Boolean(line));
+}

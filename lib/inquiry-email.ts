@@ -179,6 +179,8 @@ function touchRows(prefix: string, touch: AttributionTouch): { label: string; va
   ];
   if (touch.utm_content) rows.push({ label: `${prefix} content`, value: touch.utm_content });
   if (touch.utm_term) rows.push({ label: `${prefix} term`, value: touch.utm_term });
+  if (touch.utm_id) rows.push({ label: `${prefix} campaign id`, value: touch.utm_id });
+  if (touch.ad_id) rows.push({ label: `${prefix} ad id`, value: touch.ad_id });
   if (touch.fbclid) rows.push({ label: `${prefix} fbclid`, value: touch.fbclid });
   return rows;
 }

@@ -18,6 +18,7 @@ import {
 } from "@/components/sections/book-consultation/booking-form-shared";
 import { getContactIssues } from "@/lib/consultation-validation";
 import { readAttribution } from "@/lib/analytics/attribution";
+import { resolveLeadServiceName } from "@/lib/analytics/services";
 import { trackFormStart, trackGenerateLead } from "@/lib/analytics/track";
 import { BrandCheckBadge } from "@/components/shared/brand-check-badge";
 import { Button } from "@/components/ui/button";
@@ -333,7 +334,11 @@ export function ConsultationFormFlow({
       // counted, and never more than once per form instance.
       if (!leadTrackedRef.current) {
         leadTrackedRef.current = true;
-        trackGenerateLead(containerRef.current, submissionId);
+        trackGenerateLead(
+          containerRef.current,
+          submissionId,
+          resolveLeadServiceName(form.services)
+        );
       }
       setStep(CONFIRMATION_STEP);
     } catch (error) {

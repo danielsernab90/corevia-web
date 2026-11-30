@@ -9,17 +9,19 @@ import { test } from "node:test";
 import {
   ALLOWED_PARAM_KEYS,
   buildPayload,
+  BUTTON_LOCATIONS,
   classifyLinkClick,
   getPageContext,
   getProjectIdFromPath,
   isValidEventId,
   looksSensitive,
   pushGtmEvent,
+  resetPushGuard,
   sanitizeParams,
 } from "../lib/analytics/gtm-events.ts";
 import { runInNewContext } from "node:vm";
 
-import { getCtaLocation } from "../lib/analytics/cta-location.ts";
+import { getButtonLocation, getCtaLocation } from "../lib/analytics/cta-location.ts";
 import { buildGtmLoaderScript, parseGtmId } from "../lib/analytics/gtm-snippet.ts";
 import {
   ACCEPT_ALL,
@@ -49,12 +51,12 @@ const classify = (href, extra = {}) =>
 
 test("payload carries only allowlisted parameters", () => {
   const payload = buildPayload("view_service", {
-    service_name: "customSoftware",
+    service_name: "custom_software",
     // @ts-expect-error — not allowlisted, must be dropped
     customer_name: "Ana Pérez",
   });
   assert.equal(payload.event, "view_service");
-  assert.equal(payload.service_name, "customSoftware");
+  assert.equal(payload.service_name, "custom_software");
   assert.equal("customer_name" in payload, false);
   for (const key of Object.keys(payload)) {
     assert.ok(key === "event" || ALLOWED_PARAM_KEYS.includes(key), key);
@@ -97,7 +99,11 @@ test("WhatsApp click reports only the domain, never the pre-filled message", () 
     encodeURIComponent("Hi! I'm interested in a custom software project");
   const [hit] = classify(href);
   assert.equal(hit.event, "whatsapp_click");
-  assert.deepEqual(hit.params, { contact_method: "whatsapp", destination_domain: "wa.me" });
+  assert.deepEqual(hit.params, {
+    contact_method: "whatsapp",
+    destination_domain: "wa.me",
+    cta_name: "contact_whatsapp",
+  });
   const payload = buildPayload(hit.event, hit.params);
   assert.equal(JSON.stringify(payload).includes("interested"), false);
   assert.equal(JSON.stringify(payload).includes("573243135964"), false);
@@ -116,39 +122,50 @@ test("tel: and mailto: links never include the number or address", () => {
 test("social links are generic cta_click events named after the platform", () => {
   assert.deepEqual(classify("https://www.instagram.com/corevia_software/")[0], {
     event: "cta_click",
-    params: { cta_name: "instagram", destination_domain: "www.instagram.com" },
+    params: { cta_name: "social_instagram", destination_domain: "www.instagram.com" },
   });
-  assert.equal(classify("https://www.facebook.com/coreviasoftware/")[0].params.cta_name, "facebook");
+  assert.equal(classify("https://www.facebook.com/coreviasoftware/")[0].params.cta_name, "social_facebook");
 });
 
-test("portfolio live-site links are demo_click with project name and domain only", () => {
+test("portfolio live-site links are demo_click with the stable project id and domain only", () => {
   const [hit] = classify("https://construction-os-eta.vercel.app/");
   assert.equal(hit.event, "demo_click");
   assert.deepEqual(hit.params, {
-    project_name: "Summit & Stone — Construction OS",
+    project_name: "summit",
     destination_domain: "construction-os-eta.vercel.app",
+    cta_name: "view_demo",
   });
 });
 
-test("consultation links are cta_click(book_consultation) in both languages", () => {
+test("consultation links are cta_click(schedule_consultation) in both languages", () => {
   for (const href of ["/en/book-consultation", "/es/book-consultation/"]) {
     assert.deepEqual(classify(href), [
-      { event: "cta_click", params: { cta_name: "book_consultation" } },
+      {
+        event: "cta_click",
+        params: { cta_name: "schedule_consultation", service_name: undefined, project_name: undefined },
+      },
     ]);
   }
-  assert.deepEqual(classify("/en/services"), []);
+  assert.deepEqual(classify("/en/services"), [], "plain navigation is not a CTA");
 });
 
-test("a service card CTA is exactly one view_service event (no double count)", () => {
-  const results = classify("/es/book-consultation", { service: { name: "aiAutomation" } });
-  assert.deepEqual(results, [{ event: "view_service", params: { service_name: "aiAutomation" } }]);
+test("a service card CTA is exactly one cta_click carrying the stable service id", () => {
+  const results = classify("/es/book-consultation", {
+    service: { name: "ai_automation" },
+    cta: "request_quote",
+  });
+  assert.equal(results.length, 1);
+  assert.equal(results[0].event, "cta_click");
+  assert.equal(results[0].params.cta_name, "request_quote");
+  assert.equal(results[0].params.service_name, "ai_automation");
 });
 
-test("an explicit data-analytics-cta names the CTA; service markers still win", () => {
-  assert.deepEqual(classify("/en/about", { cta: "meet_the_team" }), [
-    { event: "cta_click", params: { cta_name: "meet_the_team" } },
-  ]);
-  assert.equal(classify("/en/x", { cta: "a", service: { name: "b" } })[0].event, "view_service");
+test("an explicit data-analytics-cta names the CTA; project pages add project_name", () => {
+  assert.equal(classify("/en/about", { cta: "explore_services" })[0].params.cta_name, "explore_services");
+  assert.equal(
+    classify("/en/book-consultation", { currentProjectId: "summit" })[0].params.project_name,
+    "summit"
+  );
   assert.deepEqual(classify("https://example.org/", { cta: "a" }), [], "external links are not CTAs");
 });
 
@@ -187,13 +204,20 @@ test("page_path and page_language derive from the URL (pathname only)", () => {
 test("pushGtmEvent pushes one object to dataLayer and never throws", () => {
   const original = globalThis.window;
   try {
+    resetPushGuard();
     globalThis.window = { dataLayer: [] };
     const payload = pushGtmEvent("generate_lead", { contact_method: "form", page_language: "en" });
     assert.equal(window.dataLayer.length, 1);
     assert.equal(window.dataLayer[0].event, "generate_lead");
     assert.equal(payload.contact_method, "form");
     assert.ok(isValidEventId(payload.event_id), "every event carries a unique event_id");
-    const second = pushGtmEvent("generate_lead", { contact_method: "form" });
+    assert.equal(
+      pushGtmEvent("generate_lead", { contact_method: "form", page_language: "en" }),
+      null,
+      "an identical push inside the duplicate window is dropped"
+    );
+    assert.equal(window.dataLayer.length, 1);
+    const second = pushGtmEvent("generate_lead", { contact_method: "phone" });
     assert.notEqual(second.event_id, payload.event_id);
     const own = pushGtmEvent("generate_lead", { event_id: "sub-abc12345" });
     assert.equal(own.event_id, "sub-abc12345", "a caller-supplied id (submission id) is preserved");
@@ -466,5 +490,27 @@ test("mobile menu booking button passes event so cta_location resolves to mobile
 
 test("consultation form passes container ref so generate_lead captures its placement", () => {
   const src = read("components/sections/book-consultation/consultation-form-flow.tsx");
-  assert.match(src, /trackGenerateLead\(containerRef\.current, submissionId\)/);
+  assert.match(src, /trackGenerateLead\(\s*containerRef\.current,\s*submissionId,/);
+});
+
+test("button_location maps raw markers to the reporting vocabulary", () => {
+  const marker = (value) => fakeEl({ attrs: { "data-analytics-location": value } });
+  assert.equal(getButtonLocation(marker("header"), "/en"), "navigation");
+  assert.equal(getButtonLocation(marker("mobile_menu"), "/en"), "navigation");
+  assert.equal(getButtonLocation(marker("footer"), "/es"), "footer");
+  assert.equal(getButtonLocation(marker("floating_button"), "/es/work"), "floating_button");
+  assert.equal(getButtonLocation(marker("booking_modal"), "/en"), "booking_modal");
+  const hero = fakeEl({ tag: "section", attrs: { "aria-labelledby": "home-hero-heading" } });
+  assert.equal(getButtonLocation(fakeEl({ parent: hero }), "/en"), "hero");
+  assert.equal(getButtonLocation(null, "/es/services"), "service_page");
+  assert.equal(getButtonLocation(null, "/en/work/summit"), "portfolio_page");
+  assert.equal(getButtonLocation(null, "/en/contact"), "contact_section");
+  assert.equal(getButtonLocation(null, "/en"), "page_content");
+});
+
+test("button_location mapping never emits a value outside BUTTON_LOCATIONS", () => {
+  for (const raw of ["header", "mobile_menu", "footer", "floating_button", "booking_modal", "contact_form", "weird-id", undefined]) {
+    const el = raw ? fakeEl({ attrs: { "data-analytics-location": raw } }) : null;
+    assert.ok(BUTTON_LOCATIONS.includes(getButtonLocation(el, "/en")), String(raw));
+  }
 });

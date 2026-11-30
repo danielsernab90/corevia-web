@@ -27,8 +27,8 @@ const WHATSAPP_PREFILL: Record<WhatsAppIntent, Record<AppLocale, string>> = {
   },
   /** Global floating button (visitor has not seen any page-specific context). */
   floating: {
-    en: "Hello, I'm interested in learning more about CoreVia's digital solutions for my business.",
-    es: "Hola, estoy interesado en conocer más sobre las soluciones digitales de CoreVia para mi negocio.",
+    en: "Hello, CoreVia. I would like to learn more about your technology services and solutions.",
+    es: "Hola, CoreVia. Me gustaría recibir información sobre sus servicios y soluciones tecnológicas.",
   },
   card: {
     en: "Hi! I scanned your Corevia business card and want to learn more.",

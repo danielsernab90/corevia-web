@@ -42,9 +42,9 @@ export type GtmEventParams = {
   page_language?: string;
   /** Stable, locale-independent service key (e.g. `aiAutomation`). */
   service_name?: string;
-  /** Canonical (English) portfolio project name. */
+  /** Stable portfolio project id (registry slug, identical in EN and ES). */
   project_name?: string;
-  /** Where on the page the interaction happened (e.g. `floating_whatsapp`). */
+  /** Where the interaction happened — see BUTTON_LOCATIONS. */
   button_location?: string;
   contact_method?: ContactMethod;
   /** Hostname only — never the full URL, phone number or message. */
@@ -76,6 +76,52 @@ export type GtmPayload = { event: GtmEventName } & GtmEventParams;
 
 const LOCALES = ["en", "es"];
 const MAX_VALUE_LENGTH = 100;
+
+/** Locations used for `button_location` (every one of them exists on the site). */
+export const BUTTON_LOCATIONS = [
+  "floating_button",
+  "hero",
+  "navigation",
+  "footer",
+  "contact_section",
+  "service_page",
+  "portfolio_page",
+  "booking_modal",
+  "page_content",
+] as const;
+export type ButtonLocation = (typeof BUTTON_LOCATIONS)[number];
+
+/** Stable `cta_name` values (snake_case identifiers, never visible text). */
+export const CTA_NAMES = {
+  START_PROJECT: "start_project",
+  SCHEDULE_CONSULTATION: "schedule_consultation",
+  REQUEST_QUOTE: "request_quote",
+  EXPLORE_SERVICES: "explore_services",
+  VIEW_PORTFOLIO: "view_portfolio",
+  CONTACT_US: "contact_us",
+  VIEW_DEMO: "view_demo",
+  CONTACT_WHATSAPP: "contact_whatsapp",
+  CONTACT_PHONE: "contact_phone",
+  CONTACT_EMAIL: "contact_email",
+  CONTACT_FORM: "contact_form",
+  SOCIAL_INSTAGRAM: "social_instagram",
+  SOCIAL_FACEBOOK: "social_facebook",
+} as const;
+
+/** Per-parameter shape checks, applied on top of the generic PII filter. */
+const STABLE_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
+const VALUE_SHAPES: Partial<Record<keyof GtmEventParams, RegExp>> = {
+  page_path: /^\/[A-Za-z0-9\-._~/%]{0,150}$/,
+  page_language: /^[a-z]{2}$/,
+  previous_language: /^[a-z]{2}$/,
+  selected_language: /^[a-z]{2}$/,
+  service_name: STABLE_ID,
+  project_name: STABLE_ID,
+  button_location: STABLE_ID,
+  contact_method: /^(whatsapp|phone|email|form)$/,
+  cta_name: STABLE_ID,
+  destination_domain: /^[a-z0-9.-]{1,100}$/,
+};
 const EVENT_ID_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
 
 /** Portfolio lookup passed from the server: project names and live-site hosts. */
@@ -130,6 +176,8 @@ export function sanitizeParams(params: GtmEventParams = {}): GtmEventParams {
       continue;
     }
     if (looksSensitive(value)) continue;
+    const shape = VALUE_SHAPES[key];
+    if (shape && !shape.test(value)) continue;
     clean[key] = value;
   }
   return clean as GtmEventParams;
@@ -159,7 +207,24 @@ export function buildPayload(
 
 type DataLayerWindow = { dataLayer?: unknown[] };
 
-/** Push one event to the GTM dataLayer. Never throws, never blocks. */
+/**
+ * An identical event (same name and parameters) inside this window is a
+ * duplicate of the same interaction (double dispatch, double tap) and is
+ * dropped. Deliberate repeats further apart are still counted.
+ */
+export const DUPLICATE_WINDOW_MS = 400;
+let lastPush: { key: string; at: number } | null = null;
+
+/** Test helper: forget the last push. */
+export function resetPushGuard() {
+  lastPush = null;
+}
+
+/**
+ * Push one event to the GTM dataLayer. Never throws, never blocks.
+ * Returns the pushed payload, or null when nothing was pushed (server render,
+ * dataLayer unavailable, or a duplicate within DUPLICATE_WINDOW_MS).
+ */
 export function pushGtmEvent(
   event: GtmEventName,
   params: GtmEventParams = {}
@@ -171,6 +236,14 @@ export function pushGtmEvent(
       ...params,
       event_id: isValidEventId(params.event_id) ? params.event_id : createEventId(),
     });
+    const { event_id: _eventId, ...identity } = payload;
+    void _eventId;
+    const key = JSON.stringify(identity);
+    const now = Date.now();
+    if (lastPush && lastPush.key === key && now - lastPush.at < DUPLICATE_WINDOW_MS) {
+      return null;
+    }
+    lastPush = { key, at: now };
     target.dataLayer = target.dataLayer ?? [];
     target.dataLayer.push(payload);
     return payload;
@@ -235,10 +308,12 @@ type ClassifyInput = {
   /** Origin of the current page, used to resolve relative links. */
   pageOrigin: string;
   portfolio?: PortfolioAnalyticsIndex;
-  /** From `data-analytics-service` on the clicked link (stable service key). */
+  /** From `data-analytics-service` on the clicked link (stable service id). */
   service?: { name?: string };
   /** From `data-analytics-cta` on the clicked link (explicit CTA name). */
   cta?: string;
+  /** Project id when the visitor is on a project page (for `cta_click`). */
+  currentProjectId?: string;
 };
 
 /**
@@ -246,8 +321,9 @@ type ClassifyInput = {
  * double-counted. Only the destination *domain* is ever reported — never the
  * full URL, query string, phone number or the WhatsApp pre-filled message.
  *
- * Precedence for same-origin links: service card → explicit CTA marker →
- * consultation booking link.
+ * Same-origin links are `cta_click` only when they are an explicit CTA
+ * (`data-analytics-cta`) or lead to the consultation page; ordinary navigation
+ * links are not counted.
  */
 export function classifyLinkClick(input: ClassifyInput): LinkClassification[] {
   let url: URL;
@@ -258,10 +334,20 @@ export function classifyLinkClick(input: ClassifyInput): LinkClassification[] {
   }
 
   if (url.protocol === "tel:") {
-    return [{ event: "phone_click", params: { contact_method: "phone" } }];
+    return [
+      {
+        event: "phone_click",
+        params: { contact_method: "phone", cta_name: CTA_NAMES.CONTACT_PHONE },
+      },
+    ];
   }
   if (url.protocol === "mailto:") {
-    return [{ event: "email_click", params: { contact_method: "email" } }];
+    return [
+      {
+        event: "email_click",
+        params: { contact_method: "email", cta_name: CTA_NAMES.CONTACT_EMAIL },
+      },
+    ];
   }
   if (url.protocol !== "http:" && url.protocol !== "https:") return [];
 
@@ -271,7 +357,11 @@ export function classifyLinkClick(input: ClassifyInput): LinkClassification[] {
     return [
       {
         event: "whatsapp_click",
-        params: { contact_method: "whatsapp", destination_domain: host },
+        params: {
+          contact_method: "whatsapp",
+          destination_domain: host,
+          cta_name: CTA_NAMES.CONTACT_WHATSAPP,
+        },
       },
     ];
   }
@@ -280,7 +370,7 @@ export function classifyLinkClick(input: ClassifyInput): LinkClassification[] {
     return [
       {
         event: "cta_click",
-        params: { cta_name: SOCIAL_HOSTS[host], destination_domain: host },
+        params: { cta_name: `social_${SOCIAL_HOSTS[host]}`, destination_domain: host },
       },
     ];
   }
@@ -291,8 +381,9 @@ export function classifyLinkClick(input: ClassifyInput): LinkClassification[] {
       {
         event: "demo_click",
         params: {
-          project_name: input.portfolio?.projects[projectId],
+          project_name: projectId,
           destination_domain: host,
+          cta_name: CTA_NAMES.VIEW_DEMO,
         },
       },
     ];
@@ -301,15 +392,20 @@ export function classifyLinkClick(input: ClassifyInput): LinkClassification[] {
   const sameOrigin = url.origin === new URL(input.pageOrigin).origin;
   if (!sameOrigin) return [];
 
-  if (input.service?.name) {
-    return [{ event: "view_service", params: { service_name: input.service.name } }];
-  }
-  if (input.cta) {
-    return [{ event: "cta_click", params: { cta_name: input.cta } }];
-  }
-  if (stripLocale(url.pathname).replace(/\/$/, "") === "/book-consultation") {
-    return [{ event: "cta_click", params: { cta_name: "book_consultation" } }];
-  }
+  const isBooking =
+    stripLocale(url.pathname).replace(/\/$/, "") === "/book-consultation";
+  const ctaName =
+    input.cta ?? (isBooking ? CTA_NAMES.SCHEDULE_CONSULTATION : undefined);
+  if (!ctaName) return [];
 
-  return [];
+  return [
+    {
+      event: "cta_click",
+      params: {
+        cta_name: ctaName,
+        service_name: input.service?.name,
+        project_name: input.currentProjectId,
+      },
+    },
+  ];
 }

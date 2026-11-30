@@ -59,6 +59,7 @@ export function ContactExperience() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 href="/book-consultation"
+                data-analytics-cta="schedule_consultation"
                 className={cn(
                   buttonVariants({ size: "cta" }),
                   "w-full sm:w-auto"
@@ -107,6 +108,7 @@ export function ContactExperience() {
                 </p>
                 <Link
                   href="/work"
+                  data-analytics-cta="view_portfolio"
                   className={cn(
                     buttonVariants({ variant: "outline", size: "sm" }),
                     "mt-4 inline-flex"

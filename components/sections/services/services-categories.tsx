@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { ServiceViewObserver } from "@/components/analytics/service-view-observer";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { Heading } from "@/components/shared/heading";
@@ -21,6 +22,7 @@ import {
 } from "@/components/shared/motion";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { serviceGroupToAnalyticsId } from "@/lib/analytics/services";
 import { coreviaIconProps } from "@/lib/icons";
 import {
   serviceGroupExamples,
@@ -69,12 +71,16 @@ export function ServicesCategories() {
           {serviceGroupKeys.map((key, index) => {
             const Icon = groupIcons[key];
             const examples = serviceGroupExamples[key];
+            const analyticsService = serviceGroupToAnalyticsId(key);
             return (
               <StaggerItem key={key}>
                 <article
                   id={key}
                   className="scroll-mt-28 border-t border-border pt-8 md:grid md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] md:gap-10 lg:gap-14"
                 >
+                  {analyticsService ? (
+                    <ServiceViewObserver service={analyticsService} />
+                  ) : null}
                   <div>
                     <div className="flex items-center gap-3">
                       <span className="inline-flex size-11 items-center justify-center rounded-xl bg-[color-mix(in_oklab,var(--primary)_14%,transparent)] text-primary">
@@ -92,7 +98,8 @@ export function ServicesCategories() {
                     </p>
                     <Link
                       href="/book-consultation"
-                      data-analytics-service={key}
+                      data-analytics-service={analyticsService}
+                      data-analytics-cta="request_quote"
                       className={cn(
                         buttonVariants({ size: "cta" }),
                         "mt-6 inline-flex"

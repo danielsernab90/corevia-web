@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-import { getCtaLocation } from "@/lib/analytics/cta-location";
+import { getButtonLocation } from "@/lib/analytics/cta-location";
 import {
   classifyLinkClick,
   getPageContext,
@@ -55,12 +55,13 @@ export function AnalyticsTracker({ portfolio }: AnalyticsTrackerProps) {
             name: anchor.getAttribute("data-analytics-service") ?? undefined,
           },
           cta: anchor.getAttribute("data-analytics-cta") ?? undefined,
+          currentProjectId: getProjectIdFromPath(window.location.pathname),
         });
         if (results.length === 0) return;
 
         const context = {
           ...getPageContext(window.location.pathname),
-          button_location: getCtaLocation(anchor),
+          button_location: getButtonLocation(anchor, window.location.pathname),
         };
         for (const { event: name, params } of results) {
           pushGtmEvent(name, { ...context, ...params });
@@ -88,12 +89,12 @@ export function AnalyticsTracker({ portfolio }: AnalyticsTrackerProps) {
 
     const projectId = getProjectIdFromPath(pathname);
     if (!projectId) return;
-    const projectName = portfolioRef.current.projects[projectId];
-    if (!projectName) return;
+    // Only real registry projects are reported, by their stable id.
+    if (!portfolioRef.current.projects[projectId]) return;
 
     pushGtmEvent("view_portfolio", {
       ...getPageContext(pathname),
-      project_name: projectName,
+      project_name: projectId,
     });
   }, [pathname]);
 

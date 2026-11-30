@@ -1,12 +1,17 @@
-import { getCtaLocation } from "./cta-location";
-import { getPageContext, pushGtmEvent } from "./gtm-events";
+import { getButtonLocation } from "./cta-location";
+import {
+  CTA_NAMES,
+  getPageContext,
+  pushGtmEvent,
+  type GtmEventParams,
+} from "./gtm-events";
 
 /**
  * Small typed helpers for events that are not simple link clicks.
  * UI code calls these; it never touches the dataLayer directly.
  *
- * Link-based events (whatsapp_click, phone_click, email_click, demo_click,
- * view_service and link CTAs) are handled by the single delegated listener in
+ * Link-based events (whatsapp_click, phone_click, email_click, demo_click and
+ * link CTAs) are handled by the single delegated listener in
  * `components/analytics/analytics-tracker.tsx`.
  */
 
@@ -14,16 +19,31 @@ function currentPathname(): string {
   return typeof window === "undefined" ? "/" : window.location.pathname;
 }
 
+/** `page_path`, `page_language` and the `button_location` of `source`. */
+function context(source?: Element | null): GtmEventParams {
+  const pathname = currentPathname();
+  return {
+    ...getPageContext(pathname),
+    button_location: getButtonLocation(source, pathname),
+  };
+}
+
 /**
  * Fire only after the server confirmed the inquiry was stored.
  * `eventId` should be the submission id that was sent to the server, so the
  * browser event and any future server-side event share one deduplication key.
+ * `serviceName` is set only when the visitor selected a single, known service.
  */
-export function trackGenerateLead(source?: Element | null, eventId?: string) {
+export function trackGenerateLead(
+  source?: Element | null,
+  eventId?: string,
+  serviceName?: string
+) {
   pushGtmEvent("generate_lead", {
-    ...getPageContext(currentPathname()),
+    ...context(source),
     contact_method: "form",
-    button_location: getCtaLocation(source) ?? "consultation_form",
+    cta_name: CTA_NAMES.CONTACT_FORM,
+    service_name: serviceName,
     event_id: eventId,
   });
 }
@@ -31,31 +51,45 @@ export function trackGenerateLead(source?: Element | null, eventId?: string) {
 /** First interaction with a form instance (call at most once per instance). */
 export function trackFormStart(source?: Element | null) {
   pushGtmEvent("form_start", {
-    ...getPageContext(currentPathname()),
+    ...context(source),
     contact_method: "form",
-    button_location: getCtaLocation(source) ?? "consultation_form",
+    cta_name: CTA_NAMES.CONTACT_FORM,
   });
 }
 
-export function trackLanguageSwitch(previousLanguage: string, selectedLanguage: string) {
+/** A visitor deliberately chose another language (never an automatic default). */
+export function trackLanguageSwitch(
+  previousLanguage: string,
+  selectedLanguage: string,
+  source?: Element | null
+) {
   pushGtmEvent("language_switch", {
-    ...getPageContext(currentPathname()),
+    ...context(source),
     previous_language: previousLanguage,
     selected_language: selectedLanguage,
-    button_location: "language_switcher",
+  });
+}
+
+/** A visitor meaningfully viewed a service card (see ServiceViewObserver). */
+export function trackViewService(serviceName: string) {
+  pushGtmEvent("view_service", {
+    ...getPageContext(currentPathname()),
+    service_name: serviceName,
   });
 }
 
 /** CTA buttons that do not render a link (they open a modal). */
 export function trackCtaClick(ctaName: string, source?: Element | null) {
+  const pathname = currentPathname();
+  const projectMatch = pathname.match(/\/work\/([^/?#]+)/);
   pushGtmEvent("cta_click", {
-    ...getPageContext(currentPathname()),
+    ...context(source),
     cta_name: ctaName,
-    button_location: getCtaLocation(source),
+    project_name: projectMatch?.[1],
   });
 }
 
 /** Booking buttons (they open a modal, so there is no link to inspect). */
 export function trackConsultationClick(source?: Element | null) {
-  trackCtaClick("book_consultation", source);
+  trackCtaClick(CTA_NAMES.START_PROJECT, source);
 }

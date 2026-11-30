@@ -93,6 +93,7 @@ export function Header() {
             ) : (
               <Link
                 href="/book-consultation"
+                data-analytics-cta="start_project"
                 className={cn(
                   buttonVariants({ size: "sm" }),
                   "hidden min-[1200px]:inline-flex"

@@ -26,10 +26,19 @@ import {
   classifyLinkClick,
   getPageContext,
   pushGtmEvent,
+  resetPushGuard,
 } from "../lib/analytics/gtm-events.ts";
 import {
+  ANALYTICS_SERVICE_IDS,
+  SERVICE_GROUP_TO_ID,
+  resolveLeadServiceName,
+  serviceGroupToAnalyticsId,
+} from "../lib/analytics/services.ts";
+import { META_EVENT_MAP, buildMetaEvent, canSendToMeta, getMetaConfig } from "../lib/analytics/meta-events.ts";
+import { mapInquiryToCommandStationLead } from "../lib/command-station-leads.ts";
+import {
   FUTURE_CONVERSION_EVENTS,
-  META_EVENT_MAP,
+  buildCrmAttributionLines,
   buildServerEventId,
 } from "../lib/analytics/future-events.ts";
 import { buildInquiryEmail } from "../lib/inquiry-email.ts";
@@ -62,19 +71,34 @@ test("floating WhatsApp click payload matches the specification", () => {
   const [hit] = classifyLinkClick({ href, pageOrigin: "https://corevia-software.com" });
   const original = globalThis.window;
   try {
+    resetPushGuard();
     globalThis.window = { dataLayer: [] };
     pushGtmEvent(hit.event, {
       ...getPageContext("/es/services"),
-      button_location: "floating_whatsapp",
+      button_location: "floating_button",
       ...hit.params,
     });
     const [payload] = window.dataLayer;
     assert.equal(payload.event, "whatsapp_click");
-    assert.equal(payload.button_location, "floating_whatsapp");
+    assert.equal(payload.button_location, "floating_button");
     assert.equal(payload.contact_method, "whatsapp");
     assert.equal(payload.page_language, "es");
     assert.equal(payload.page_path, "/es/services");
     assert.equal(payload.destination_domain, "wa.me");
+    assert.equal(payload.cta_name, "contact_whatsapp");
+    const { event_id: eventId, ...withReset } = payload;
+    assert.ok(eventId);
+    // Absent keys are present-as-undefined on purpose (they reset stale GTM values).
+    const rest = Object.fromEntries(Object.entries(withReset).filter(([, v]) => v !== undefined));
+    assert.deepEqual(rest, {
+      event: "whatsapp_click",
+      page_path: "/es/services",
+      page_language: "es",
+      button_location: "floating_button",
+      contact_method: "whatsapp",
+      destination_domain: "wa.me",
+      cta_name: "contact_whatsapp",
+    });
     const json = JSON.stringify(payload);
     assert.equal(json.includes(WHATSAPP_E164_DIGITS), false, "no phone number");
     assert.equal(json.includes("Hola"), false, "no message text");
@@ -295,7 +319,6 @@ test("future conversion events are contracts only: deterministic ids, no credent
   assert.deepEqual([...FUTURE_CONVERSION_EVENTS], ["qualify_lead", "close_convert_lead", "purchase"]);
   assert.equal(buildServerEventId("qualify_lead", "abc-123"), buildServerEventId("qualify_lead", "abc-123"));
   assert.notEqual(buildServerEventId("qualify_lead", "abc-123"), buildServerEventId("purchase", "abc-123"));
-  assert.equal(META_EVENT_MAP.generate_lead.metaEvent, "Lead");
 
   // No Pixel, Conversions API token, or simulated conversion anywhere in the app code.
   const offenders = [];
@@ -324,11 +347,11 @@ test("future conversion events are contracts only: deterministic ids, no credent
 test("floating WhatsApp links to the verified number with the localized message", () => {
   assert.equal(
     buildWhatsAppLink("es", { intent: "floating" }),
-    `https://wa.me/573243135964?text=${encodeURIComponent("Hola, estoy interesado en conocer más sobre las soluciones digitales de CoreVia para mi negocio.")}`
+    `https://wa.me/573243135964?text=${encodeURIComponent("Hola, CoreVia. Me gustaría recibir información sobre sus servicios y soluciones tecnológicas.")}`
   );
   assert.equal(
     buildWhatsAppLink("en", { intent: "floating" }),
-    `https://wa.me/573243135964?text=${encodeURIComponent("Hello, I'm interested in learning more about CoreVia's digital solutions for my business.")}`
+    `https://wa.me/573243135964?text=${encodeURIComponent("Hello, CoreVia. I would like to learn more about your technology services and solutions.")}`
   );
   assert.equal(WHATSAPP_E164_DIGITS, "573243135964", "the verified number is unchanged");
 });
@@ -347,7 +370,7 @@ test("floating WhatsApp component: size, position, a11y, motion and single-event
   assert.match(src, /focus-visible:ring-4/);
   assert.match(src, /motion-reduce:transition-none/);
   assert.match(src, /motion-reduce:hover:scale-100/);
-  assert.match(src, /data-analytics-location="floating_whatsapp"/);
+  assert.match(src, /data-analytics-location="floating_button"/);
   assert.match(src, /intent: "floating"/);
   assert.match(src, /rel="noopener noreferrer"/);
   // No continuous animation, no auto popup, no dedicated click handler (the
@@ -386,7 +409,9 @@ test("form_start is guarded to once per form instance and ignores plain focus", 
 
 test("service cards expose one stable service key; old split markers are gone", () => {
   const cards = read("components/sections/services/services-categories.tsx");
-  assert.match(cards, /data-analytics-service=\{key\}/);
+  assert.match(cards, /data-analytics-service=\{analyticsService\}/);
+  assert.match(cards, /<ServiceViewObserver/);
+  assert.equal(/data-analytics-service=\{key\}/.test(cards), false, "raw camelCase keys are not reported");
   assert.equal(/data-analytics-service-(id|name)/.test(cards + read("components/analytics/analytics-tracker.tsx")), false);
 });
 
@@ -401,5 +426,121 @@ test("legacy event and parameter names are fully retired", () => {
   ]) {
     assert.equal(legacy.test(read(file).replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "")), false, file);
   }
-  assert.ok(existsSync(join(ROOT, "docs/analytics/README.md")), "tracking plan documented");
+  assert.ok(existsSync(join(ROOT, "docs/analytics/COREVIA_ANALYTICS_TRACKING.md")), "tracking plan documented");
+});
+
+/* ------------------------------------------------ services, Meta, CRM, attribution */
+
+test("service ids are stable, locale-free and only cover real service groups", () => {
+  assert.deepEqual([...ANALYTICS_SERVICE_IDS].sort(), [
+    "ai_automation", "business_integrations", "crm_dashboards",
+    "custom_software", "digital_growth", "web_development",
+  ]);
+  const { serviceGroupKeys } = JSON.parse(
+    JSON.stringify({ serviceGroupKeys: Object.keys(SERVICE_GROUP_TO_ID) })
+  );
+  const groups = read("lib/services.ts");
+  for (const key of serviceGroupKeys) assert.ok(groups.includes(key), `${key} is a real service group`);
+  assert.equal(serviceGroupToAnalyticsId("unknown"), undefined);
+  for (const invented of ["erp", "digital_catalog", "multimedia"]) {
+    assert.equal(ANALYTICS_SERVICE_IDS.includes(invented), false, invented);
+  }
+});
+
+test("generate_lead service_name is set only for a single unambiguous service", () => {
+  assert.equal(resolveLeadServiceName(["aiSolutions", "workflowAutomation"]), "ai_automation");
+  assert.equal(resolveLeadServiceName(["aiSolutions", "dashboards"]), undefined, "several groups → no guess");
+  assert.equal(resolveLeadServiceName(["other"]), undefined);
+  assert.equal(resolveLeadServiceName([]), undefined);
+  assert.equal(resolveLeadServiceName(undefined), undefined);
+});
+
+test("every service-card marker comes from the stable mapping; view_service is observer-driven", () => {
+  const observer = read("components/analytics/service-view-observer.tsx");
+  assert.match(observer, /DWELL_MS/);
+  assert.match(observer, /IntersectionObserver/);
+  assert.match(read("lib/analytics/track.ts"), /pushGtmEvent\("view_service"/);
+  // view_service is no longer emitted from link clicks.
+  const classifier = read("lib/analytics/gtm-events.ts");
+  assert.equal(/event: "view_service"/.test(classifier), false);
+});
+
+test("Meta preparation is inert without configuration and carries no personal data", () => {
+  assert.deepEqual(getMetaConfig({}).enabled, false);
+  assert.equal(getMetaConfig({ NEXT_PUBLIC_META_PIXEL_ID: "not-a-number" }).enabled, false);
+  const on = getMetaConfig({ NEXT_PUBLIC_META_PIXEL_ID: "1234567890123456", META_TEST_EVENT_CODE: "TEST1" });
+  assert.equal(on.enabled, true);
+  assert.equal(on.conversionsApi, false, "CAPI needs a token");
+  assert.equal(canSendToMeta(on, { advertising: false }), false, "advertising consent is required");
+  assert.equal(canSendToMeta(on, { advertising: true }), true);
+  assert.equal(canSendToMeta(getMetaConfig({}), { advertising: true }), false);
+
+  assert.deepEqual(
+    { ...META_EVENT_MAP },
+    {
+      view_service: "ViewContent", view_portfolio: "ViewContent",
+      whatsapp_click: "Contact", phone_click: "Contact", email_click: "Contact",
+      generate_lead: "Lead",
+    }
+  );
+  const lead = buildMetaEvent(
+    "generate_lead",
+    { page_path: "/es/contact", contact_method: "form", service_name: "ai_automation", event_id: "sub-abc12345" },
+    { origin: "https://corevia-software.com", now: 1_700_000_000_000 }
+  );
+  assert.equal(lead.event_name, "Lead");
+  assert.equal(lead.event_id, "sub-abc12345", "same id as the browser event → deduplication");
+  assert.equal(lead.event_source_url, "https://corevia-software.com/es/contact");
+  assert.equal(/"(email|phone|em|ph|fn|ln|user_data|message)"/i.test(JSON.stringify(lead)), false);
+  assert.equal(buildMetaEvent("language_switch", { event_id: "abcdefgh" }), null);
+  assert.equal(buildMetaEvent("cta_click", {}), null);
+
+  // Never imported by the app, never loaded: no Pixel script anywhere in app code.
+  for (const file of ["app/[locale]/layout.tsx", "components/analytics/analytics-tracker.tsx", "lib/analytics/track.ts"]) {
+    assert.equal(read(file).includes("meta-events"), false, file);
+    assert.equal(/fbq\(|connect\.facebook\.net/.test(read(file)), false, file);
+  }
+  const env = read(".env.example");
+  for (const name of ["NEXT_PUBLIC_META_PIXEL_ID=", "META_CONVERSIONS_API_ACCESS_TOKEN=", "META_TEST_EVENT_CODE="]) {
+    assert.ok(env.split("\n").includes(name), `${name} is declared empty`);
+  }
+});
+
+test("attribution accepts utm_id and ad_id and still rejects personal data", () => {
+  const touch = captureTouch({
+    href: "https://corevia-software.com/en?utm_source=meta&utm_medium=paid_social&utm_campaign=spring&utm_id=123&ad_id=987654&utm_term=a%40b.co",
+    now: 1,
+  });
+  assert.equal(touch.utm_id, "123");
+  assert.equal(touch.ad_id, "987654");
+  assert.equal(touch.utm_term, undefined, "email-like values are dropped");
+  assert.equal(applyConsent(touch, { analytics: true, advertising: false }).ad_id, "987654");
+  assert.equal(applyConsent(touch, { analytics: false, advertising: false }), null);
+});
+
+test("CRM attribution lines: first/latest touch, no fbclid, nothing without consent", () => {
+  assert.deepEqual(buildCrmAttributionLines(undefined), []);
+  const first = { ts: 1, utm_source: "meta", utm_campaign: "spring", ad_id: "9", landing_page: "/es", fbclid: "abcdefghij" };
+  const latest = { ts: 2, utm_source: "google", utm_medium: "cpc" };
+  const lines = buildCrmAttributionLines({ first, latest });
+  assert.equal(lines.length, 2);
+  assert.match(lines[0], /^First touch: source=meta campaign=spring ad_id=9 landing=\/es$/);
+  assert.match(lines[1], /^Latest touch: source=google medium=cpc$/);
+  assert.equal(lines.join("").includes("fbclid"), false);
+  assert.equal(buildCrmAttributionLines({ first, latest: first }).length, 1, "identical touches are listed once");
+});
+
+test("Command Station lead message includes attribution only when present", () => {
+  const base = {
+    fullName: "Ana Prueba", businessName: "", email: "", phone: "+57 300 000 0000",
+    challenge: "", industry: "", role: "", companySize: "", services: [], otherService: "",
+    referredBy: "", leadSource: "", businessCardFrom: null, language: "es",
+  };
+  const without = mapInquiryToCommandStationLead(base);
+  assert.equal(without.message.includes("First touch"), false);
+  const withAttr = mapInquiryToCommandStationLead({
+    ...base,
+    attribution: { first: { ts: 1, utm_source: "meta" }, latest: { ts: 1, utm_source: "meta" } },
+  });
+  assert.match(withAttr.message, /First touch: source=meta/);
 });

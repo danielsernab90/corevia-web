@@ -186,6 +186,7 @@ export function MobileMenu({ open, onClose, brandLabel }: MobileMenuProps) {
               ) : (
                 <Link
                   href="/book-consultation"
+                  data-analytics-cta="start_project"
                   onClick={onClose}
                   className={cn(
                     buttonVariants({ size: "cta" }),

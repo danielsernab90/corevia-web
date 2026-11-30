@@ -181,6 +181,7 @@ export function HomeProjectGrid() {
         <SectionReveal className="mt-10 flex justify-center">
           <Link
             href="/work"
+            data-analytics-cta="view_portfolio"
             className={cn(
               buttonVariants({ variant: "secondary", size: "cta" })
             )}

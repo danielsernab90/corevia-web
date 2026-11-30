@@ -47,6 +47,7 @@ export function ServicesInquiry() {
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/book-consultation"
+              data-analytics-cta="schedule_consultation"
               className={cn(buttonVariants({ size: "cta" }))}
             >
               {t("scheduleCta")}

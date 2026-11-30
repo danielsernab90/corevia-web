@@ -95,6 +95,7 @@ export function ServicesHero() {
             </Button>
             <Link
               href="/work"
+              data-analytics-cta="view_portfolio"
               className={cn(
                 buttonVariants({ variant: "outline", size: "cta" }),
                 "w-full border-white/25 bg-transparent text-secondary-foreground hover:bg-white/10 hover:text-secondary-foreground sm:w-auto"

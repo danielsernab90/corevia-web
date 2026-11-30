@@ -71,6 +71,7 @@ export function HomeSolutions() {
         <SectionReveal className="mt-10 flex justify-center">
           <Link
             href="/services"
+            data-analytics-cta="explore_services"
             className={cn(buttonVariants({ variant: "outline", size: "cta" }))}
           >
             {t("cta")}

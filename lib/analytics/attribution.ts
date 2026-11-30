@@ -13,7 +13,8 @@
  *   advertising click identifier) needs *advertising* consent. Withdrawing
  *   consent deletes the stored record.
  * - Only these fields are kept, each length-limited and charset-checked:
- *   utm_source, utm_medium, utm_campaign, utm_content, utm_term, fbclid,
+ *   utm_source, utm_medium, utm_campaign, utm_content, utm_term, utm_id,
+ *   ad_id (advertisement/creative identifier), fbclid,
  *   landing_page (pathname only — no query string or fragment),
  *   referrer (external hostname only — never a full URL).
  *   No name, email, phone or IP is ever stored here.
@@ -31,6 +32,9 @@ export const UTM_PARAMS = [
   "utm_campaign",
   "utm_content",
   "utm_term",
+  // Campaign and advertisement identifiers supplied by the ad platform.
+  "utm_id",
+  "ad_id",
 ] as const;
 
 export type UtmParam = (typeof UTM_PARAMS)[number];
@@ -41,6 +45,8 @@ export type AttributionTouch = {
   utm_campaign?: string;
   utm_content?: string;
   utm_term?: string;
+  utm_id?: string;
+  ad_id?: string;
   fbclid?: string;
   /** Pathname of the page the visit started on (no query string). */
   landing_page?: string;

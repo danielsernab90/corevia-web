@@ -90,6 +90,7 @@ export function HeroContent({
         >
           <Link
             href="/book-consultation"
+            data-analytics-cta="start_project"
             className={cn(
               buttonVariants({ size: "cta" }),
               "w-full whitespace-normal text-center sm:w-auto sm:whitespace-nowrap"
@@ -99,6 +100,7 @@ export function HeroContent({
           </Link>
           <Link
             href="/work"
+            data-analytics-cta="view_portfolio"
             className={cn(
               buttonVariants({ variant: "outline", size: "cta" }),
               "w-full whitespace-normal text-center sm:w-auto sm:whitespace-nowrap"

@@ -19,7 +19,7 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
  * - Hover enlargement and shadow transitions only; both are disabled for
  *   visitors who prefer reduced motion. No bouncing, pulsing or auto popup.
  * - The click is counted by the delegated link tracker as
- *   `whatsapp_click` with `button_location: "floating_whatsapp"` (the
+ *   `whatsapp_click` with `button_location: "floating_button"` (the
  *   `data-analytics-location` marker below) — there is no separate handler, so
  *   one click can only produce one event.
  */
@@ -33,7 +33,7 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t("whatsappFloating")}
-      data-analytics-location="floating_whatsapp"
+      data-analytics-location="floating_button"
       data-floating-whatsapp=""
       style={{ marginBottom: "var(--cookie-banner-offset, 0px)" }}
       className={
