@@ -26,6 +26,42 @@ export const CINEMATIC_INTRO_SEEN_KEY = "corevia_intro_seen_v1";
 export const CINEMATIC_FADE_DURATION = 0.4 / CINEMATIC_PLAYBACK_RATE;
 
 /**
+ * White crossfade at the end of the FIRST (autoplay) intro.
+ *
+ * Phase 1 (fade out): a pure white layer rises over the frozen final video
+ * frame. Phase 2 (reveal): the whole overlay, now white, fades away to the
+ * already-rendered homepage. Both halves use ease-in-out sine, so the combined
+ * white level is one smooth sin² curve: it starts slowly, peaks at the
+ * hand-off with zero slope (no flash, no hard cut) and settles slowly.
+ */
+export const CINEMATIC_WHITE_COLOR = "#FFFFFF";
+export const CINEMATIC_WHITE_FADE_OUT_MS = 1500;
+export const CINEMATIC_WHITE_REVEAL_MS = 1500;
+/** easeInOutSine as a CSS cubic-bezier. */
+export const CINEMATIC_WHITE_EASING = "cubic-bezier(0.37, 0, 0.63, 1)";
+/** Substantially shortened version for prefers-reduced-motion. */
+export const CINEMATIC_WHITE_REDUCED_FADE_OUT_MS = 120;
+export const CINEMATIC_WHITE_REDUCED_REVEAL_MS = 120;
+
+export type WhiteCrossfadeTimings = {
+  fadeOutMs: number;
+  revealMs: number;
+  totalMs: number;
+};
+
+export function resolveWhiteCrossfadeTimings(
+  reducedMotion: boolean
+): WhiteCrossfadeTimings {
+  const fadeOutMs = reducedMotion
+    ? CINEMATIC_WHITE_REDUCED_FADE_OUT_MS
+    : CINEMATIC_WHITE_FADE_OUT_MS;
+  const revealMs = reducedMotion
+    ? CINEMATIC_WHITE_REDUCED_REVEAL_MS
+    : CINEMATIC_WHITE_REVEAL_MS;
+  return { fadeOutMs, revealMs, totalMs: fadeOutMs + revealMs };
+}
+
+/**
  * Scroll sensitivity: how many seconds of video progress per 100px of scroll delta.
  * Higher = reaches the end with less scrolling.
  */

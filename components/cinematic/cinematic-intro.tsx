@@ -18,6 +18,8 @@ import {
   CINEMATIC_PLAYBACK_RATE,
   CINEMATIC_PLAYBACK_VERIFY_MS,
   CINEMATIC_SCROLL_SECONDS_PER_100PX,
+  CINEMATIC_WHITE_COLOR,
+  CINEMATIC_WHITE_EASING,
   CINEMATIC_TOUCH_MAX_DELTA_PX,
   CINEMATIC_TOUCH_SECONDS_PER_100PX,
   clampCinematicTime,
@@ -25,6 +27,7 @@ import {
   hasCinematicIntroBeenSeen,
   markCinematicIntroSeen,
   resolveCinematicMedia,
+  resolveWhiteCrossfadeTimings,
   type CinematicMedia,
   type CinematicViewportClass,
 } from "@/lib/cinematic";
@@ -223,6 +226,8 @@ export function CinematicIntro() {
   const reduceMotion = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const veilRef = useRef<HTMLDivElement>(null);
+  const reduceMotionRef = useRef(false);
   const phaseRef = useRef<IntroPhase>("boot");
   const touchStartYRef = useRef<number | null>(null);
   const scrubRafRef = useRef<number | null>(null);
@@ -235,6 +240,8 @@ export function CinematicIntro() {
   const [phase, setPhase] = useState<IntroPhase>("boot");
   const [mounted, setMounted] = useState(false);
   const [frameReady, setFrameReady] = useState(false);
+  /** True only while the end-of-intro white crossfade is running. */
+  const [whiteVeil, setWhiteVeil] = useState(false);
   const [viewportClass, setViewportClass] =
     useState<CinematicViewportClass | null>(null);
   const [media, setMedia] = useState<CinematicMedia | null>(null);
@@ -263,7 +270,11 @@ export function CinematicIntro() {
   const syncOverlayVisuals = useCallback((time: number, end: number) => {
     const overlay = overlayRef.current;
     if (!overlay) return;
-    const opacity = fadeOpacityForTime(time, end);
+    // Autoplay never fades by media time: the final frame is held and the
+    // white crossfade (see finishAutoplayWithFade) owns the hand-off.
+    const autoplaying =
+      phaseRef.current === "autoplay" || phaseRef.current === "initializing";
+    const opacity = autoplaying ? 1 : fadeOpacityForTime(time, end);
     overlay.style.opacity = String(opacity);
     overlay.style.pointerEvents =
       (phaseRef.current === "cinematic" ||
@@ -304,30 +315,15 @@ export function CinematicIntro() {
 
     finishingRef.current = true;
 
-    const video = videoRef.current;
-    const overlay = overlayRef.current;
-    if (video) {
-      try {
-        video.pause();
-      } catch {
-        // ignore
-      }
+    // Hold the final frame; the white veil is mounted and animated by the
+    // effect below (phase stays "autoplay" so the page remains scroll-locked).
+    try {
+      videoRef.current?.pause();
+    } catch {
+      // ignore
     }
-
-    // Soft opacity handoff into live HTML (no black interstitial).
-    if (overlay) {
-      overlay.style.transition = `opacity ${CINEMATIC_FADE_DURATION}s ease-out`;
-      overlay.style.opacity = "0";
-      overlay.style.pointerEvents = "none";
-    }
-
-    window.setTimeout(() => {
-      if (overlay) {
-        overlay.style.transition = "";
-      }
-      enterWebsiteMode();
-    }, Math.round(CINEMATIC_FADE_DURATION * 1000));
-  }, [enterWebsiteMode]);
+    setWhiteVeil(true);
+  }, []);
 
   const enterCinematicMode = useCallback(
     (atTime?: number) => {
@@ -546,6 +542,7 @@ export function CinematicIntro() {
 
   // Prefer a boolean dep so null → false does not tear down a healthy autoplay.
   const preferReducedMotion = reduceMotion === true;
+  reduceMotionRef.current = preferReducedMotion;
 
   // Media init → muted native autoplay through FULL duration → fade into live HTML
   useEffect(() => {
@@ -936,6 +933,55 @@ export function CinematicIntro() {
     finishAutoplayWithFade,
   ]);
 
+  // White crossfade: 0..fadeOut → video fades to white; fadeOut..total → the
+  // overlay (now white) fades away over the live homepage. CSS transitions on
+  // opacity only (compositor-friendly, no layout), then everything is removed.
+  useEffect(() => {
+    if (!whiteVeil) return;
+    const overlay = overlayRef.current;
+    const veil = veilRef.current;
+    if (!overlay || !veil) {
+      enterWebsiteMode();
+      setWhiteVeil(false);
+      return;
+    }
+
+    const { fadeOutMs, revealMs } = resolveWhiteCrossfadeTimings(
+      reduceMotionRef.current
+    );
+    const timers: number[] = [];
+    let completed = false;
+
+    const complete = () => {
+      if (completed) return;
+      completed = true;
+      overlay.style.transition = "";
+      enterWebsiteMode();
+      setWhiteVeil(false);
+    };
+
+    // Start from a committed opacity:0 so the first frame is the untouched video.
+    veil.style.opacity = "0";
+    void veil.offsetWidth;
+    veil.style.transition = `opacity ${fadeOutMs}ms ${CINEMATIC_WHITE_EASING}`;
+    veil.style.opacity = "1";
+
+    timers.push(
+      window.setTimeout(() => {
+        // Homepage is revealed from white: let clicks through immediately.
+        overlay.style.pointerEvents = "none";
+        overlay.style.transition = `opacity ${revealMs}ms ${CINEMATIC_WHITE_EASING}`;
+        overlay.style.opacity = "0";
+      }, fadeOutMs)
+    );
+    // Small tail so the last transition frames are never cut.
+    timers.push(window.setTimeout(complete, fadeOutMs + revealMs + 60));
+
+    return () => {
+      timers.forEach((id) => window.clearTimeout(id));
+    };
+  }, [whiteVeil, enterWebsiteMode]);
+
   /**
    * Wheel/touch: during Mode 1 autoplay, consume events so the page stays locked
    * but never scrub. After completion, Mode 2 bidirectional scrub + reverse re-entry.
@@ -1108,6 +1154,16 @@ export function CinematicIntro() {
           alt=""
           className="absolute inset-0 h-full w-full object-cover object-center"
           draggable={false}
+        />
+      ) : null}
+
+      {whiteVeil ? (
+        <div
+          ref={veilRef}
+          aria-hidden
+          data-cinematic-veil
+          className="pointer-events-none absolute inset-0 opacity-0"
+          style={{ backgroundColor: CINEMATIC_WHITE_COLOR }}
         />
       ) : null}
     </div>
