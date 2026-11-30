@@ -1,6 +1,10 @@
 import { getTranslations } from "next-intl/server";
 
-import { ORGANIZATION_ID, WEBSITE_ID } from "@/components/seo/organization-json-ld";
+import {
+  buildSiteNodes,
+  ORGANIZATION_ID,
+  WEBSITE_ID,
+} from "@/components/seo/organization-json-ld";
 import {
   getLocalizedPath,
   getSiteUrl,
@@ -57,6 +61,7 @@ export async function PageJsonLd({
   ];
 
   const graph: Record<string, unknown>[] = [
+    ...buildSiteNodes(code),
     {
       "@type": type,
       "@id": pageId,
@@ -89,8 +94,8 @@ export async function PageJsonLd({
       "@id": `${url}#service-${service.key}`,
       name: service.name,
       description: service.description,
+      // `inLanguage` is not a property of schema.org/Service, so it is omitted.
       serviceType: service.name,
-      inLanguage: code,
       provider: { "@id": ORGANIZATION_ID() },
       areaServed: [
         { "@type": "Country", name: "Colombia" },

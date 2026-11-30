@@ -1,0 +1,291 @@
+/**
+ * Unit tests for the GTM analytics core. Uses Node's built-in test runner
+ * (`npm test`) and imports the dependency-free TypeScript modules directly.
+ */
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+
+import {
+  ALLOWED_PARAM_KEYS,
+  buildPayload,
+  classifyLinkClick,
+  getPageContext,
+  getPageType,
+  getProjectIdFromPath,
+  looksSensitive,
+  pushGtmEvent,
+  sanitizeParams,
+} from "../lib/analytics/gtm-events.ts";
+import { getCtaLocation } from "../lib/analytics/cta-location.ts";
+import {
+  CONSENT_DENIED_REGIONS,
+  buildConsentDefaultScript,
+  buildGtmLoaderScript,
+  parseGtmId,
+} from "../lib/analytics/gtm-snippet.ts";
+
+const ORIGIN = "https://corevia-software.com";
+const portfolio = {
+  projects: { summit: "Summit & Stone — Construction OS" },
+  hosts: { "construction-os-eta.vercel.app": "summit" },
+};
+const classify = (href, extra = {}) =>
+  classifyLinkClick({ href, pageOrigin: ORIGIN, portfolio, ...extra });
+
+/* ---------------------------------------------------------------- payloads */
+
+test("payload carries only allowlisted parameters", () => {
+  const payload = buildPayload("service_click", {
+    service_id: "customSoftware",
+    service_name: "Custom Software",
+    // @ts-expect-error — not allowlisted, must be dropped
+    customer_name: "Ana Pérez",
+  });
+  assert.equal(payload.event, "service_click");
+  assert.equal(payload.service_id, "customSoftware");
+  assert.equal("customer_name" in payload, false);
+  for (const key of Object.keys(payload)) {
+    assert.ok(key === "event" || ALLOWED_PARAM_KEYS.includes(key), key);
+  }
+});
+
+test("absent keys are reset so GTM does not reuse stale values", () => {
+  const payload = buildPayload("language_switch", { from_locale: "en", to_locale: "es" });
+  assert.equal(payload.service_id, undefined);
+  assert.ok("service_id" in payload, "key present (as undefined) to overwrite GTM state");
+});
+
+test("personal data and sensitive strings are dropped", () => {
+  assert.equal(looksSensitive("ana@example.com"), true);
+  assert.equal(looksSensitive("+57 324 313 5964"), true);
+  assert.equal(looksSensitive("https://wa.me/573243135964?text=Hi"), true);
+  assert.equal(looksSensitive("a=b"), true);
+  assert.equal(looksSensitive("home-hero-heading"), false);
+  assert.equal(looksSensitive("CRM, Dashboards y Sistemas de Gestión"), false);
+
+  const clean = sanitizeParams({
+    cta_location: "ana@example.com",
+    destination_domain: "https://wa.me/573243135964?text=Hola",
+    service_name: "3243135964",
+    project_id: "summit",
+  });
+  assert.deepEqual(clean, { project_id: "summit" });
+});
+
+test("values longer than 100 characters are dropped", () => {
+  assert.deepEqual(sanitizeParams({ service_name: "x".repeat(101) }), {});
+});
+
+/* -------------------------------------------------------- link classifying */
+
+test("WhatsApp click reports only the domain, never the pre-filled message", () => {
+  const href =
+    "https://wa.me/573243135964?text=" +
+    encodeURIComponent("Hi! I'm interested in a custom software project");
+  const [hit] = classify(href);
+  assert.equal(hit.event, "whatsapp_click");
+  assert.deepEqual(hit.params, { contact_method: "whatsapp", destination_domain: "wa.me" });
+  const payload = buildPayload(hit.event, hit.params);
+  assert.equal(JSON.stringify(payload).includes("interested"), false);
+  assert.equal(JSON.stringify(payload).includes("573243135964"), false);
+});
+
+test("tel: and mailto: links never include the number or address", () => {
+  const [phone] = classify("tel:+14706832542");
+  assert.equal(phone.event, "phone_click");
+  assert.equal(JSON.stringify(buildPayload(phone.event, phone.params)).includes("470"), false);
+
+  const [mail] = classify("mailto:someone@example.com");
+  assert.equal(mail.event, "email_click");
+  assert.equal(JSON.stringify(buildPayload(mail.event, mail.params)).includes("example"), false);
+});
+
+test("social links map to a platform", () => {
+  assert.deepEqual(classify("https://www.instagram.com/corevia_software/")[0], {
+    event: "social_click",
+    params: { social_platform: "instagram", destination_domain: "www.instagram.com" },
+  });
+  assert.equal(classify("https://www.facebook.com/coreviasoftware/")[0].params.social_platform, "facebook");
+});
+
+test("portfolio live-site links carry stable id and domain only", () => {
+  const [hit] = classify("https://construction-os-eta.vercel.app/");
+  assert.equal(hit.event, "portfolio_live_site_click");
+  assert.deepEqual(hit.params, {
+    project_id: "summit",
+    project_name: "Summit & Stone — Construction OS",
+    destination_domain: "construction-os-eta.vercel.app",
+  });
+});
+
+test("consultation links are recognised in both languages", () => {
+  assert.equal(classify("/en/book-consultation")[0].event, "consultation_click");
+  assert.equal(classify("/es/book-consultation/")[0].event, "consultation_click");
+  assert.deepEqual(classify("/en/services"), []);
+});
+
+test("a service CTA fires service_click and (as it leads to booking) consultation_click", () => {
+  const events = classify("/es/book-consultation", {
+    service: { id: "aiAutomation", name: "IA y Automatización Inteligente" },
+  }).map((r) => r.event);
+  assert.deepEqual(events, ["service_click", "consultation_click"]);
+});
+
+test("unrelated, unsafe or malformed links produce no event", () => {
+  assert.deepEqual(classify("https://example.org/"), []);
+  assert.deepEqual(classify("javascript:alert(1)"), []);
+  assert.deepEqual(classify("#main-content"), []);
+});
+
+/* ------------------------------------------------------------ page context */
+
+test("page type and locale derive from the URL", () => {
+  assert.equal(getPageType("/en"), "home");
+  assert.equal(getPageType("/es/services"), "services");
+  assert.equal(getPageType("/en/work/summit"), "project");
+  assert.equal(getPageType("/es/book-consultation"), "book_consultation");
+  assert.deepEqual(getPageContext("/es/contact"), { page_locale: "es", page_type: "contact" });
+  assert.equal(getProjectIdFromPath("/es/work/cgs-operations-hub"), "cgs-operations-hub");
+  assert.equal(getProjectIdFromPath("/en/work"), undefined);
+});
+
+/* --------------------------------------------------------------- dataLayer */
+
+test("pushGtmEvent pushes one object to dataLayer and never throws", () => {
+  const original = globalThis.window;
+  try {
+    globalThis.window = { dataLayer: [] };
+    const payload = pushGtmEvent("generate_lead", { contact_method: "form", page_locale: "en" });
+    assert.equal(window.dataLayer.length, 1);
+    assert.equal(window.dataLayer[0].event, "generate_lead");
+    assert.equal(payload.contact_method, "form");
+
+    globalThis.window = { dataLayer: Object.freeze([]) }; // push() throws
+    assert.equal(pushGtmEvent("generate_lead"), null);
+
+    delete globalThis.window; // server render
+    assert.equal(pushGtmEvent("generate_lead"), null);
+  } finally {
+    globalThis.window = original;
+  }
+});
+
+/* ----------------------------------------------------- GTM + consent script */
+
+test("GTM id validation", () => {
+  assert.equal(parseGtmId("GTM-W2454D4V"), "GTM-W2454D4V");
+  assert.equal(parseGtmId(" GTM-W2454D4V "), "GTM-W2454D4V");
+  assert.equal(parseGtmId("G-53RMTWP0FY"), null, "a GA4 Measurement ID is not a container id");
+  assert.equal(parseGtmId("16448258276"), null, "a stream id is not a container id");
+  assert.equal(parseGtmId(undefined), null);
+  assert.throws(() => buildGtmLoaderScript("nope"));
+});
+
+test("GTM loader loads the container once and installs no direct gtag.js", () => {
+  const script = buildGtmLoaderScript("GTM-W2454D4V");
+  assert.equal(script.split("googletagmanager.com/gtm.js").length - 1, 1);
+  assert.equal(script.includes("GTM-W2454D4V"), true);
+  assert.equal(script.includes("gtag/js"), false);
+  assert.equal(script.includes("G-53RMTWP0FY"), false);
+});
+
+test("consent defaults deny advertising everywhere and analytics in EEA/UK/CH", () => {
+  const script = buildConsentDefaultScript();
+  const defaults = [...script.matchAll(/g\('consent','default',(\{.*?\})\);/g)].map((m) => m[1]);
+  assert.equal(defaults.length, 2);
+  for (const d of defaults) {
+    for (const signal of ["ad_storage", "ad_user_data", "ad_personalization"]) {
+      assert.match(d, new RegExp(`${signal}:'denied'`));
+    }
+  }
+  assert.match(defaults[0], /analytics_storage:'denied'/);
+  assert.match(defaults[0], /region:\[/);
+  assert.match(defaults[1], /analytics_storage:'granted'/);
+  assert.doesNotMatch(defaults[1], /region/);
+  for (const code of ["ES", "FR", "DE", "GB", "CH"]) {
+    assert.ok(CONSENT_DENIED_REGIONS.includes(code), code);
+  }
+  assert.ok(!CONSENT_DENIED_REGIONS.includes("CO") && !CONSENT_DENIED_REGIONS.includes("US"));
+});
+
+/* ------------------------------------------------- source-level regressions */
+
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+
+test("generate_lead fires once, only after a confirmed successful submission", () => {
+  const src = read("components/sections/book-consultation/consultation-form-flow.tsx");
+  const calls = src.match(/trackGenerateLead\(/g) ?? [];
+  assert.equal(calls.length, 1, "exactly one conversion call site");
+
+  const failureGuard = src.indexOf("if (!response.ok)");
+  const lead = src.indexOf("trackGenerateLead(");
+  const confirm = src.indexOf("setStep(CONFIRMATION_STEP)");
+  const catchBlock = src.indexOf("} catch (error) {", lead);
+  assert.ok(failureGuard > -1 && lead > failureGuard, "after the !response.ok early return");
+  assert.ok(confirm > lead, "immediately before the confirmation step");
+  assert.ok(catchBlock > lead, "not inside the network-error handler");
+  // Not fired from validation or from opening the form.
+  const validate = src.slice(src.indexOf("const validateStep"), src.indexOf("const submitInquiry"));
+  assert.equal(validate.includes("trackGenerateLead"), false);
+});
+
+test("no direct GA4 installation and no hard-coded container ids in source", () => {
+  const files = [
+    "app/[locale]/layout.tsx",
+    "components/analytics/gtm.tsx",
+    "components/analytics/analytics-tracker.tsx",
+    "lib/analytics/gtm-events.ts",
+    "lib/analytics/gtm-snippet.ts",
+  ];
+  for (const file of files) {
+    const src = read(file);
+    assert.equal(/gtag\/js/.test(src), false, `${file} installs gtag.js`);
+    assert.equal(/G-53RMTWP0FY|GTM-W2454D4V/.test(src), false, `${file} hard-codes an id`);
+  }
+});
+
+test("page views are not pushed manually (the Google tag owns history page views)", () => {
+  for (const file of ["components/analytics/analytics-tracker.tsx", "lib/analytics/gtm-events.ts"]) {
+    assert.equal(/["']page_view["']/.test(read(file)), false, file);
+  }
+});
+
+/** Minimal DOM stand-in: closest() walks a parent chain by simple selectors. */
+function fakeEl({ tag = "div", attrs = {}, parent = null } = {}) {
+  const el = {
+    tag,
+    attrs,
+    parent,
+    getAttribute: (name) => (name in attrs ? attrs[name] : null),
+    get id() {
+      return attrs.id ?? "";
+    },
+    closest(selector) {
+      for (let node = el; node; node = node.parent) {
+        if (selector === "[data-analytics-location]" && "data-analytics-location" in node.attrs) return node;
+        if (selector === "section" && node.tag === "section") return node;
+      }
+      return null;
+    },
+  };
+  return el;
+}
+
+test("cta_location uses explicit markers, never bare header/dialog tags", () => {
+  const siteHeader = fakeEl({ tag: "header", attrs: { "data-analytics-location": "header" } });
+  assert.equal(getCtaLocation(fakeEl({ parent: siteHeader })), "header");
+
+  const menu = fakeEl({ attrs: { role: "dialog", "data-analytics-location": "mobile_menu" } });
+  assert.equal(getCtaLocation(fakeEl({ parent: menu })), "mobile_menu");
+
+  // A page's own semantic <header> (project hero) must NOT be reported as the site header.
+  const pageHeader = fakeEl({ tag: "header" });
+  const main = fakeEl({ tag: "main", parent: null });
+  pageHeader.parent = main;
+  assert.equal(getCtaLocation(fakeEl({ parent: pageHeader })), "main");
+
+  const section = fakeEl({ tag: "section", attrs: { "aria-labelledby": "services-heading" } });
+  assert.equal(getCtaLocation(fakeEl({ parent: section })), "services-heading");
+  assert.equal(getCtaLocation(null), undefined);
+});

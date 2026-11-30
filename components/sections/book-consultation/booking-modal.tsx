@@ -33,6 +33,7 @@ export function BookingModal() {
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogPopup
+        data-analytics-location="booking_modal"
         className={cn(
           wideSchedule ? "max-w-3xl" : "max-w-xl",
           "shadow-[0_1px_2px_rgb(11_15_25/0.04),0_0_24px_rgba(22,82,240,0.25)]"

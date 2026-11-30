@@ -58,7 +58,7 @@ export async function Footer() {
   } as const;
 
   return (
-    <footer className="mt-auto border-t border-white/10 bg-[#07121e] pb-[env(safe-area-inset-bottom)] text-secondary-foreground">
+    <footer data-analytics-location="footer" className="mt-auto border-t border-white/10 bg-[#07121e] pb-[env(safe-area-inset-bottom)] text-secondary-foreground">
       <Container size="xl" className="py-section-sm md:py-section">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_1.85fr]">
           <div className="max-w-sm space-y-5">

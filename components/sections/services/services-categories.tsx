@@ -92,6 +92,8 @@ export function ServicesCategories() {
                     </p>
                     <Link
                       href="/book-consultation"
+                      data-analytics-service-id={key}
+                      data-analytics-service-name={t(`items.${key}.title`)}
                       className={cn(
                         buttonVariants({ size: "cta" }),
                         "mt-6 inline-flex"

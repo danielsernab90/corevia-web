@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
+import { trackLanguageSwitch } from "@/lib/analytics/track";
 import { cn } from "@/lib/utils";
 
 const localeShortKey = {
@@ -32,6 +33,7 @@ export function LanguageSwitcher({
 
   function onLocaleChange(nextLocale: AppLocale) {
     if (nextLocale === locale) return;
+    trackLanguageSwitch(locale, nextLocale);
     router.replace(pathname, { locale: nextLocale });
   }
 

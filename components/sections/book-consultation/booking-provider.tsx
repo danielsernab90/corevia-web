@@ -10,11 +10,12 @@ import {
   type ReactNode,
 } from "react";
 
+import { trackConsultationClick } from "@/lib/analytics/track";
 import { OPEN_BOOKING_EVENT } from "@/lib/booking-events";
 
 type BookingContextValue = {
   open: boolean;
-  openBooking: () => void;
+  openBooking: (source?: { currentTarget: EventTarget | null }) => void;
   closeBooking: () => void;
   setOpen: (open: boolean) => void;
 };
@@ -24,7 +25,13 @@ const BookingContext = createContext<BookingContextValue | null>(null);
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
 
-  const openBooking = useCallback(() => setOpen(true), []);
+  const openBooking = useCallback(
+    (source?: { currentTarget: EventTarget | null }) => {
+      trackConsultationClick(source?.currentTarget as Element | null | undefined);
+      setOpen(true);
+    },
+    []
+  );
   const closeBooking = useCallback(() => setOpen(false), []);
 
   useEffect(() => {

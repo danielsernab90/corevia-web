@@ -11,8 +11,10 @@ import {
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
+import { AnalyticsTracker } from "@/components/analytics/analytics-tracker";
+import { GtmConsentDefaults, GtmLoader } from "@/components/analytics/gtm";
 import { routing, type AppLocale } from "@/i18n/routing";
+import { buildPortfolioAnalyticsIndex } from "@/lib/portfolio/analytics-index";
 import {
   getLocaleAlternates,
   getOgAlternateLocales,
@@ -123,11 +125,15 @@ export default async function LocaleLayout({
       className={`${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <GtmConsentDefaults />
+      </head>
       <body
         className="min-h-dvh font-sans antialiased"
         suppressHydrationWarning
       >
-        <OrganizationJsonLd locale={locale} />
+        <GtmLoader />
+        <AnalyticsTracker portfolio={buildPortfolioAnalyticsIndex()} />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

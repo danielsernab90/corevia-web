@@ -127,6 +127,7 @@ export function MobileMenu({ open, onClose, brandLabel }: MobileMenuProps) {
           <motion.div
             ref={panelRef}
             role="dialog"
+            data-analytics-location="mobile_menu"
             aria-modal="true"
             aria-labelledby={titleId}
             onKeyDown={handleKeyDown}

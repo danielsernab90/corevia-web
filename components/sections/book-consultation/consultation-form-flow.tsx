@@ -15,6 +15,7 @@ import {
   Field,
   validateContactFields,
 } from "@/components/sections/book-consultation/booking-form-shared";
+import { trackGenerateLead } from "@/lib/analytics/track";
 import { BrandCheckBadge } from "@/components/shared/brand-check-badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -262,6 +263,8 @@ export function ConsultationFormFlow({
         return;
       }
 
+      // Server confirmed the inquiry was stored — the only place a lead is counted.
+      trackGenerateLead();
       setStep(CONFIRMATION_STEP);
     } catch (error) {
       console.error("[inquiry] Network error:", error);

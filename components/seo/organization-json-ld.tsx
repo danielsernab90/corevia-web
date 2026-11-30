@@ -15,12 +15,16 @@ const ORGANIZATION_DESCRIPTION = {
 } as const;
 
 /**
- * Organization + WebSite structured data from verified public brand facts only.
+ * Organization + WebSite nodes from verified public brand facts only.
  * No invented addresses, registration IDs, ratings, reviews, or awards.
  * The same Organization @id is used in English and Spanish; only the
  * description and share image follow the page language.
+ *
+ * These are embedded in every page's single JSON-LD graph (see PageJsonLd) so
+ * that every `provider` / `isPartOf` / `about` reference resolves to a node
+ * defined in the same block.
  */
-export function OrganizationJsonLd({ locale }: { locale: string }) {
+export function buildSiteNodes(locale: string) {
   const code = resolveSiteLocale(locale);
 
   const organization = {
@@ -63,15 +67,5 @@ export function OrganizationJsonLd({ locale }: { locale: string }) {
     publisher: { "@id": ORGANIZATION_ID() },
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@graph": [organization, website],
-        }),
-      }}
-    />
-  );
+  return [organization, website];
 }

@@ -7,6 +7,9 @@
  *
  *   --base  where to fetch pages from (a local `next start`, a preview, or production)
  *   --site  the canonical origin every public URL must use (default: production domain)
+ *   --gtm   expected GTM container id (e.g. GTM-W2454D4V); when given, every page
+ *           must load that container exactly once. Without it, pages may load at
+ *           most one container and none may install gtag.js directly.
  *
  * Checks: robots.txt, sitemap.xml (XML shape, content type, URLs, duplicates),
  * every sitemap URL (HTTP 200, single canonical == sitemap URL, hreflang
@@ -21,7 +24,13 @@ const arg = (name, fallback) => {
 
 const SITE = arg("site", "https://corevia-software.com").replace(/\/$/, "");
 const BASE = arg("base", "http://127.0.0.1:3002").replace(/\/$/, "");
+const GTM_EXPECTED = arg("gtm", "");
 const LOCALES = ["en", "es"];
+/** Properties schema.org/Service supports that this site uses. */
+const SERVICE_PROPS = new Set([
+  "@type", "@id", "name", "description", "serviceType", "provider", "areaServed", "url",
+]);
+const ORGANIZATION_ID = `${SITE}/#organization`;
 /** Retired CoreVia hostnames. Client demo links on *.vercel.app are legitimate. */
 const RETIRED_HOSTS =
   /corevia-software\.vercel\.app|coreviasoftware\.vercel\.app|corevia-web-iota\.vercel\.app/i;
@@ -210,23 +219,79 @@ async function checkPages(entries) {
       fail(`${loc}: og:locale is ${head.meta("og:locale")[0]}`);
     }
 
-    // JSON-LD
+    // JSON-LD — parse every block, then check the merged page graph.
     if (head.jsonLd.length === 0) fail(`${loc}: no JSON-LD`);
+    const nodes = [];
     for (const raw of head.jsonLd) {
       try {
         const data = JSON.parse(raw);
-        const nodes = data["@graph"] ?? [data];
-        for (const n of nodes) {
-          if (!n["@type"]) fail(`${loc}: JSON-LD node without @type`);
-          if (n["@type"] === "Organization" && n.url !== `${SITE}/`) {
-            fail(`${loc}: Organization.url is ${n.url}`);
-          }
-        }
-        const ids = nodes.map((n) => n["@id"]).filter(Boolean);
-        if (new Set(ids).size !== ids.length) fail(`${loc}: duplicate @id in JSON-LD`);
+        nodes.push(...(data["@graph"] ?? [data]));
       } catch (error) {
         fail(`${loc}: JSON-LD does not parse (${error.message})`);
       }
+    }
+    const ids = nodes.map((n) => n["@id"]).filter(Boolean);
+    if (new Set(ids).size !== ids.length) fail(`${loc}: duplicate @id in JSON-LD`);
+    for (const n of nodes) if (!n["@type"]) fail(`${loc}: JSON-LD node without @type`);
+
+    const orgs = nodes.filter((n) => n["@type"] === "Organization");
+    if (orgs.length !== 1) fail(`${loc}: ${orgs.length} Organization nodes (expected 1)`);
+    else {
+      if (orgs[0]["@id"] !== ORGANIZATION_ID) fail(`${loc}: Organization @id is ${orgs[0]["@id"]}`);
+      if (orgs[0].url !== `${SITE}/`) fail(`${loc}: Organization.url is ${orgs[0].url}`);
+    }
+
+    // Every {"@id": ...} reference must resolve to a node in the same graph.
+    const defined = new Set(ids);
+    const refs = [];
+    const walk = (value) => {
+      if (Array.isArray(value)) return value.forEach(walk);
+      if (value && typeof value === "object") {
+        const keys = Object.keys(value);
+        if (keys.length === 1 && keys[0] === "@id") refs.push(value["@id"]);
+        else Object.values(value).forEach(walk);
+      }
+    };
+    nodes.forEach((n) => Object.entries(n).forEach(([k, v]) => k !== "@id" && walk(v)));
+    for (const ref of refs) if (!defined.has(ref)) fail(`${loc}: unresolved JSON-LD reference ${ref}`);
+
+    // Service: no unsupported properties (notably inLanguage); provider = Organization.
+    const services = nodes.filter((n) => n["@type"] === "Service");
+    for (const service of services) {
+      for (const key of Object.keys(service)) {
+        if (!SERVICE_PROPS.has(key)) fail(`${loc}: Service ${service["@id"]} has unsupported property "${key}"`);
+      }
+      if (service.provider?.["@id"] !== ORGANIZATION_ID) fail(`${loc}: Service ${service["@id"]} has wrong provider`);
+    }
+    const expectedServices = /^\/(en|es)\/services$/.test(path) ? 6 : 0;
+    if (services.length !== expectedServices) {
+      fail(`${loc}: ${services.length} Service entities (expected ${expectedServices})`);
+    }
+    for (const n of nodes) {
+      if (n["@type"] === "WebPage" || n["@type"] === "CollectionPage" || n["@type"] === "AboutPage" || n["@type"] === "ContactPage") {
+        if (n.inLanguage !== locale) fail(`${loc}: ${n["@type"]} inLanguage is ${n.inLanguage}`);
+      }
+    }
+
+    // Google Tag Manager: one container at most, never a direct gtag.js install.
+    const gtmLoads = (html.match(/googletagmanager\.com\/gtm\.js/g) ?? []).length;
+    const gtmIds = new Set(html.match(/GTM-[A-Z0-9]{4,}/g) ?? []);
+    if (/googletagmanager\.com\/gtag\/js/.test(html)) fail(`${loc}: direct gtag.js installation found`);
+    if (/G-[A-Z0-9]{8,}/.test(html.replace(/<script[^>]*ld\+json[\s\S]*?<\/script>/gi, ""))) {
+      fail(`${loc}: a GA4 Measurement ID is present in the page (GTM should own it)`);
+    }
+    if (gtmLoads > 1) fail(`${loc}: GTM loader appears ${gtmLoads} times`);
+    if (GTM_EXPECTED) {
+      if (gtmLoads !== 1) fail(`${loc}: expected GTM ${GTM_EXPECTED} once, found ${gtmLoads}`);
+      if (gtmIds.size !== 1 || !gtmIds.has(GTM_EXPECTED)) fail(`${loc}: GTM ids ${[...gtmIds].join(",") || "none"} (expected ${GTM_EXPECTED})`);
+      const consent = html.indexOf("gtm-consent-defaults");
+      const loader = html.indexOf("gtm.js");
+      if (consent === -1 || consent > loader) fail(`${loc}: consent defaults must precede the GTM loader`);
+      if (!/analytics_storage:'denied'/.test(html) || !/ad_user_data:'denied'/.test(html)) {
+        fail(`${loc}: consent defaults are missing denied signals`);
+      }
+    } else if (gtmIds.size > 1) {
+      fail(`${loc}: multiple GTM ids ${[...gtmIds].join(",")}`);
     }
 
     // Retired CoreVia hostnames anywhere in the rendered HTML

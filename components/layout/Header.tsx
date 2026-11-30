@@ -54,6 +54,7 @@ export function Header() {
   return (
     <>
       <header
+        data-analytics-location="header"
         className={cn(
           "sticky top-0 z-40 w-full border-b border-white/10 pt-[env(safe-area-inset-top)] text-secondary-foreground transition-[background-color,box-shadow,backdrop-filter] duration-300 ease-[var(--ease-out-soft)]",
           scrolled
