@@ -1,4 +1,5 @@
 import { getButtonLocation } from "./cta-location";
+import { trackConsultationScheduled } from "./meta-pixel";
 import {
   CTA_NAMES,
   getPageContext,
@@ -92,4 +93,13 @@ export function trackCtaClick(ctaName: string, source?: Element | null) {
 /** Booking buttons (they open a modal, so there is no link to inspect). */
 export function trackConsultationClick(source?: Element | null) {
   trackCtaClick(CTA_NAMES.START_PROJECT, source);
+}
+
+/**
+ * A consultation booking CONFIRMED by the scheduler (Calendly postMessage
+ * `calendly.event_scheduled`). Meta `Schedule`, once per booking, only with
+ * advertising consent. Opening the scheduler never reaches this function.
+ */
+export function trackScheduleConfirmed(bookingKey?: string | null) {
+  trackConsultationScheduled({ bookingKey, pagePath: currentPathname() });
 }

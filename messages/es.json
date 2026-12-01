@@ -1303,7 +1303,7 @@
       },
       "advertising": {
         "title": "Publicidad y personalización",
-        "description": "Permite que Google mida los resultados de nuestra publicidad y personalice anuncios. Desactivadas a menos que las actives."
+        "description": "Permite que Google y Meta (Facebook e Instagram) midan los resultados de nuestra publicidad y personalicen anuncios. Nunca enviamos tu nombre, correo, teléfono ni las respuestas de tus formularios. Desactivadas a menos que las actives."
       }
     }
   },
@@ -1314,7 +1314,7 @@
     },
     "title": "Política de Privacidad",
     "lastUpdatedLabel": "Última actualización",
-    "lastUpdated": "30 de noviembre de 2026",
+    "lastUpdated": "1 de diciembre de 2026",
     "intro": "CoreVia («nosotros») respeta tu privacidad. Esta política explica qué información recopilamos a través de este sitio web y cómo la utilizamos.",
     "sections": {
       "collect": {
@@ -1327,7 +1327,7 @@
       },
       "cookies": {
         "heading": "Cookies y Analítica",
-        "body": "Usamos cookies esenciales y almacenamiento del navegador para mantener este sitio seguro y recordar tu idioma, tema y elección de cookies. Las cookies de analítica (Google Analytics 4, cargado a través de Google Tag Manager) y las de publicidad solo se usan si las autorizas. Mientras no lo hagas, las etiquetas de Google pueden enviar señales de medición limitadas y sin cookies, que no usan identificadores de analítica ni de publicidad. Nunca enviamos tu nombre, correo electrónico, teléfono ni las respuestas de tus formularios a Google Analytics. Puedes cambiar o retirar tu elección en cualquier momento en «Preferencias de cookies», en el pie de página; al retirarla, eliminamos de tu navegador las cookies de Google relacionadas."
+        "body": "Usamos cookies esenciales y almacenamiento del navegador para mantener este sitio seguro y recordar tu idioma, tema y elección de cookies. Las cookies de analítica (Google Analytics 4, cargado a través de Google Tag Manager) y las cookies y píxeles de publicidad (Google y el Píxel de Meta de Meta Platforms, Inc. para Facebook e Instagram) solo se usan si los autorizas. El Píxel de Meta no se carga y Meta no recibe nada hasta que aceptes las cookies de publicidad; una vez autorizado, recibe únicamente actividad anónima, como las páginas vistas, los servicios o proyectos consultados, los clics en WhatsApp, teléfono o correo, las consultas enviadas y las consultas gratuitas agendadas, junto con los datos técnicos que envía tu navegador y las cookies propias de Meta. Mientras no lo hagas, las etiquetas de Google pueden enviar señales de medición limitadas y sin cookies, que no usan identificadores de analítica ni de publicidad. Nunca enviamos tu nombre, correo electrónico, teléfono ni las respuestas de tus formularios a Google Analytics ni a Meta. Puedes cambiar o retirar tu elección en cualquier momento en «Preferencias de cookies», en el pie de página; al retirarla, detenemos el Píxel de Meta y eliminamos de tu navegador las cookies de Google y de Meta relacionadas."
       },
       "retention": {
         "heading": "Conservación de Datos",

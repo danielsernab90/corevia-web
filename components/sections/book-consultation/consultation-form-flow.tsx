@@ -19,7 +19,12 @@ import {
 import { getContactIssues } from "@/lib/consultation-validation";
 import { readAttribution } from "@/lib/analytics/attribution";
 import { resolveLeadServiceName } from "@/lib/analytics/services";
-import { trackFormStart, trackGenerateLead } from "@/lib/analytics/track";
+import { parseCalendlyScheduled } from "@/lib/analytics/schedule";
+import {
+  trackFormStart,
+  trackGenerateLead,
+  trackScheduleConfirmed,
+} from "@/lib/analytics/track";
 import { BrandCheckBadge } from "@/components/shared/brand-check-badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -176,6 +181,10 @@ export function ConsultationFormFlow({
     if (!hasCalendly) return;
 
     const onMessage = (event: MessageEvent) => {
+      // Meta `Schedule`: only a genuine Calendly booking confirmation, once.
+      const booking = parseCalendlyScheduled(event.origin, event.data);
+      if (booking) trackScheduleConfirmed(booking.bookingKey);
+
       if (typeof event.origin === "string" && !event.origin.includes("calendly.com")) {
         return;
       }

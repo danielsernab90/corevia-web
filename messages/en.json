@@ -1303,7 +1303,7 @@
       },
       "advertising": {
         "title": "Advertising & personalization",
-        "description": "Allows Google to measure the results of our advertising and personalize ads. Off unless you turn it on."
+        "description": "Allows Google and Meta (Facebook and Instagram) to measure the results of our advertising and personalize ads. We never send your name, email, phone number, or form answers. Off unless you turn it on."
       }
     }
   },
@@ -1314,7 +1314,7 @@
     },
     "title": "Privacy Policy",
     "lastUpdatedLabel": "Last updated",
-    "lastUpdated": "November 30, 2026",
+    "lastUpdated": "December 1, 2026",
     "intro": "CoreVia (“we,” “us,” “our”) respects your privacy. This policy explains what information we collect through this website and how we use it.",
     "sections": {
       "collect": {
@@ -1327,7 +1327,7 @@
       },
       "cookies": {
         "heading": "Cookies & Analytics",
-        "body": "We use essential cookies and browser storage to keep this site secure and remember your language, theme, and cookie choices. Analytics cookies (Google Analytics 4, loaded through Google Tag Manager) and advertising cookies are used only if you allow them. Until you do, Google tags may send limited, cookieless measurement signals that do not use analytics or advertising identifiers. We never send your name, email address, phone number, or form answers to Google Analytics. You can change or withdraw your choice at any time under “Cookie preferences” in the footer; withdrawing removes the related Google cookies from your browser."
+        "body": "We use essential cookies and browser storage to keep this site secure and remember your language, theme, and cookie choices. Analytics cookies (Google Analytics 4, loaded through Google Tag Manager) and advertising cookies and pixels (Google, and the Meta Pixel from Meta Platforms, Inc. for Facebook and Instagram) are used only if you allow them. The Meta Pixel is not loaded and Meta receives nothing until you accept advertising cookies; once allowed, it receives only anonymous activity such as pages viewed, services or projects viewed, WhatsApp, phone or email clicks, submitted inquiries and booked consultations, together with the technical data your browser sends and Meta’s own cookies. Until you do, Google tags may send limited, cookieless measurement signals that do not use analytics or advertising identifiers. We never send your name, email address, phone number, or form answers to Google Analytics or to Meta. You can change or withdraw your choice at any time under “Cookie preferences” in the footer; withdrawing stops the Meta Pixel and removes the related Google and Meta cookies from your browser."
       },
       "retention": {
         "heading": "Data Retention",

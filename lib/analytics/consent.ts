@@ -179,7 +179,8 @@ const gtagCommand = function () {
 } as (...values: unknown[]) => IArguments;
 
 const ANALYTICS_COOKIE = /^(_ga|_ga_.+|_gid|_gat.*)$/;
-const ADVERTISING_COOKIE = /^(_gcl_.+|_gac_.+)$/;
+/** Google (`_gcl_*`, `_gac_*`) and Meta (`_fbp`, `_fbc`) advertising cookies. */
+const ADVERTISING_COOKIE = /^(_gcl_.+|_gac_.+|_fbp|_fbc)$/;
 
 /** Expire Google cookies on the current host and each parent domain. */
 function clearCookies(pattern: RegExp) {

@@ -228,28 +228,48 @@ changes (GA4 Measurement Protocol needs a server-side API secret and the browser
 and written definitions of "qualified"/"closed" and revenue rules. No fake leads were created
 in production and no CRM credential is exposed to the browser.
 
-## 9. Meta Pixel + Conversions API preparation (inert)
+## 9. Meta Pixel (live, consent-gated) + Conversions API (future)
 
-`lib/analytics/meta-events.ts` — imported by **nothing**; no Meta script is loaded and no request
-is made. Variables (all empty in `.env.example`, no invented values):
+Pixel ID `1708200834285245` via `NEXT_PUBLIC_META_PIXEL_ID` (Vercel **Production** only; public id,
+not a secret). Files: `components/analytics/meta-pixel.tsx` (mounted once in `app/[locale]/layout.tsx`),
+`lib/analytics/meta-pixel.ts` (runtime), `lib/analytics/meta-events.ts` (event model),
+`lib/analytics/schedule.ts` (Calendly confirmation parsing), tests in `tests/meta-pixel.test.mjs`.
 
-```
-NEXT_PUBLIC_META_PIXEL_ID=
-META_CONVERSIONS_API_ACCESS_TOKEN=
-META_TEST_EVENT_CODE=
-```
+**Loading rules**
+- Nothing loads until the visitor grants **advertising** consent (banner or Cookie preferences).
+  Before that: no `fbq`, no request to Meta, no Meta cookie. The official snippet's `<noscript>`
+  image is intentionally omitted because it would contact Meta without consent.
+- Runs only on `corevia-software.com` / `www.` and never in automated browsers
+  (`navigator.webdriver`). Previews, localhost and test runs stay inert even if the id leaks.
+- One `fbq` stub + async `fbevents.js`, `init` once. `autoConfig=false` (set before `init`) turns off
+  automatic advanced matching and automatic button/page-metadata events; advanced matching is **not**
+  enabled. Pixel history-PageView is disabled (`disablePushState`); the site sends one PageView per
+  real route change (deduplicated per path).
+- Withdrawing consent → `fbq('consent','revoke')`, all sending stops, `_fbp`/`_fbc` are removed.
 
-- Active only with a numeric Pixel ID; CAPI additionally needs the token; Pixel/CAPI
-  need **advertising** consent (`canSendToMeta`).
-- Deduplication: browser Pixel and server CAPI use the **same `event_id`**; for leads that is the
-  submission id already sent to the server.
-- Mapping: `PageView` (native to the Pixel) · `view_service`/`view_portfolio` → `ViewContent` ·
-  `whatsapp_click`/`phone_click`/`email_click` → `Contact` · `generate_lead` → `Lead`
-  (confirmed inquiries only). Payloads carry no personal data; advanced matching would be hashed
-  server-side at send time.
-- To finish: create/choose the Pixel + dataset, create the token, add the three env vars in Vercel,
-  add a consent-gated Pixel (GTM tag using `{{DLV - event_id}}` as `eventID`), add a server
-  adapter calling CAPI, test with `META_TEST_EVENT_CODE` in Events Manager → Test Events.
+**Events** (all share the website `event_id`, ready for CAPI deduplication)
+
+| Meta event | Fires when | Data sent |
+| --- | --- | --- |
+| `PageView` | initial load after consent + each client-side route change | none |
+| `ViewContent` | a service card is meaningfully viewed (`view_service`); a portfolio project page is opened (`view_portfolio`) | `content_category` (`service`/`portfolio_project`), `content_name` (stable id) |
+| `Contact` | click on a WhatsApp, `tel:` or `mailto:` link (intent only) | `contact_method` |
+| `Lead` | the server confirmed an inquiry was stored (once per form) | `content_category` = service id, only if exactly one service was selected |
+| `Schedule` | Calendly posts `calendly.event_scheduled` from a genuine calendly.com origin | `content_name: consultation` |
+
+Never sent: names, email, phone, message, answers, booking details, values/currency. Opening the
+scheduler, validation errors, failed submissions and button clicks without a confirmed result send nothing.
+`Schedule` is once per booking (booking id remembered in memory + sessionStorage; not sent to Meta).
+The Pixel itself reads the page URL; the site puts no personal data in URLs or query strings.
+
+**Conversions API:** not implemented and not active (no token, no server call exists). The browser
+and a future server adapter must reuse the same `event_id` (`buildMetaEvent` already produces the
+CAPI-shaped payload). Needs: access token, `META_TEST_EVENT_CODE` testing, privacy review, approval.
+
+**Manual steps in Meta Events Manager:** open the dataset → *Test events*, browse the live site with
+the Pixel helper after accepting cookies, and confirm each event arrives once; mark `Lead`/`Schedule`
+as the conversions you optimise for; review Aggregated Event Measurement priorities; do not enable
+automatic advanced matching.
 
 ## 10. Verification checklist (required before claiming GA4 receives an event)
 

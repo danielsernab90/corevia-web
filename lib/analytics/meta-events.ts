@@ -1,22 +1,24 @@
 /**
- * Meta Pixel + Conversions API (CAPI) preparation — INERT.
+ * Meta Pixel + Conversions API (CAPI) event model.
  *
- * Nothing in the website imports this module, no Meta script is loaded and no
- * request is ever sent. It defines the architecture so enabling Meta later is
- * configuration plus one adapter, not a redesign:
+ * Pure and dependency-free: it decides WHICH Meta event a website event
+ * becomes and WHAT data it may carry. Loading the Pixel and sending happens in
+ * `meta-pixel.ts` (browser) — and, later, in a server adapter for CAPI:
  *
  *   Browser (Pixel, after ADVERTISING consent)  ──┐   same `event_id`
  *   Server  (CAPI, from /api/inquiry etc.)       ──┴─► Meta deduplicates
  *
  * Rules
  * - Active only when `NEXT_PUBLIC_META_PIXEL_ID` is a real numeric id. CAPI
- *   additionally needs `META_CONVERSIONS_API_ACCESS_TOKEN`. No ids/tokens are
- *   defined in the repository.
+ *   additionally needs `META_CONVERSIONS_API_ACCESS_TOKEN` and is NOT active:
+ *   no server-side sending exists in this repository.
  * - Browser Pixel events require *advertising* consent; analytics consent is
  *   not enough. Without consent nothing is sent.
- * - Payloads here carry no personal data. Advanced-matching fields (email,
- *   phone) would be hashed server-side at send time and are never built here.
- * - `Lead` is for a backend-confirmed inquiry only — never a WhatsApp open.
+ * - Payloads carry no personal data by construction (stable ids only). Advanced
+ *   matching is off; email/phone are never built here.
+ * - `Lead` is for a backend-confirmed inquiry only; `Schedule` only for a
+ *   scheduler-confirmed booking; `Contact` is contact INTENT (a click), never
+ *   proof of a conversation or sale.
  */
 
 import type { GtmEventName, GtmEventParams } from "./gtm-events.ts";
@@ -27,7 +29,12 @@ export const META_ENV = {
   testEventCode: "META_TEST_EVENT_CODE",
 } as const;
 
-export type MetaEventName = "PageView" | "ViewContent" | "Contact" | "Lead";
+export type MetaEventName =
+  | "PageView"
+  | "ViewContent"
+  | "Contact"
+  | "Lead"
+  | "Schedule";
 
 /** Website event → Meta standard event. `PageView` is native to the Pixel. */
 export const META_EVENT_MAP: Partial<Record<GtmEventName, MetaEventName>> = {
@@ -84,10 +91,10 @@ export type MetaEventPayload = {
   action_source: "website";
   event_source_url?: string;
   custom_data: {
-    content_type?: "service" | "project";
-    content_ids?: string[];
-    contact_method?: string;
+    /** Stable, non-sensitive id (service id or portfolio project slug). */
+    content_name?: string;
     content_category?: string;
+    contact_method?: string;
   };
 };
 
@@ -106,14 +113,16 @@ export function buildMetaEvent(
 
   const custom: MetaEventPayload["custom_data"] = {};
   if (event === "view_service" && params.service_name) {
-    custom.content_type = "service";
-    custom.content_ids = [params.service_name];
+    custom.content_category = "service";
+    custom.content_name = params.service_name;
   }
   if (event === "view_portfolio" && params.project_name) {
-    custom.content_type = "project";
-    custom.content_ids = [params.project_name];
+    custom.content_category = "portfolio_project";
+    custom.content_name = params.project_name;
   }
-  if (params.contact_method) custom.contact_method = params.contact_method;
+  if (metaEvent === "Contact" && params.contact_method) {
+    custom.contact_method = params.contact_method;
+  }
   if (event === "generate_lead" && params.service_name) {
     custom.content_category = params.service_name;
   }
@@ -127,4 +136,58 @@ export function buildMetaEvent(
       options.origin && params.page_path ? `${options.origin}${params.page_path}` : undefined,
     custom_data: custom,
   };
+}
+
+/** A scheduler-confirmed consultation booking. `eventId` is the dedup key. */
+export function buildScheduleEvent(
+  eventId: string,
+  options: { origin?: string; pagePath?: string; now?: number } = {}
+): MetaEventPayload {
+  return {
+    event_name: "Schedule",
+    event_id: eventId,
+    event_time: Math.floor((options.now ?? Date.now()) / 1000),
+    action_source: "website",
+    event_source_url:
+      options.origin && options.pagePath ? `${options.origin}${options.pagePath}` : undefined,
+    custom_data: { content_name: "consultation" },
+  };
+}
+
+/** Arguments for `fbq("track", name, data, { eventID })`. */
+export type PixelCall = {
+  name: MetaEventName;
+  data: MetaEventPayload["custom_data"];
+  eventId: string;
+};
+
+export function toPixelCall(payload: MetaEventPayload): PixelCall {
+  return { name: payload.event_name, data: { ...payload.custom_data }, eventId: payload.event_id };
+}
+
+/** Pixel ids are numeric; anything else is treated as "not configured". */
+export function parseMetaPixelId(value: string | undefined | null): string | null {
+  const id = value?.trim();
+  return id && /^\d{8,20}$/.test(id) ? id : null;
+}
+
+/**
+ * The Pixel may only run on the real site. Previews (*.vercel.app), localhost
+ * and any other host are rejected even if the Pixel id leaked into their
+ * environment, so non-production traffic can never reach production analytics.
+ */
+export function isMetaHostAllowed(hostname: string, allowedHosts: readonly string[]): boolean {
+  const host = hostname.trim().toLowerCase();
+  return host !== "" && allowedHosts.some((allowed) => allowed.toLowerCase() === host);
+}
+
+/** `["corevia-software.com", "www.corevia-software.com"]` from the site origin. */
+export function metaAllowedHostsFromSiteUrl(siteUrl: string): string[] {
+  try {
+    const host = new URL(siteUrl).hostname.toLowerCase();
+    const bare = host.replace(/^www\./, "");
+    return [bare, `www.${bare}`];
+  } catch {
+    return [];
+  }
 }

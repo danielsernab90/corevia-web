@@ -320,7 +320,10 @@ test("future conversion events are contracts only: deterministic ids, no credent
   assert.equal(buildServerEventId("qualify_lead", "abc-123"), buildServerEventId("qualify_lead", "abc-123"));
   assert.notEqual(buildServerEventId("qualify_lead", "abc-123"), buildServerEventId("purchase", "abc-123"));
 
-  // No Pixel, Conversions API token, or simulated conversion anywhere in the app code.
+  // The browser Pixel lives ONLY in these two modules (consent-gated, see
+  // tests/meta-pixel.test.mjs). Server-side Conversions API (graph.facebook.com)
+  // and access tokens must not exist anywhere in the app code.
+  const PIXEL_MODULES = new Set(["lib/analytics/meta-pixel.ts", "lib/analytics/meta-events.ts"]);
   const offenders = [];
   const scan = (dir) => {
     for (const name of readdirSync(join(ROOT, dir))) {
@@ -329,7 +332,10 @@ test("future conversion events are contracts only: deterministic ids, no credent
       if (statSync(full).isDirectory()) scan(rel);
       else if (/\.(tsx?|mjs|js)$/.test(name)) {
         const src = readFileSync(full, "utf8");
-        if (/fbq\(|connect\.facebook\.net|graph\.facebook\.com|EAA[A-Za-z0-9]{20,}/.test(src)) offenders.push(rel);
+        const pattern = PIXEL_MODULES.has(rel)
+          ? /graph\.facebook\.com|EAA[A-Za-z0-9]{20,}/
+          : /fbq\(|connect\.facebook\.net|graph\.facebook\.com|EAA[A-Za-z0-9]{20,}/;
+        if (pattern.test(src)) offenders.push(rel);
       }
     }
   };
@@ -495,9 +501,9 @@ test("Meta preparation is inert without configuration and carries no personal da
   assert.equal(buildMetaEvent("language_switch", { event_id: "abcdefgh" }), null);
   assert.equal(buildMetaEvent("cta_click", {}), null);
 
-  // Never imported by the app, never loaded: no Pixel script anywhere in app code.
-  for (const file of ["app/[locale]/layout.tsx", "components/analytics/analytics-tracker.tsx", "lib/analytics/track.ts"]) {
-    assert.equal(read(file).includes("meta-events"), false, file);
+  // The Pixel is only wired through the consent-gated component; the shared
+  // tracker and the link classifier never touch Meta directly.
+  for (const file of ["components/analytics/analytics-tracker.tsx", "lib/analytics/gtm-events.ts"]) {
     assert.equal(/fbq\(|connect\.facebook\.net/.test(read(file)), false, file);
   }
   const env = read(".env.example");

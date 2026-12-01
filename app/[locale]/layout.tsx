@@ -19,8 +19,13 @@ import {
   GtmLoader,
   isGtmEnabled,
 } from "@/components/analytics/gtm";
+import { MetaPixel } from "@/components/analytics/meta-pixel";
 import { CookieConsent } from "@/components/consent/cookie-consent";
 import { routing, type AppLocale } from "@/i18n/routing";
+import {
+  metaAllowedHostsFromSiteUrl,
+  parseMetaPixelId,
+} from "@/lib/analytics/meta-events";
 import { buildPortfolioAnalyticsIndex } from "@/lib/portfolio/analytics-index";
 import {
   getLocaleAlternates,
@@ -125,6 +130,10 @@ export default async function LocaleLayout({
 
   const messages = await getMessages();
   const tCommon = await getTranslations("Common");
+  // Meta Pixel: configured only in the Production environment (build-time
+  // NEXT_PUBLIC_META_PIXEL_ID). The client additionally restricts it to the
+  // production hostnames and waits for advertising consent.
+  const metaPixelId = parseMetaPixelId(process.env.NEXT_PUBLIC_META_PIXEL_ID);
 
   return (
     <html
@@ -140,6 +149,13 @@ export default async function LocaleLayout({
         suppressHydrationWarning
       >
         <GtmLoader />
+        {/* Before AnalyticsTracker so a route's PageView precedes its ViewContent. */}
+        {metaPixelId ? (
+          <MetaPixel
+            pixelId={metaPixelId}
+            allowedHosts={metaAllowedHostsFromSiteUrl(siteConfig.url)}
+          />
+        ) : null}
         <AnalyticsTracker portfolio={buildPortfolioAnalyticsIndex()} />
         <AttributionCapture />
         <ThemeProvider
@@ -161,7 +177,7 @@ export default async function LocaleLayout({
               <Footer />
             </div>
             <FloatingWhatsApp />
-            {isGtmEnabled() ? <CookieConsent /> : null}
+            {isGtmEnabled() || metaPixelId ? <CookieConsent /> : null}
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

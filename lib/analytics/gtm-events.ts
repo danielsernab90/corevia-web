@@ -205,6 +205,23 @@ export function buildPayload(
 
 /* -------------------------------------------------------------------- push */
 
+/**
+ * Other destinations (the consent-gated Meta Pixel) subscribe here instead of
+ * re-implementing click classification. A listener receives every payload that
+ * was actually pushed — after sanitising and duplicate suppression — with the
+ * same `event_id`, so browser events can later be deduplicated against
+ * server-side events. Listeners can never break or delay the push.
+ */
+export type GtmEventListener = (payload: GtmPayload) => void;
+const listeners = new Set<GtmEventListener>();
+
+export function subscribeToGtmEvents(listener: GtmEventListener): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
 type DataLayerWindow = { dataLayer?: unknown[] };
 
 /**
@@ -246,6 +263,13 @@ export function pushGtmEvent(
     lastPush = { key, at: now };
     target.dataLayer = target.dataLayer ?? [];
     target.dataLayer.push(payload);
+    for (const listener of listeners) {
+      try {
+        listener(payload);
+      } catch {
+        // A destination failing must never affect the page or other listeners.
+      }
+    }
     return payload;
   } catch {
     return null;
