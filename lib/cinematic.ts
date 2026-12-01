@@ -26,13 +26,19 @@ export const CINEMATIC_INTRO_SEEN_KEY = "corevia_intro_seen_v1";
 export const CINEMATIC_FADE_DURATION = 0.4 / CINEMATIC_PLAYBACK_RATE;
 
 /**
- * Direct crossfade at the end of the FIRST (autoplay) intro.
+ * Crossfade at the end of the FIRST (autoplay) intro.
  *
- * The final video frame is held while the whole overlay fades 1 → 0 over the
- * already-rendered homepage. No intermediate solid-colour layer. One
- * ease-in-out sine curve for the full duration.
+ * The homepage is already rendered underneath the overlay. The overlay (video
+ * layer) fades 1 → 0 over this duration while the video is STILL PLAYING its
+ * last frames, so the video and the homepage visibly overlap. The fade is
+ * scheduled from the video's own clock (see `resolveCrossfadeStartSec`) so it
+ * finishes on the last usable frame. There is no intermediate colour layer.
+ * One ease-in-out sine curve for the full duration.
+ *
+ * History: 3 s white veil → 1.5 s direct crossfade (after the video ended,
+ * starting from a black trailing frame) → 0.5 s overlapping crossfade.
  */
-export const CINEMATIC_CROSSFADE_MS = 1500;
+export const CINEMATIC_CROSSFADE_MS = 500;
 /** easeInOutSine as a CSS cubic-bezier. */
 export const CINEMATIC_CROSSFADE_EASING = "cubic-bezier(0.37, 0, 0.63, 1)";
 /** prefers-reduced-motion (only reachable if toggled mid-intro): reveal immediately. */
@@ -40,6 +46,46 @@ export const CINEMATIC_CROSSFADE_REDUCED_MS = 0;
 
 export function resolveCrossfadeDurationMs(reducedMotion: boolean): number {
   return reducedMotion ? CINEMATIC_CROSSFADE_REDUCED_MS : CINEMATIC_CROSSFADE_MS;
+}
+
+/**
+ * Last media time (seconds) that is safe to show. The desktop asset ends on a
+ * single near-black frame (frame 239 at 9.958 s, mean luma ≈ 9) — anything
+ * after this point must never be visible. `undefined` = the asset has no
+ * trailing junk, so only the final frame interval is excluded.
+ */
+export const CINEMATIC_DESKTOP_USABLE_END_SEC = 9.9;
+
+/** Spare time kept below the real duration when an asset has no explicit limit. */
+export const CINEMATIC_DEFAULT_END_GUARD_SEC = 0.06;
+
+/**
+ * Upper bound on how long the final usable frame is held while the homepage
+ * finishes loading before the crossfade starts anyway.
+ */
+export const CINEMATIC_HOMEPAGE_READY_TIMEOUT_MS = 4000;
+
+/** The last media time that may be displayed for an asset of `duration` s. */
+export function resolveUsableEndSec(
+  usableEndSec: number | undefined,
+  duration: number
+): number {
+  const fallback = Math.max(0, duration - CINEMATIC_DEFAULT_END_GUARD_SEC);
+  if (usableEndSec == null) return fallback;
+  return Math.min(usableEndSec, fallback);
+}
+
+/**
+ * Media time at which the crossfade must begin so that — at `playbackRate` —
+ * it completes exactly when playback reaches `usableEndSec`.
+ */
+export function resolveCrossfadeStartSec(
+  usableEndSec: number,
+  playbackRate: number,
+  crossfadeMs: number = CINEMATIC_CROSSFADE_MS
+): number {
+  const lead = (crossfadeMs / 1000) * Math.max(playbackRate, 0.01);
+  return Math.max(0, usableEndSec - lead);
 }
 
 /**
@@ -85,6 +131,8 @@ export type CinematicMedia = {
   poster: string | null;
   /** Portrait 9:16 asset designed for phone viewports. */
   orientation: "landscape" | "portrait";
+  /** Last safe media time (s); later frames (e.g. a trailing black frame) are never shown. */
+  usableEndSec?: number;
 };
 
 /** Shared desktop/tablet landscape intro (used for /en and /es). */
@@ -92,6 +140,7 @@ const DESKTOP_INTRO: CinematicMedia = {
   video: "/cinematic/en/intro.mp4",
   poster: "/cinematic/en/intro-poster.jpg",
   orientation: "landscape",
+  usableEndSec: CINEMATIC_DESKTOP_USABLE_END_SEC,
 };
 
 /** Shared phone portrait intro (used for /en and /es). */

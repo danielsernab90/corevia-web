@@ -12,6 +12,7 @@ import {
 import {
   CINEMATIC_END,
   CINEMATIC_FADE_DURATION,
+  CINEMATIC_HOMEPAGE_READY_TIMEOUT_MS,
   CINEMATIC_INIT_TIMEOUT_MS,
   CINEMATIC_MOBILE_MAX_WIDTH,
   CINEMATIC_PLAYBACK_MIN_DELTA_SEC,
@@ -27,6 +28,8 @@ import {
   markCinematicIntroSeen,
   resolveCinematicMedia,
   resolveCrossfadeDurationMs,
+  resolveCrossfadeStartSec,
+  resolveUsableEndSec,
   type CinematicMedia,
   type CinematicViewportClass,
 } from "@/lib/cinematic";
@@ -204,6 +207,32 @@ function waitForPlaybackProgress(
   });
 }
 
+/**
+ * Resolves once the live homepage underneath the overlay can be revealed
+ * without a visible pop-in: document + sub-resources loaded, web fonts ready
+ * and two frames painted.
+ */
+function whenHomepageReady(): Promise<void> {
+  const loaded: Promise<void> =
+    document.readyState === "complete"
+      ? Promise.resolve()
+      : new Promise<void>((resolve) => {
+          window.addEventListener("load", () => resolve(), { once: true });
+        });
+  const fonts: Promise<void> = document.fonts?.ready
+    ? document.fonts.ready.then(
+        () => undefined,
+        () => undefined
+      )
+    : Promise.resolve();
+  return Promise.all([loaded, fonts]).then(
+    () =>
+      new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      })
+  );
+}
+
 function readViewportClass(): CinematicViewportClass {
   if (typeof window === "undefined") return "desktop";
   return getCinematicViewportClass(window.innerWidth);
@@ -234,12 +263,17 @@ export function CinematicIntro() {
   const frameReadyRef = useRef(false);
   const finishingRef = useRef(false);
   const mediaRef = useRef<CinematicMedia | null>(null);
+  /** True once the end-of-intro crossfade has been triggered (never twice). */
+  const fadeStartedRef = useRef(false);
+  const unmountedRef = useRef(false);
+  const homepageReadyRef = useRef(false);
+  const homepageReadyPromiseRef = useRef<Promise<void> | null>(null);
+  const holdTimerRef = useRef<number | null>(null);
+  const crossfadeCleanupRef = useRef<(() => void) | null>(null);
 
   const [phase, setPhase] = useState<IntroPhase>("boot");
   const [mounted, setMounted] = useState(false);
   const [frameReady, setFrameReady] = useState(false);
-  /** True only while the end-of-intro crossfade is running. */
-  const [crossfading, setCrossfading] = useState(false);
   const [viewportClass, setViewportClass] =
     useState<CinematicViewportClass | null>(null);
   const [media, setMedia] = useState<CinematicMedia | null>(null);
@@ -268,6 +302,8 @@ export function CinematicIntro() {
   const syncOverlayVisuals = useCallback((time: number, end: number) => {
     const overlay = overlayRef.current;
     if (!overlay) return;
+    // The crossfade transition owns the overlay opacity once it has started.
+    if (fadeStartedRef.current && phaseRef.current === "autoplay") return;
     // Autoplay never fades by media time: the final frame is held and the
     // crossfade (see finishAutoplayWithFade) owns the hand-off.
     const autoplaying =
@@ -307,21 +343,123 @@ export function CinematicIntro() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
   }, [setIntroPhase]);
 
+  /**
+   * The crossfade: the overlay (video layer) fades 1 → 0 over the homepage that
+   * is already rendered underneath. One compositor-friendly opacity
+   * transition; completion is driven by `transitionend` with a timer fallback.
+   * Safe to call repeatedly — it only ever runs once.
+   */
+  const beginCrossfade = useCallback(() => {
+    if (fadeStartedRef.current || introCompletedRef.current) return;
+    if (unmountedRef.current || phaseRef.current !== "autoplay") return;
+    fadeStartedRef.current = true;
+    finishingRef.current = true;
+
+    const overlay = overlayRef.current;
+    if (!overlay) {
+      enterWebsiteMode();
+      return;
+    }
+
+    const durationMs = resolveCrossfadeDurationMs(reduceMotionRef.current);
+    const timers: number[] = [];
+    let completed = false;
+
+    const teardown = () => {
+      completed = true;
+      timers.forEach((id) => window.clearTimeout(id));
+      overlay.removeEventListener("transitionend", onTransitionEnd);
+      crossfadeCleanupRef.current = null;
+    };
+    const complete = () => {
+      if (completed) return;
+      teardown();
+      overlay.style.transition = "";
+      enterWebsiteMode();
+    };
+    function onTransitionEnd(event: TransitionEvent) {
+      if (event.target === overlay && event.propertyName === "opacity") {
+        complete();
+      }
+    }
+    crossfadeCleanupRef.current = teardown;
+
+    if (durationMs <= 0) {
+      complete();
+      return;
+    }
+
+    // Commit opacity:1 first so the first frame is the untouched video.
+    overlay.style.opacity = "1";
+    void overlay.offsetWidth;
+    overlay.style.transition = `opacity ${durationMs}ms ${CINEMATIC_CROSSFADE_EASING}`;
+    overlay.style.opacity = "0";
+    overlay.addEventListener("transitionend", onTransitionEnd);
+
+    // Past the midpoint the homepage is predominantly visible: let clicks through.
+    timers.push(
+      window.setTimeout(() => {
+        overlay.style.pointerEvents = "none";
+      }, durationMs / 2)
+    );
+    // Fallback if transitionend never fires (hidden tab, interrupted transition).
+    timers.push(window.setTimeout(complete, durationMs + 80));
+  }, [enterWebsiteMode]);
+
+  /**
+   * Fallback hand-off (the video ran out, or the homepage was not ready when
+   * the fade was due): hold the last USABLE frame — never a trailing black
+   * frame — until the homepage is ready, then crossfade.
+   */
   const finishAutoplayWithFade = useCallback(() => {
     if (finishingRef.current || introCompletedRef.current) return;
     if (phaseRef.current !== "autoplay") return;
 
     finishingRef.current = true;
 
-    // Hold the final frame; the overlay fade is started by the
-    // effect below (phase stays "autoplay" so the page remains scroll-locked).
-    try {
-      videoRef.current?.pause();
-    } catch {
-      // ignore
-    }
-    setCrossfading(true);
-  }, []);
+    const run = async () => {
+      const video = videoRef.current;
+      if (video) {
+        try {
+          video.pause();
+        } catch {
+          // ignore
+        }
+        const limit = resolveUsableEndSec(
+          mediaRef.current?.usableEndSec,
+          resolveVideoEnd(video)
+        );
+        if (video.currentTime > limit + 0.01) {
+          // Already past the last usable frame (ended / throttled tab).
+          try {
+            video.currentTime = limit;
+            await waitForEvent(video, "seeked", 400).catch(() => undefined);
+          } catch {
+            // ignore
+          }
+        }
+      }
+      if (unmountedRef.current) return;
+
+      if (!homepageReadyRef.current) {
+        await new Promise<void>((resolve) => {
+          const timer = window.setTimeout(
+            resolve,
+            CINEMATIC_HOMEPAGE_READY_TIMEOUT_MS
+          );
+          holdTimerRef.current = timer;
+          (homepageReadyPromiseRef.current ?? Promise.resolve()).then(() => {
+            window.clearTimeout(timer);
+            resolve();
+          });
+        });
+        holdTimerRef.current = null;
+      }
+      if (unmountedRef.current || introCompletedRef.current) return;
+      beginCrossfade();
+    };
+    void run();
+  }, [beginCrossfade]);
 
   const enterCinematicMode = useCallback(
     (atTime?: number) => {
@@ -931,54 +1069,76 @@ export function CinematicIntro() {
     finishAutoplayWithFade,
   ]);
 
-  // Direct crossfade: the whole overlay (held final video frame) fades 1 → 0
-  // over the live homepage. One CSS opacity transition (compositor-friendly,
-  // no layout), then the intro hands off to website mode.
+  // Homepage readiness + lifecycle cleanup of the crossfade machinery.
   useEffect(() => {
-    if (!crossfading) return;
-    const overlay = overlayRef.current;
-    if (!overlay) {
-      enterWebsiteMode();
-      setCrossfading(false);
-      return;
-    }
-
-    const durationMs = resolveCrossfadeDurationMs(reduceMotionRef.current);
-    const timers: number[] = [];
-    let completed = false;
-
-    const complete = () => {
-      if (completed) return;
-      completed = true;
-      overlay.style.transition = "";
-      enterWebsiteMode();
-      setCrossfading(false);
-    };
-
-    if (durationMs <= 0) {
-      complete();
-      return;
-    }
-
-    // Commit opacity:1 first so the first frame is the untouched video.
-    overlay.style.opacity = "1";
-    void overlay.offsetWidth;
-    overlay.style.transition = `opacity ${durationMs}ms ${CINEMATIC_CROSSFADE_EASING}`;
-    overlay.style.opacity = "0";
-
-    // Past the midpoint the homepage is predominantly visible: let clicks through.
-    timers.push(
-      window.setTimeout(() => {
-        overlay.style.pointerEvents = "none";
-      }, durationMs / 2)
-    );
-    // Small tail so the last transition frames are never cut.
-    timers.push(window.setTimeout(complete, durationMs + 50));
-
+    unmountedRef.current = false;
+    const ready = whenHomepageReady();
+    homepageReadyPromiseRef.current = ready;
+    void ready.then(() => {
+      homepageReadyRef.current = true;
+    });
     return () => {
-      timers.forEach((id) => window.clearTimeout(id));
+      unmountedRef.current = true;
+      crossfadeCleanupRef.current?.();
+      if (holdTimerRef.current != null) {
+        window.clearTimeout(holdTimerRef.current);
+        holdTimerRef.current = null;
+      }
     };
-  }, [crossfading, enterWebsiteMode]);
+  }, []);
+
+  // Autoplay clock: start the crossfade from the video's own timeline so it
+  // overlaps the last playing frames and completes on the last usable frame
+  // (never the trailing black frame). `timeupdate` is too coarse (~4 Hz).
+  useEffect(() => {
+    if (phase !== "autoplay") return;
+    const video = videoRef.current;
+    if (!video) return;
+
+    let raf = 0;
+    const tick = () => {
+      if (unmountedRef.current || introCompletedRef.current) return;
+      raf = requestAnimationFrame(tick);
+
+      const duration = resolveVideoEnd(video);
+      const usableEnd = resolveUsableEndSec(
+        mediaRef.current?.usableEndSec,
+        duration
+      );
+      const startAt = resolveCrossfadeStartSec(
+        usableEnd,
+        video.playbackRate || CINEMATIC_PLAYBACK_RATE,
+        resolveCrossfadeDurationMs(reduceMotionRef.current)
+      );
+      const time = video.currentTime;
+
+      if (
+        !fadeStartedRef.current &&
+        !finishingRef.current &&
+        homepageReadyRef.current &&
+        time >= startAt
+      ) {
+        beginCrossfade();
+      }
+
+      if (time >= usableEnd) {
+        // Never let playback reach a trailing frame; hold the last usable one.
+        if (!video.paused) {
+          try {
+            video.pause();
+          } catch {
+            // ignore
+          }
+        }
+        if (!fadeStartedRef.current && !finishingRef.current) {
+          finishAutoplayWithFade();
+        }
+        cancelAnimationFrame(raf);
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [phase, beginCrossfade, finishAutoplayWithFade]);
 
   /**
    * Wheel/touch: during Mode 1 autoplay, consume events so the page stays locked
