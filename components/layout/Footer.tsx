@@ -16,7 +16,11 @@ import {
   US_PHONE_DISPLAY,
   buildUsTelLink,
 } from "@/lib/contact";
-import { footerNav, verifiedSocialLinks } from "@/lib/navigation";
+import {
+  footerNav,
+  resolveNavHref,
+  verifiedSocialLinks,
+} from "@/lib/navigation";
 import {
   WHATSAPP_DISPLAY_NUMBER,
   buildWhatsAppLink,
@@ -34,21 +38,21 @@ export async function Footer() {
     {
       title: t("explore"),
       links: footerNav.company.map((item) => ({
-        href: item.href,
+        href: resolveNavHref(item, locale),
         label: t(item.key),
       })),
     },
     {
       title: t("services"),
       links: footerNav.services.map((item) => ({
-        href: item.href,
+        href: resolveNavHref(item, locale),
         label: t(item.key),
       })),
     },
     {
       title: t("resources"),
       links: footerNav.resources.map((item) => ({
-        href: item.href,
+        href: resolveNavHref(item, locale),
         label: t(item.key),
       })),
     },

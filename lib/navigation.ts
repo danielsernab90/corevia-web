@@ -3,13 +3,27 @@
  * Labels come from next-intl (`Navigation.*` / `Footer.*`) — never hardcode copy here.
  */
 
+import { INSIGHTS_BASE_PATH } from "./insights/routes.ts";
+
+/** Nav entry whose path differs per language (e.g. Insights → Recursos). */
+type LocalizedHref = { localizedHref?: Readonly<Record<"en" | "es", string>> };
+
 export const mainNavItems = [
   { href: "/", key: "home" },
   { href: "/services", key: "services" },
   { href: "/work", key: "work" },
+  { href: "/insights", key: "insights", localizedHref: INSIGHTS_BASE_PATH },
   { href: "/about", key: "about" },
   { href: "/contact", key: "contact" },
-] as const;
+] as const satisfies readonly ({ href: string; key: string } & LocalizedHref)[];
+
+/** Path (no locale prefix) of a nav/footer item in the given language. */
+export function resolveNavHref(
+  item: { href: string } & LocalizedHref,
+  locale: string
+): string {
+  return item.localizedHref?.[locale as "en" | "es"] ?? item.href;
+}
 
 export type MainNavKey = (typeof mainNavItems)[number]["key"];
 export type MainNavHref = (typeof mainNavItems)[number]["href"];
@@ -23,6 +37,7 @@ export const footerNav = {
   ],
   services: [{ href: "/services", key: "servicesOverview" }],
   resources: [
+    { href: "/insights", key: "insights", localizedHref: INSIGHTS_BASE_PATH },
     { href: "/privacy", key: "privacy" },
     { href: "/terms", key: "terms" },
   ],

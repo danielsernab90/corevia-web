@@ -288,3 +288,11 @@ automatic advanced matching.
 - In DevTools Console: `dataLayer.filter(d => d.event && !d.event.startsWith("gtm."))` after
   each interaction. Block Google hosts first if you do not want real hits from a test browser.
 - Typecheck/lint/build: `npm run typecheck && npm run lint && npm run build`.
+
+## Resource Center (Insights / Recursos)
+
+`/en/insights` and `/es/recursos` (and their articles) use the existing tracking unchanged: consent-aware
+PageView on route change (GTM and Meta Pixel), the document-level click classifier for the consultation
+CTA (`/book-consultation` → `cta_click`/`schedule_consultation`). No article-specific events are sent.
+Share controls are `<button>`s (not links) so they cannot be classified as `whatsapp_click`/social clicks,
+which would create a false Contact event. See `docs/insights/PUBLISHING_ARTICLES.md`.

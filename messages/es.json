@@ -14,7 +14,8 @@
     "system": "Sistema",
     "skipToContent": "Saltar al contenido",
     "startProject": "Comienza Tu Proyecto",
-    "whatsappFloating": "Chatea con CoreVia por WhatsApp"
+    "whatsappFloating": "Chatea con CoreVia por WhatsApp",
+    "logoAlt": "Logotipo de CoreVia Software"
   },
   "Locale": {
     "en": "Inglés",
@@ -32,7 +33,8 @@
     "primaryCta": "Comienza Tu Proyecto",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
-    "mobileNav": "Navegación móvil"
+    "mobileNav": "Navegación móvil",
+    "insights": "Recursos"
   },
   "Footer": {
     "tagline": "Software a medida, plataformas digitales y herramientas con IA, diseñados para cómo opera realmente tu negocio.",
@@ -54,7 +56,8 @@
     "cookiePreferences": "Preferencias de cookies",
     "copyright": "© {year} CoreVia. Todos los derechos reservados.",
     "whatsappLabel": "WhatsApp (Colombia)",
-    "usPhoneLabel": "Estados Unidos"
+    "usPhoneLabel": "Estados Unidos",
+    "insights": "Recursos"
   },
   "Social": {
     "instagram": "CoreVia en Instagram",
@@ -86,7 +89,8 @@
       "flowStatus": "En curso",
       "platformLabel": "Salud de plataforma",
       "platformValue": "99.9%"
-    }
+    },
+    "visualAlt": "Portátil, tableta y celular mostrando paneles de control empresariales de CoreVia"
   },
   "Home": {
     "builtAround": {
@@ -1384,6 +1388,70 @@
         "heading": "Contacto",
         "body": "Puedes dirigir tus preguntas sobre estos términos a través del formulario de contacto de este sitio o por WhatsApp."
       }
+    }
+  },
+  "Insights": {
+    "meta": {
+      "title": "Recursos sobre Software, Desarrollo Web y Automatización",
+      "description": "Información práctica sobre tecnología, desarrollo de software y automatización empresarial de CoreVia Software."
+    },
+    "hero": {
+      "eyebrow": "CENTRO DE RECURSOS COREVIA",
+      "title": "Conocimiento que impulsa tu <accent>negocio.</accent>",
+      "description": "Información práctica sobre tecnología, desarrollo de software y automatización empresarial."
+    },
+    "filters": {
+      "label": "Filtrar artículos por categoría",
+      "all": "Todos los artículos"
+    },
+    "categories": {
+      "webDevelopment": "Desarrollo Web",
+      "artificialIntelligence": "Inteligencia Artificial",
+      "businessAutomation": "Automatización Empresarial",
+      "businessSoftware": "Software Empresarial"
+    },
+    "list": {
+      "featured": "Artículo destacado",
+      "latest": "Últimos artículos",
+      "articles": "Artículos",
+      "readArticle": "Leer artículo",
+      "empty": "Aún no hay artículos en esta categoría.",
+      "resultsCount": "{count, plural, one {# artículo} other {# artículos}}"
+    },
+    "article": {
+      "breadcrumb": "Ruta de navegación",
+      "home": "Inicio",
+      "insights": "Recursos",
+      "toc": "En este artículo",
+      "tocToggle": "En este artículo",
+      "share": "Compartir este artículo",
+      "shareOn": "Compartir en {network}",
+      "copyLink": "Copiar enlace",
+      "copied": "Enlace copiado",
+      "copyFailed": "No se pudo copiar",
+      "nativeShare": "Compartir",
+      "faq": "Preguntas frecuentes",
+      "related": "Sigue leyendo",
+      "back": "Volver a Recursos",
+      "imageCaption": "Imagen destacada"
+    },
+    "cta": {
+      "title": "¿Listo para transformar tu negocio?",
+      "description": "Hablemos de tus objetivos y encontremos la solución tecnológica adecuada para ti.",
+      "button": "Agenda una consulta gratuita",
+      "articleTitle": "Da el siguiente paso con una consulta gratuita",
+      "articleDescription": "Agenda una consulta gratuita y descubre cómo podemos ayudarte a fortalecer la presencia digital de tu negocio."
+    },
+    "networks": {
+      "linkedin": "LinkedIn",
+      "facebook": "Facebook",
+      "whatsapp": "WhatsApp"
+    },
+    "metaLabels": {
+      "minRead": "{minutes} min de lectura",
+      "published": "Publicado",
+      "updated": "Actualizado",
+      "by": "Por {author}"
     }
   }
 }

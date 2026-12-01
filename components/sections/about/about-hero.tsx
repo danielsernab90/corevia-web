@@ -50,7 +50,7 @@ export function AboutHero() {
           <motion.div variants={staggerItem}>
             <Image
               src="/logos/corevia-logo-3d-white.png"
-              alt={tCommon("brand")}
+              alt={tCommon("logoAlt")}
               width={HERO_LOGO_WIDTH}
               height={HERO_LOGO_HEIGHT}
               priority

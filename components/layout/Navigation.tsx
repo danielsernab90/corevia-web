@@ -1,9 +1,9 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { Link, usePathname } from "@/i18n/navigation";
-import { mainNavItems } from "@/lib/navigation";
+import { mainNavItems, resolveNavHref } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 type NavigationProps = {
@@ -26,6 +26,7 @@ export function Navigation({
 }: NavigationProps) {
   const t = useTranslations("Navigation");
   const pathname = usePathname();
+  const locale = useLocale();
   const onDark = surface === "onDark";
 
   return (
@@ -44,15 +45,16 @@ export function Navigation({
         )}
       >
         {mainNavItems.map((item) => {
+          const href = resolveNavHref(item, locale);
           const isActive =
-            item.href === "/"
+            href === "/"
               ? pathname === "/"
-              : pathname === item.href || pathname.startsWith(`${item.href}/`);
+              : pathname === href || pathname.startsWith(`${href}/`);
 
           return (
             <li key={item.key}>
               <Link
-                href={item.href}
+                href={href}
                 aria-current={isActive ? "page" : undefined}
                 onClick={onNavigate}
                 className={cn(

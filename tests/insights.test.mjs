@@ -1,0 +1,401 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+
+import { articles } from "../content/insights/index.ts";
+import { resolveAlternatePath } from "../lib/insights/alternate-path.ts";
+import { parseInline, inlineToPlainText } from "../lib/insights/inline.ts";
+import { formatInsightDate } from "../lib/insights/format.ts";
+import { estimateReadingMinutes } from "../lib/insights/reading-time.ts";
+import {
+  findPublishedArticleByAnySlug,
+  getFeaturedArticle,
+  getPublishedArticleBySlug,
+  getPublishedArticles,
+  getPublishedCategories,
+  getRelatedArticles,
+  selectPublished,
+} from "../lib/insights/registry.ts";
+import {
+  INSIGHTS_BASE_PATH,
+  insightsArticlePath,
+  isInsightsPath,
+} from "../lib/insights/routes.ts";
+import {
+  INSIGHT_CATEGORY_IDS,
+  INSIGHT_SLUG_PATTERN,
+} from "../lib/insights/types.ts";
+import { mainNavItems, footerNav, resolveNavHref } from "../lib/navigation.ts";
+
+const root = resolve(fileURLToPath(import.meta.url), "../..");
+const read = (path) => readFileSync(join(root, path), "utf8");
+
+const messages = {
+  en: JSON.parse(read("messages/en.json")),
+  es: JSON.parse(read("messages/es.json")),
+};
+
+/* --------------------------------------------------------------- content */
+
+test("every article is complete and valid in both languages", () => {
+  const ids = new Set();
+  const slugs = new Set();
+  for (const article of articles) {
+    assert.match(article.id, INSIGHT_SLUG_PATTERN);
+    assert.ok(!ids.has(article.id), `duplicate id ${article.id}`);
+    ids.add(article.id);
+    assert.ok(INSIGHT_CATEGORY_IDS.includes(article.category));
+    assert.ok(["draft", "published"].includes(article.status));
+    assert.match(article.publishedAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(article.updatedAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(article.updatedAt >= article.publishedAt, "updatedAt before publishedAt");
+
+    for (const locale of ["en", "es"]) {
+      const c = article.locales[locale];
+      assert.match(c.slug, INSIGHT_SLUG_PATTERN, `${article.id}/${locale} slug`);
+      assert.ok(!slugs.has(c.slug), `slug ${c.slug} is not unique across languages`);
+      slugs.add(c.slug);
+      assert.ok(c.title.length > 10 && c.excerpt.length > 40);
+      assert.ok(c.seoTitle.length <= 60, `${locale} seoTitle too long (${c.seoTitle.length})`);
+      assert.ok(
+        c.metaDescription.length >= 90 && c.metaDescription.length <= 160,
+        `${locale} metaDescription length ${c.metaDescription.length}`
+      );
+      assert.ok(c.imageAlt.length >= 30 && c.imageAlt.length <= 160, `${locale} alt length`);
+      assert.notEqual(c.imageAlt.trim().toLowerCase(), c.title.trim().toLowerCase());
+      assert.ok(c.body.length > 0);
+      assert.ok(c.faq && c.faq.length >= 3, `${article.id}/${locale} FAQ`);
+
+      const h2 = c.body.filter((b) => b.type === "h2");
+      assert.ok(h2.length >= 5, "article needs structured H2 sections");
+      const h2Ids = h2.map((b) => b.id);
+      assert.equal(new Set(h2Ids).size, h2Ids.length, "duplicate H2 ids");
+      for (const id of h2Ids) assert.match(id, INSIGHT_SLUG_PATTERN);
+      assert.ok(!h2Ids.includes("faq"), "h2 id 'faq' is reserved for the FAQ section");
+    }
+
+    // Same structure in both languages (same number of H2 sections).
+    assert.equal(
+      article.locales.en.body.filter((b) => b.type === "h2").length,
+      article.locales.es.body.filter((b) => b.type === "h2").length
+    );
+    for (const id of article.related ?? []) {
+      assert.ok(ids.has(id) || articles.some((a) => a.id === id), `unknown related id ${id}`);
+    }
+  }
+});
+
+test("article images exist, are web formats and carry the declared size", () => {
+  for (const article of articles) {
+    for (const file of [article.image.src, article.image.ogSrc]) {
+      const path = join(root, "public", file);
+      assert.ok(existsSync(path), `missing image ${file}`);
+      assert.ok(statSync(path).size < 250_000, `${file} is heavier than 250 KB`);
+    }
+    assert.match(article.image.src, /\.(webp|avif)$/);
+    assert.match(article.image.ogSrc, /\.(jpe?g|png)$/);
+    assert.ok(article.image.width > 0 && article.image.height > 0);
+    // Folder name == article id keeps assets discoverable.
+    assert.ok(article.image.src.includes(`/${article.id}/`));
+  }
+});
+
+test("internal article links point to real routes", () => {
+  const allowed = ["/services", "/work", "/contact", "/book-consultation", "/about", "/insights", "/recursos"];
+  const texts = [];
+  for (const article of articles) {
+    for (const c of Object.values(article.locales)) {
+      for (const b of c.body) {
+        if (b.type === "p") texts.push(b.text);
+        if (b.type === "ul" || b.type === "ol") texts.push(...b.items);
+        if (b.type === "callout") texts.push(...b.paragraphs);
+      }
+      for (const f of c.faq ?? []) texts.push(f.answer);
+    }
+  }
+  for (const text of texts) {
+    for (const token of parseInline(text)) {
+      if (token.type !== "link") continue;
+      if (token.internal) {
+        assert.ok(
+          allowed.some((p) => token.href === p || token.href.startsWith(`${p}/`)),
+          `unexpected internal link ${token.href}`
+        );
+      } else {
+        assert.match(token.href, /^https:\/\//);
+      }
+    }
+  }
+});
+
+/* --------------------------------------------------------- first article */
+
+const first = articles.find((a) => a.id === "website-cost-colombia-2026");
+
+test("first article: URLs, category, author and dates are as specified", () => {
+  assert.equal(first.status, "published");
+  assert.equal(first.category, "webDevelopment");
+  assert.equal(first.author, "corevia");
+  assert.equal(first.publishedAt, "2026-12-01");
+  assert.equal(first.locales.es.slug, "cuanto-cuesta-una-pagina-web-en-colombia-2026");
+  assert.equal(first.locales.en.slug, "how-much-does-a-website-cost-in-colombia-2026");
+  assert.equal(first.locales.es.title, "¿Cuánto cuesta una página web en Colombia en 2026?");
+  assert.equal(first.locales.en.title, "How Much Does a Website Cost in Colombia in 2026?");
+  assert.equal(insightsArticlePath("es", first.locales.es.slug), `/recursos/${first.locales.es.slug}`);
+  assert.equal(insightsArticlePath("en", first.locales.en.slug), `/insights/${first.locales.en.slug}`);
+});
+
+test("first article: approved pricing copy appears verbatim and nothing else is priced", () => {
+  const approved = {
+    es: [
+      "En CoreVia Software desarrollamos páginas web profesionales desde $299.000 COP, adaptadas a las necesidades y objetivos de cada negocio.",
+      "El valor final depende del diseño, las funcionalidades, las integraciones y el alcance del proyecto.",
+      "Cada empresa es diferente. Por eso, ofrecemos cotizaciones personalizadas que nos permiten encontrar una solución acorde con tus necesidades y presupuesto.",
+    ],
+    en: [
+      "At CoreVia Software, we develop professional websites starting at COP 299,000, tailored to the needs and goals of each business.",
+      "The final price depends on the design, functionality, integrations and overall project scope.",
+      "Every business is different. That is why we provide personalized quotes to help identify a solution that fits your needs and budget.",
+    ],
+  };
+  const approvedCta = {
+    es: "Agenda una consulta gratuita y descubre cómo podemos ayudarte a fortalecer la presencia digital de tu negocio.",
+    en: "Book a free consultation and discover how we can help strengthen your business's digital presence.",
+  };
+  for (const locale of ["es", "en"]) {
+    const callout = first.locales[locale].body.find((b) => b.type === "callout" && b.variant === "price");
+    assert.ok(callout, `${locale} price callout`);
+    assert.deepEqual(callout.paragraphs, approved[locale]);
+    assert.equal(messages[locale].Insights.cta.articleDescription, approvedCta[locale]);
+  }
+
+  // No invented market numbers: no percentages, and the only amount in the
+  // whole article is CoreVia's own starting price.
+  for (const locale of ["es", "en"]) {
+    const c = first.locales[locale];
+    const text = JSON.stringify([c.body, c.faq, c.excerpt, c.metaDescription]);
+    assert.ok(!text.includes("%"), `${locale}: no percentage statistics`);
+    const amounts = text.match(/(\$\s?\d[\d.,]*|COP\s?\d[\d.,]*)/g) ?? [];
+    assert.ok(amounts.length > 0 && amounts.every((a) => /299[.,]000/.test(a)), `${locale}: unexpected amounts ${amounts}`);
+  }
+  assert.match(JSON.stringify(first.locales.es.body), /no significa que cada sitio incluya todas las funciones/);
+  assert.match(JSON.stringify(first.locales.en.body), /does not mean every website includes all the features/);
+});
+
+test("first article covers every required topic in both languages", () => {
+  const needles = {
+    es: [/varían tanto/, /Landing page/, /corporativo/, /Tiendas en línea/, /software a medida/, /Dominio, hosting/, /factores/i, /Cómo elegir/, /299\.000/],
+    en: [/prices vary/, /Landing page/, /corporate/i, /E-commerce/, /custom software/i, /Domain, hosting/, /Factors/, /How to choose/, /299,000/],
+  };
+  for (const locale of ["es", "en"]) {
+    const c = first.locales[locale];
+    const h2 = c.body.filter((b) => b.type === "h2").map((b) => b.text).join(" | ");
+    const text = JSON.stringify(c.body);
+    for (const re of needles[locale]) assert.ok(re.test(h2) || re.test(text), `${locale} missing ${re}`);
+    assert.ok(c.faq.length >= 5);
+  }
+});
+
+/* ------------------------------------------------------------- registry */
+
+test("drafts never leave the registry; published ones are sorted and filtered", () => {
+  const draft = { ...first, id: "draft-article", status: "draft" };
+  const older = { ...first, id: "older-article", featured: false, publishedAt: "2026-01-01", updatedAt: "2026-01-01" };
+  const list = selectPublished([draft, older, first]);
+  assert.deepEqual(list.map((a) => a.id), ["website-cost-colombia-2026", "older-article"]);
+
+  // The live registry exposes exactly the published articles.
+  const live = getPublishedArticles();
+  assert.ok(live.length >= 1 && live.every((a) => a.status === "published"));
+  assert.deepEqual(live.map((a) => a.id), articles.filter((a) => a.status === "published").map((a) => a.id).sort());
+});
+
+test("lookup by slug is language-aware and tolerates wrong-language slugs", () => {
+  assert.equal(getPublishedArticleBySlug("es", first.locales.es.slug)?.id, first.id);
+  assert.equal(getPublishedArticleBySlug("es", first.locales.en.slug), undefined);
+  const hit = findPublishedArticleByAnySlug(first.locales.en.slug);
+  assert.equal(hit?.locale, "en");
+  assert.equal(findPublishedArticleByAnySlug("no-such-article"), undefined);
+});
+
+test("featured, categories and related only reflect published content", () => {
+  assert.equal(getFeaturedArticle()?.id, first.id);
+  assert.deepEqual(getPublishedCategories(), ["webDevelopment"]);
+  // Only one published article exists, so there is nothing relevant to relate.
+  assert.deepEqual(getRelatedArticles(first), []);
+});
+
+test("reading time is derived from the text and never zero", () => {
+  for (const locale of ["es", "en"]) {
+    const minutes = estimateReadingMinutes(first.locales[locale]);
+    assert.ok(minutes >= 4 && minutes <= 15, `${locale} reading time ${minutes}`);
+  }
+});
+
+test("dates are formatted without timezone drift", () => {
+  assert.equal(formatInsightDate("2026-12-01", "en", "long"), "December 1, 2026");
+  assert.equal(formatInsightDate("2026-12-01", "es", "long"), "1 de diciembre de 2026");
+  assert.equal(formatInsightDate("2026-12-01", "en", "medium"), "Dec 1, 2026");
+});
+
+/* ---------------------------------------------------------------- inline */
+
+test("inline markup supports only bold, italic and safe links", () => {
+  assert.deepEqual(parseInline("a **b** *c* [d](/services) [e](https://x.co) <b>g</b>"), [
+    { type: "text", text: "a " },
+    { type: "strong", text: "b" },
+    { type: "text", text: " " },
+    { type: "em", text: "c" },
+    { type: "text", text: " " },
+    { type: "link", text: "d", href: "/services", internal: true },
+    { type: "text", text: " " },
+    { type: "link", text: "e", href: "https://x.co", internal: false },
+    { type: "text", text: " <b>g</b>" },
+  ]);
+  // Dangerous schemes never become links (and raw HTML stays literal text).
+  for (const bad of ["[f](javascript:alert(1))", "[f](data:text/html,x)", "[f](http://insecure.test)"]) {
+    assert.ok(parseInline(bad).every((t) => t.type !== "link"), bad);
+  }
+  assert.equal(inlineToPlainText("Go [home](/) **now**"), "Go home now");
+  // protocol-relative URLs are not internal links
+  assert.equal(parseInline("[x](//evil.com)")[0].type, "text");
+});
+
+/* -------------------------------------------------------- routes and nav */
+
+test("localized route bases and navigation entries", () => {
+  assert.deepEqual(INSIGHTS_BASE_PATH, { en: "/insights", es: "/recursos" });
+  assert.ok(isInsightsPath("/insights") && isInsightsPath("/recursos/x") && !isInsightsPath("/work"));
+  const nav = mainNavItems.find((i) => i.key === "insights");
+  assert.ok(nav);
+  assert.equal(resolveNavHref(nav, "en"), "/insights");
+  assert.equal(resolveNavHref(nav, "es"), "/recursos");
+  assert.equal(resolveNavHref({ href: "/work" }, "es"), "/work");
+  assert.ok(footerNav.resources.some((i) => i.key === "insights"));
+  assert.equal(messages.en.Navigation.insights, "Insights");
+  assert.equal(messages.es.Navigation.insights, "Recursos");
+  assert.equal(messages.en.Footer.insights, "Insights");
+  assert.equal(messages.es.Footer.insights, "Recursos");
+});
+
+test("language switch uses the page's hreflang alternate, with safe fallbacks", () => {
+  const doc = (map) => ({
+    querySelector: (selector) => {
+      const m = selector.match(/hreflang="(\w+)"/);
+      const href = m && map[m[1]];
+      return href ? { getAttribute: () => href } : null;
+    },
+  });
+  const alternates = {
+    en: "https://corevia-software.com/en/insights/how-much-does-a-website-cost-in-colombia-2026",
+    es: "https://corevia-software.com/es/recursos/cuanto-cuesta-una-pagina-web-en-colombia-2026",
+  };
+  assert.equal(
+    resolveAlternatePath("/insights/how-much-does-a-website-cost-in-colombia-2026", "es", doc(alternates)),
+    "/recursos/cuanto-cuesta-una-pagina-web-en-colombia-2026"
+  );
+  assert.equal(
+    resolveAlternatePath("/recursos/cuanto-cuesta-una-pagina-web-en-colombia-2026", "en", doc(alternates)),
+    "/insights/how-much-does-a-website-cost-in-colombia-2026"
+  );
+  // Missing or foreign alternate → section index of the target language.
+  assert.equal(resolveAlternatePath("/insights", "es", doc({})), "/recursos");
+  assert.equal(resolveAlternatePath("/recursos/x", "en", doc({ en: "https://x.test/en/work" })), "/insights");
+  // Other pages are untouched.
+  assert.equal(resolveAlternatePath("/work/summit", "es", doc({})), "/work/summit");
+});
+
+/* ------------------------------------------------------- sitemap / seo */
+
+test("sitemap lists published Resource Center pages and keeps every existing entry", async () => {
+  const { default: sitemap } = await import("../app/sitemap.ts");
+  const entries = sitemap();
+  const urls = entries.map((e) => e.url);
+  const site = "https://corevia-software.com";
+
+  assert.equal(new Set(urls).size, urls.length, "duplicate sitemap URLs");
+  // Every previously submitted URL is still present.
+  for (const path of ["", "/services", "/work", "/about", "/contact", "/book-consultation", "/privacy", "/terms", "/empezar", "/work/summit"]) {
+    for (const locale of ["en", "es"]) assert.ok(urls.includes(`${site}/${locale}${path}`), `${locale}${path}`);
+  }
+  // Existing pages (9 static + every portfolio project, per language) plus the
+  // Resource Center (index + first article, per language).
+  const { portfolioProjects } = await import("../lib/portfolio/registry.ts");
+  assert.equal(urls.length, 2 * (9 + portfolioProjects.length) + 4);
+
+  for (const url of [
+    `${site}/en/insights`,
+    `${site}/es/recursos`,
+    `${site}/en/insights/${first.locales.en.slug}`,
+    `${site}/es/recursos/${first.locales.es.slug}`,
+  ]) {
+    assert.ok(urls.includes(url), `sitemap is missing ${url}`);
+  }
+
+  const esArticle = entries.find((e) => e.url === `${site}/es/recursos/${first.locales.es.slug}`);
+  assert.equal(esArticle.alternates.languages.en, `${site}/en/insights/${first.locales.en.slug}`);
+  assert.equal(esArticle.alternates.languages.es, esArticle.url);
+  assert.equal(esArticle.alternates.languages["x-default"], `${site}/en/insights/${first.locales.en.slug}`);
+  assert.equal(esArticle.lastModified, first.updatedAt);
+  // The wrong-language spellings must never be listed.
+  assert.ok(!urls.some((u) => u.includes("/es/insights") || u.includes("/en/recursos")));
+});
+
+test("no draft slug can appear in the sitemap", async () => {
+  const { default: sitemap } = await import("../app/sitemap.ts");
+  const urls = sitemap().map((e) => e.url).join("\n");
+  for (const a of articles.filter((x) => x.status !== "published")) {
+    for (const c of Object.values(a.locales)) assert.ok(!urls.includes(c.slug));
+  }
+});
+
+/* ------------------------------------------------- source-level guarantees */
+
+test("Resource Center code stays out of tracking and share links cannot be misclassified", () => {
+  const files = [];
+  const walk = (dir) => {
+    for (const name of readdirSync(join(root, dir))) {
+      const rel = `${dir}/${name}`;
+      if (statSync(join(root, rel)).isDirectory()) walk(rel);
+      else files.push(rel);
+    }
+  };
+  walk("components/insights");
+  walk("lib/insights");
+  for (const file of files) {
+    const src = read(file);
+    assert.ok(!/fbq\(|dataLayer|gtag\(|connect\.facebook\.net/.test(src), `${file} must not call tracking directly`);
+  }
+  const share = read("components/insights/share-buttons.tsx");
+  assert.ok(!/<a\b/.test(share), "share controls must be buttons (links to facebook.com / wa.me are classified as contact/social clicks)");
+  assert.ok(/noopener,noreferrer/.test(share));
+});
+
+test("article CTA uses the existing consultation flow and exact bilingual labels", () => {
+  const cta = read("components/insights/insights-cta.tsx");
+  assert.match(cta, /href="\/book-consultation"/);
+  assert.equal(messages.en.Insights.cta.button, "Book a free consultation");
+  assert.equal(messages.es.Insights.cta.button, "Agenda una consulta gratuita");
+});
+
+test("hero copy matches the approved bilingual text", () => {
+  assert.equal(messages.en.Insights.hero.eyebrow, "COREVIA RESOURCE CENTER");
+  assert.equal(messages.en.Insights.hero.title.replace(/<\/?accent>/g, ""), "Insights that drive your business forward.");
+  assert.equal(messages.en.Insights.hero.description, "Practical knowledge about technology, software development and business automation.");
+  assert.equal(messages.es.Insights.hero.eyebrow, "CENTRO DE RECURSOS COREVIA");
+  assert.equal(messages.es.Insights.hero.title.replace(/<\/?accent>/g, ""), "Conocimiento que impulsa tu negocio.");
+  assert.equal(messages.es.Insights.hero.description, "Información práctica sobre tecnología, desarrollo de software y automatización empresarial.");
+  for (const id of INSIGHT_CATEGORY_IDS) {
+    assert.ok(messages.en.Insights.categories[id] && messages.es.Insights.categories[id]);
+  }
+  assert.equal(messages.en.Insights.filters.all, "All articles");
+  assert.equal(messages.es.Insights.filters.all, "Todos los artículos");
+});
+
+test("Insights message keys are identical in both languages", () => {
+  const keys = (obj, prefix = "") =>
+    Object.entries(obj).flatMap(([k, v]) => (v && typeof v === "object" ? keys(v, `${prefix}${k}.`) : [`${prefix}${k}`]));
+  assert.deepEqual(keys(messages.en.Insights).sort(), keys(messages.es.Insights).sort());
+});

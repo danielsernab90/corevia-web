@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 
 import { routing } from "@/i18n/routing";
+import { getPublishedArticles } from "@/lib/insights/registry";
+import { insightsArticlePath, insightsIndexPath } from "@/lib/insights/routes";
 import { portfolioProjects } from "@/lib/portfolio/registry";
 import { getLocalizedPath, getSiteUrl, siteConfig } from "@/lib/site";
 
@@ -63,6 +65,45 @@ export default function sitemap(): MetadataRoute.Sitemap {
             ...languages,
             "x-default": getSiteUrl(
               getLocalizedPath(siteConfig.localeDefault, path)
+            ),
+          },
+        },
+      });
+    }
+
+    // Resource Center: the index plus every PUBLISHED article. Paths differ per
+    // language (/insights ↔ /recursos), so the alternates use each language's own
+    // path. Drafts never reach this list. Articles carry a real <lastmod>.
+    const insightPages = [
+      {
+        paths: { en: insightsIndexPath("en"), es: insightsIndexPath("es") },
+        lastModified: undefined as string | undefined,
+      },
+      ...getPublishedArticles().map((article) => ({
+        paths: {
+          en: insightsArticlePath("en", article.locales.en.slug),
+          es: insightsArticlePath("es", article.locales.es.slug),
+        },
+        lastModified: article.updatedAt,
+      })),
+    ];
+
+    for (const page of insightPages) {
+      const languages = Object.fromEntries(
+        routing.locales.map((code) => [
+          code,
+          getSiteUrl(getLocalizedPath(code, page.paths[code])),
+        ])
+      );
+
+      entries.push({
+        url: getSiteUrl(getLocalizedPath(locale, page.paths[locale])),
+        ...(page.lastModified ? { lastModified: page.lastModified } : {}),
+        alternates: {
+          languages: {
+            ...languages,
+            "x-default": getSiteUrl(
+              getLocalizedPath(siteConfig.localeDefault, page.paths[siteConfig.localeDefault])
             ),
           },
         },

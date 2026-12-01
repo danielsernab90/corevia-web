@@ -125,6 +125,34 @@ export function getLocalizedPath(locale: string, path = "") {
   return `/${locale}${normalized}`;
 }
 
+/**
+ * Canonical + hreflang alternates for pages whose path differs per language
+ * (e.g. `/en/insights/…` vs `/es/recursos/…`). `paths` holds the locale-free
+ * path of every language; `x-default` points to the default language.
+ */
+export function getLocalizedPathAlternates(
+  locale: string,
+  paths: Record<SiteLocale, string>
+) {
+  const current = resolveSiteLocale(locale);
+  const languages = Object.fromEntries(
+    siteConfig.locales.map((code) => [
+      code,
+      getSiteUrl(getLocalizedPath(code, paths[code])),
+    ])
+  );
+
+  return {
+    canonical: getSiteUrl(getLocalizedPath(current, paths[current])),
+    languages: {
+      ...languages,
+      "x-default": getSiteUrl(
+        getLocalizedPath(siteConfig.localeDefault, paths[siteConfig.localeDefault])
+      ),
+    },
+  };
+}
+
 /** Canonical + hreflang alternates for a locale-scoped page path. */
 export function getLocaleAlternates(locale: string, path = "") {
   const languages = Object.fromEntries(

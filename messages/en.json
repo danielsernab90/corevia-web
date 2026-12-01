@@ -14,7 +14,8 @@
     "system": "System",
     "skipToContent": "Skip to content",
     "startProject": "Start Your Project",
-    "whatsappFloating": "Chat with CoreVia on WhatsApp"
+    "whatsappFloating": "Chat with CoreVia on WhatsApp",
+    "logoAlt": "CoreVia Software logo"
   },
   "Locale": {
     "en": "English",
@@ -32,7 +33,8 @@
     "primaryCta": "Start Your Project",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "mobileNav": "Mobile navigation"
+    "mobileNav": "Mobile navigation",
+    "insights": "Insights"
   },
   "Footer": {
     "tagline": "Custom software, digital platforms, and AI-powered tools built for how your business actually works.",
@@ -54,7 +56,8 @@
     "cookiePreferences": "Cookie preferences",
     "copyright": "© {year} CoreVia. All rights reserved.",
     "whatsappLabel": "WhatsApp (Colombia)",
-    "usPhoneLabel": "United States"
+    "usPhoneLabel": "United States",
+    "insights": "Insights"
   },
   "Social": {
     "instagram": "CoreVia on Instagram",
@@ -86,7 +89,8 @@
       "flowStatus": "Running",
       "platformLabel": "Platform health",
       "platformValue": "99.9%"
-    }
+    },
+    "visualAlt": "Laptop, tablet and phone showing CoreVia business dashboards"
   },
   "Home": {
     "builtAround": {
@@ -1384,6 +1388,70 @@
         "heading": "Contact",
         "body": "Questions about these terms can be directed to us via the contact form on this site or through WhatsApp."
       }
+    }
+  },
+  "Insights": {
+    "meta": {
+      "title": "Insights on Software, Web Development & Automation",
+      "description": "Practical knowledge about technology, software development and business automation from CoreVia Software."
+    },
+    "hero": {
+      "eyebrow": "COREVIA RESOURCE CENTER",
+      "title": "Insights that drive your business <accent>forward.</accent>",
+      "description": "Practical knowledge about technology, software development and business automation."
+    },
+    "filters": {
+      "label": "Filter articles by category",
+      "all": "All articles"
+    },
+    "categories": {
+      "webDevelopment": "Web Development",
+      "artificialIntelligence": "Artificial Intelligence",
+      "businessAutomation": "Business Automation",
+      "businessSoftware": "Business Software"
+    },
+    "list": {
+      "featured": "Featured article",
+      "latest": "Latest Insights",
+      "articles": "Articles",
+      "readArticle": "Read article",
+      "empty": "No articles in this category yet.",
+      "resultsCount": "{count, plural, one {# article} other {# articles}}"
+    },
+    "article": {
+      "breadcrumb": "Breadcrumb",
+      "home": "Home",
+      "insights": "Insights",
+      "toc": "In this article",
+      "tocToggle": "In this article",
+      "share": "Share this article",
+      "shareOn": "Share on {network}",
+      "copyLink": "Copy link",
+      "copied": "Link copied",
+      "copyFailed": "Copy failed",
+      "nativeShare": "Share",
+      "faq": "Frequently asked questions",
+      "related": "Keep reading",
+      "back": "Back to Insights",
+      "imageCaption": "Featured image"
+    },
+    "cta": {
+      "title": "Ready to transform your business?",
+      "description": "Let’s talk about your goals and find the right technology solution for you.",
+      "button": "Book a free consultation",
+      "articleTitle": "Take the next step with a free consultation",
+      "articleDescription": "Book a free consultation and discover how we can help strengthen your business's digital presence."
+    },
+    "networks": {
+      "linkedin": "LinkedIn",
+      "facebook": "Facebook",
+      "whatsapp": "WhatsApp"
+    },
+    "metaLabels": {
+      "minRead": "{minutes} min read",
+      "published": "Published",
+      "updated": "Updated",
+      "by": "By {author}"
     }
   }
 }

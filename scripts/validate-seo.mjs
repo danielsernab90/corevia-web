@@ -115,8 +115,12 @@ async function readSitemap() {
   const close = (xml.match(/<\/url>/g) ?? []).length;
   if (open !== close) fail(`sitemap.xml has ${open} <url> but ${close} </url>`);
   if (RETIRED_HOSTS.test(xml)) fail("sitemap.xml references a retired CoreVia hostname");
-  if (/<lastmod>/.test(xml)) {
-    warn("sitemap.xml has <lastmod>; only keep it if the dates are real content dates");
+  // <lastmod> is only legitimate where a real content date exists (Resource Center articles).
+  for (const block of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = (block[1].match(/<loc>([^<]+)<\/loc>/) || [])[1] ?? "";
+    if (/<lastmod>/.test(block[1]) && !/\/(insights|recursos)\/[^/]+$/.test(loc)) {
+      warn(`${loc} has <lastmod>; only keep it if the date is a real content date`);
+    }
   }
 
   const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => {
@@ -182,12 +186,23 @@ async function checkPages(entries) {
     // hreflang: self + counterpart + x-default, absolute on SITE, reciprocal.
     const alt = Object.fromEntries(head.alternates);
     const subPath = path.replace(/^\/(en|es)/, "");
+    // Resource Center paths differ per language (/en/insights ↔ /es/recursos), so
+    // the expected counterparts come from the sitemap, with strict shape checks.
+    const localizedRoute = /^\/(insights|recursos)(\/|$)/.test(subPath);
+    const smAlt = Object.fromEntries(e.alternates);
+    if (localizedRoute) {
+      if (!smAlt.en?.startsWith(`${SITE}/en/insights`) || !smAlt.es?.startsWith(`${SITE}/es/recursos`)) {
+        fail(`${loc}: Resource Center alternates must be /en/insights… and /es/recursos…`);
+      }
+      if (smAlt[locale] !== loc) fail(`${loc}: sitemap alternate for its own language is ${smAlt[locale]}`);
+    }
     for (const code of LOCALES) {
-      const expected = `${SITE}/${code}${subPath}`;
+      const expected = localizedRoute ? smAlt[code] : `${SITE}/${code}${subPath}`;
       if (alt[code] !== expected) fail(`${loc}: hreflang ${code} is ${alt[code]}, expected ${expected}`);
       if (!pages.has(expected)) fail(`${loc}: hreflang ${code} target not in sitemap (${expected})`);
     }
-    if (alt["x-default"] !== `${SITE}/en${subPath}`) {
+    const expectedDefault = localizedRoute ? smAlt.en : `${SITE}/en${subPath}`;
+    if (alt["x-default"] !== expectedDefault) {
       fail(`${loc}: hreflang x-default is ${alt["x-default"]}`);
     }
     // sitemap-side alternates must match the page-side alternates
@@ -285,6 +300,44 @@ async function checkPages(entries) {
       }
     }
 
+    // Resource Center articles: BlogPosting + BreadcrumbList (+ FAQPage that mirrors visible FAQ).
+    if (/^\/(en|es)\/(insights|recursos)\/[^/]+$/.test(path)) {
+      const posting = nodes.filter((n) => n["@type"] === "BlogPosting");
+      if (posting.length !== 1) fail(`${loc}: ${posting.length} BlogPosting nodes (expected 1)`);
+      else {
+        const post = posting[0];
+        for (const key of ["headline", "description", "image", "datePublished", "dateModified", "author", "publisher", "inLanguage", "mainEntityOfPage"]) {
+          if (!post[key]) fail(`${loc}: BlogPosting is missing ${key}`);
+        }
+        if (post.inLanguage !== locale) fail(`${loc}: BlogPosting inLanguage is ${post.inLanguage}`);
+        if (!/^\d{4}-\d{2}-\d{2}/.test(post.datePublished ?? "")) fail(`${loc}: BlogPosting datePublished is not a date`);
+        if ((post.dateModified ?? "") < (post.datePublished ?? "")) fail(`${loc}: dateModified precedes datePublished`);
+        if (post.headline && !html.includes(">" + post.headline.replace(/&/g, "&amp;") + "<") && !html.includes(post.headline.replace(/&/g, "&amp;"))) {
+          fail(`${loc}: BlogPosting headline is not visible on the page`);
+        }
+        const img = Array.isArray(post.image) ? post.image[0] : post.image;
+        if (typeof img !== "string" || !img.startsWith(`${SITE}/`)) fail(`${loc}: BlogPosting image is not absolute on ${SITE}`);
+        if (post.mainEntityOfPage?.["@id"] !== `${loc}#webpage`) fail(`${loc}: BlogPosting mainEntityOfPage mismatch`);
+      }
+      const crumbs = nodes.filter((n) => n["@type"] === "BreadcrumbList");
+      if (crumbs.length !== 1 || crumbs[0].itemListElement?.length !== 3) {
+        fail(`${loc}: article needs one BreadcrumbList with 3 items`);
+      } else if (crumbs[0].itemListElement[2].item !== loc) {
+        fail(`${loc}: last breadcrumb item is ${crumbs[0].itemListElement[2].item}`);
+      }
+      const faq = nodes.filter((n) => n["@type"] === "FAQPage");
+      for (const f of faq) {
+        for (const q of f.mainEntity ?? []) {
+          if (!html.includes(q.name.replace(/&/g, "&amp;")) && !html.includes(q.name)) {
+            fail(`${loc}: FAQ question is not visible on the page: ${q.name}`);
+          }
+        }
+      }
+      if (!/<h1[\s>]/.test(html) || (html.match(/<h1[\s>]/g) ?? []).length !== 1) fail(`${loc}: expected exactly one <h1>`);
+      if (!/<h2[\s>]/.test(html)) fail(`${loc}: article has no <h2> sections`);
+      if (/<img\b(?![^>]*\balt=)/i.test(html)) fail(`${loc}: <img> without alt attribute`);
+    }
+
     // Google Tag Manager: one container at most, never a direct gtag.js install.
     const gtmLoads = (html.match(/googletagmanager\.com\/gtm\.js/g) ?? []).length;
     const gtmIds = new Set(html.match(/GTM-[A-Z0-9]{4,}/g) ?? []);
@@ -332,10 +385,35 @@ async function checkPages(entries) {
   return pages;
 }
 
+/* ------------------------------------------------- Resource Center routes */
+async function checkResourceRoutes(entries) {
+  const article = entries.find((e) => /\/en\/insights\/[^/]+$/.test(e.loc ?? ""));
+  const redirects = [
+    ["/es/insights", "/es/recursos"],
+    ["/en/recursos", "/en/insights"],
+  ];
+  if (article) {
+    const enSlug = article.loc.split("/").pop();
+    redirects.push([`/es/insights/${enSlug}`, null]);
+    redirects.push([`/es/recursos/${enSlug}`, null]);
+  }
+  for (const [from, to] of redirects) {
+    const res = await get(`${BASE}${from}`);
+    const location = res.headers.get("location") ?? "";
+    if (res.status !== 308 && res.status !== 301) fail(`${from} should permanently redirect (HTTP ${res.status})`);
+    else if (to && new URL(location, BASE).pathname !== to) fail(`${from} redirects to ${location}, expected ${to}`);
+  }
+  for (const missing of ["/en/insights/no-such-article", "/es/recursos/no-existe"]) {
+    const res = await get(`${BASE}${missing}`);
+    if (res.status !== 404) fail(`${missing} should be 404 (HTTP ${res.status})`);
+  }
+}
+
 /* -------------------------------------------------------------------- main */
 await checkRobots();
 const entries = await readSitemap();
 const pages = await checkPages(entries);
+await checkResourceRoutes(entries);
 
 const locales = Object.fromEntries(
   LOCALES.map((l) => [l, entries.filter((e) => e.loc?.includes(`/${l}`)).length])

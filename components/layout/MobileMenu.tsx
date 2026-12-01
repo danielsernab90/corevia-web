@@ -112,7 +112,7 @@ export function MobileMenu({ open, onClose, brandLabel }: MobileMenuProps) {
     <AnimatePresence>
       {open ? (
         <motion.div
-          className="fixed inset-0 z-50 min-[1200px]:hidden"
+          className="fixed inset-0 z-50 min-[1280px]:hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
@@ -12,6 +13,8 @@ type HeroVisualProps = {
  * Soft brand-blue glow reads as ambient light around the dark device plate.
  */
 export function HeroVisual({ className }: HeroVisualProps) {
+  const t = useTranslations("Hero");
+
   return (
     <div
       className={cn(
@@ -33,7 +36,7 @@ export function HeroVisual({ className }: HeroVisualProps) {
       >
         <Image
           src="/images/hero-devices.png"
-          alt="Laptop, tablet, and phone showing Corevia analytics dashboards"
+          alt={t("visualAlt")}
           width={1536}
           height={1024}
           priority

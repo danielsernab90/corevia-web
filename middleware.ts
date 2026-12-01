@@ -20,6 +20,18 @@ export default function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // The Resource Center index uses a localized path (/en/insights, /es/recursos);
+  // the other language's spelling permanently redirects to the right one.
+  // (Wrong-language article slugs are redirected by the article route.)
+  const wrongInsightsIndex = pathname.match(
+    /^\/(?:(es)\/insights|(en)\/recursos)\/?$/
+  );
+  if (wrongInsightsIndex) {
+    const url = request.nextUrl.clone();
+    url.pathname = wrongInsightsIndex[1] ? "/es/recursos" : "/en/insights";
+    return NextResponse.redirect(url, 308);
+  }
+
   // Permanently removed portfolio case studies answer 410 Gone.
   const goneLocale = matchRemovedProjectPath(pathname);
   if (goneLocale) {

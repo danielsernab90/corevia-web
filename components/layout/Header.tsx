@@ -16,7 +16,7 @@ import { requestOpenBooking } from "@/lib/booking-events";
 import { cn } from "@/lib/utils";
 
 /** Full top-nav from this width up — collapses earlier under browser zoom. */
-const DESKTOP_NAV_MQ = "(min-width: 1200px)";
+const DESKTOP_NAV_MQ = "(min-width: 1280px)";
 
 export function Header() {
   const t = useTranslations("Navigation");
@@ -64,7 +64,7 @@ export function Header() {
       >
         <Container
           size="xl"
-          className="grid h-16 min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:gap-4 min-[1200px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
+          className="grid h-16 min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:gap-4 min-[1280px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
         >
           <div className="min-w-0 justify-self-start">
             <Logo label={tCommon("brand")} priority surface="onDark" />
@@ -72,11 +72,11 @@ export function Header() {
 
           <Navigation
             surface="onDark"
-            className="hidden justify-self-center min-[1200px]:block"
+            className="hidden justify-self-center min-[1280px]:block"
           />
 
           <div className="flex min-w-0 items-center justify-end gap-1.5 justify-self-end sm:gap-2">
-            <div className="hidden items-center gap-1.5 min-[1200px]:flex">
+            <div className="hidden items-center gap-1.5 min-[1280px]:flex">
               <LanguageSwitcher surface="onDark" />
               <ThemeToggle className="border-white/20 bg-transparent text-secondary-foreground hover:bg-white/10 hover:text-secondary-foreground" />
             </div>
@@ -85,7 +85,7 @@ export function Header() {
               <Button
                 type="button"
                 size="sm"
-                className="hidden min-[1200px]:inline-flex"
+                className="hidden min-[1280px]:inline-flex"
                 onClick={requestOpenBooking}
               >
                 {t("primaryCta")}
@@ -96,7 +96,7 @@ export function Header() {
                 data-analytics-cta="start_project"
                 className={cn(
                   buttonVariants({ size: "sm" }),
-                  "hidden min-[1200px]:inline-flex"
+                  "hidden min-[1280px]:inline-flex"
                 )}
               >
                 {t("primaryCta")}
@@ -107,7 +107,7 @@ export function Header() {
               type="button"
               variant="outline"
               size="icon"
-              className="border-white/20 bg-transparent text-secondary-foreground hover:bg-white/10 hover:text-secondary-foreground min-[1200px]:hidden"
+              className="border-white/20 bg-transparent text-secondary-foreground hover:bg-white/10 hover:text-secondary-foreground min-[1280px]:hidden"
               aria-label={t("openMenu")}
               aria-expanded={menuOpen}
               aria-controls={menuId}

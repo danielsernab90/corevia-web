@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
+import { resolveAlternatePath } from "@/lib/insights/alternate-path";
 import { trackLanguageSwitch } from "@/lib/analytics/track";
 import { cn } from "@/lib/utils";
 
@@ -34,7 +35,11 @@ export function LanguageSwitcher({
   function onLocaleChange(nextLocale: AppLocale, source?: Element | null) {
     if (nextLocale === locale) return;
     trackLanguageSwitch(locale, nextLocale, source);
-    router.replace(pathname, { locale: nextLocale });
+    // Resource Center URLs are localized (/insights ↔ /recursos), so the
+    // counterpart path comes from the page's own hreflang alternates.
+    router.replace(resolveAlternatePath(pathname, nextLocale), {
+      locale: nextLocale,
+    });
   }
 
   return (
