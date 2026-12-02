@@ -7,6 +7,8 @@
 export const brandColors = {
   /** Approved primary accent */
   primary: "#00AEEF",
+  /** Foreground on solid primary surfaces (CTAs, selected filters) */
+  primaryForeground: "#FFFFFF",
   primarySoft: "#E6F7FD",
   /** Cinematic navy used for dark sections / header */
   secondary: "#07121E",

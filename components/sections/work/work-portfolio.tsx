@@ -159,7 +159,7 @@ export function WorkPortfolio({
                 className={cn(
                   "rounded-full border px-4 py-2.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                   selected
-                    ? "border-primary bg-primary text-[#041924]"
+                    ? "border-primary bg-primary text-primary-foreground"
                     : "border-[#cbd6dc] bg-background text-[#526978] hover:border-primary/50"
                 )}
               >

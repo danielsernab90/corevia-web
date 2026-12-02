@@ -166,7 +166,7 @@ export function WorkProjectDetail({
                 className={cn(
                   "rounded-lg border px-3.5 py-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                   selected
-                    ? "border-primary bg-primary font-semibold text-[#07121e]"
+                    ? "border-primary bg-primary font-semibold text-primary-foreground"
                     : "border-[#507185] bg-transparent text-[#a9c0ce] hover:border-primary/60 hover:text-white"
                 )}
               >

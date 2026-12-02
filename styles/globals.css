@@ -162,7 +162,8 @@
   --popover-foreground: #0b0f19;
 
   --primary: #00aeef;
-  --primary-foreground: #06131e;
+  /* White label on solid primary CTAs / selected filters (owner requirement). */
+  --primary-foreground: #ffffff;
   /* Opaque soft tint — prefer over primary/10 (OKLCH alpha can read lavender) */
   --primary-soft: #e6f7fd;
 
@@ -173,7 +174,7 @@
   --muted-foreground: #4b5163;
 
   --accent: #00aeef;
-  --accent-foreground: #06131e;
+  --accent-foreground: #ffffff;
 
   --success: #22c55e;
   --success-foreground: #ffffff;
@@ -234,7 +235,7 @@
   --popover-foreground: #f5f7fb;
 
   --primary: #00aeef;
-  --primary-foreground: #06131e;
+  --primary-foreground: #ffffff;
   --primary-soft: color-mix(in srgb, #00aeef 22%, #121826);
 
   --secondary: #0d1c2b;
@@ -244,7 +245,7 @@
   --muted-foreground: #a0a6b5;
 
   --accent: #00aeef;
-  --accent-foreground: #06131e;
+  --accent-foreground: #ffffff;
 
   --success: #22c55e;
   --success-foreground: #052e16;
