@@ -47,3 +47,7 @@ next-env.d.ts
 tmp-verify/
 .tmp-screenshots/
 test-results/
+
+# Accidental local design dumps (canonical assets live under public/images/work-* and portfolio/)
+public/mockups/
+public/Hybrid AI workspace concept design.png

@@ -1,0 +1,43 @@
+---
+description: Single-trigger Vercel production deployment workflow for CoreVia
+alwaysApply: true
+---
+
+# CoreVia deployment workflow
+
+Production deploys to Vercel project `coreviasoftware` (team `pobladoaisolution`) through the **GitHub integration** on branch `main` (`danielsernab90/corevia-web`).
+
+## Required sequence
+
+1. Implement and review the approved changes.
+2. Run local validation (lint, typecheck, tests, production build when available).
+3. Review the full Git diff; stage only task-related files.
+4. Commit with a descriptive message.
+5. Push to `main`.
+6. **Stop.** Allow GitHub → Vercel to create the production deployment.
+7. Monitor that deployment until Ready.
+8. Verify https://corevia-software.com (and portfolio demos if relevant).
+
+## Do not create a second deployment
+
+- Do **not** run `vercel --prod`, `vercel deploy --prod`, or equivalent CLI/API production deploys after a successful `git push` to `main`, unless the automatic deployment is unavailable or has genuinely failed.
+- Before any manual production deploy:
+  1. Confirm no Ready/BUILDING/QUEUED deployment already exists for the same commit SHA.
+  2. Inspect why the Git integration did not deploy.
+  3. Obtain owner approval when the action is exceptional.
+- Documentation-only or Cursor-rule-only changes should not force an unnecessary production redeploy unless the owner asks for one. Prefer bundling them with a real production change, or push and accept the single automatic deploy if the commit is already on `main`.
+
+## Verification helpers
+
+```bash
+vercel ls coreviasoftware --scope pobladoaisolution
+vercel inspect https://corevia-software.com --scope pobladoaisolution
+```
+
+Confirm the production deployment’s `githubCommitSha` matches `git rev-parse origin/main`.
+
+## Safety
+
+- Never delete Vercel projects, production deployments, or portfolio-linked demos without explicit owner approval of exact IDs.
+- Never force-push `main` or rewrite Git history.
+- Preserve Meta Pixel, GTM, consent, SEO, Insights/Recursos, and cinematic intro behavior unless the task explicitly changes them.
