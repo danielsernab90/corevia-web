@@ -13,7 +13,7 @@ export const businessProcessesAutomateAi2026: InsightArticle = {
   publishedAt: "2026-12-02",
   updatedAt: "2026-12-02",
   faqSchema: false,
-  related: ["website-cost-colombia-2026"],
+  related: ["website-cost-colombia-2026", "excel-vs-custom-software"],
   image: {
     src: "/images/insights/business-processes-automate-ai-2026/automatizacion-empresarial-ia-2026.webp",
     width: 1024,

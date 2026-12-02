@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { AutomationCalculator } from "@/components/insights/automation-calculator";
+import { BusinessReadinessAssessment } from "@/components/insights/business-readiness-assessment";
 import { InlineText } from "@/components/insights/inline-text";
 import type { InsightBlock } from "@/lib/insights/types";
 import { cn } from "@/lib/utils";
@@ -183,6 +184,8 @@ export function ArticleBody({ blocks }: { blocks: InsightBlock[] }) {
             );
           case "calculator":
             return <AutomationCalculator key={index} />;
+          case "assessment":
+            return <BusinessReadinessAssessment key={index} />;
         }
       })}
     </div>

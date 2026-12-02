@@ -63,14 +63,23 @@ export type InsightBlock =
   | {
       /** Interactive automation time-savings calculator (client island). */
       type: "calculator";
+    }
+  | {
+      /** Interactive Excel → custom-software readiness assessment (client island). */
+      type: "assessment";
     };
 
 export type InsightFaq = { question: string; answer: string };
 
 export type InsightArticleCta = {
   title: string;
+  /** Optional accent line rendered after the title (e.g. a second clause). */
+  accent?: string;
   description: string;
   button: string;
+  /** Optional secondary CTA (e.g. portfolio). Defaults to /work when set. */
+  secondaryButton?: string;
+  secondaryHref?: string;
 };
 
 export type InsightArticleLocale = {
@@ -86,7 +95,14 @@ export type InsightArticleLocale = {
   ogDescription?: string;
   /** Meaningful, localized description of the featured image. */
   imageAlt: string;
+  /** Optional discreet disclosure under the featured image (e.g. AI editorial). */
+  imageDisclosure?: string;
   body: InsightBlock[];
+  /**
+   * Optional blocks rendered after the FAQ and before the share/CTA band
+   * (e.g. a numbered closing section that should follow the FAQ).
+   */
+  closingBody?: InsightBlock[];
   faq?: InsightFaq[];
   /** Optional FAQ section heading (defaults to Insights.article.faq). */
   faqTitle?: string;

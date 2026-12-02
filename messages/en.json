@@ -1408,7 +1408,7 @@
       "webDevelopment": "Web Development",
       "artificialIntelligence": "Artificial Intelligence & Automation",
       "businessAutomation": "Business Automation",
-      "businessSoftware": "Business Software"
+      "businessSoftware": "Custom Software Development"
     },
     "list": {
       "featured": "Featured article",
@@ -1441,6 +1441,48 @@
       "button": "Book a free consultation",
       "articleTitle": "Take the next step with a free consultation",
       "articleDescription": "Book a free consultation and discover how we can help strengthen your business's digital presence."
+    },
+    "assessment": {
+      "title": "Is Your Business Ready for the Next Step?",
+      "description": "Answer these 10 questions to identify opportunities to improve how your business is managed.",
+      "progress": "{answered} of {total} questions answered",
+      "answers": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "questions": {
+        "0": "Does your company use several Excel files to manage its operations?",
+        "1": "Does your team enter the same information in different files or platforms?",
+        "2": "Do manual errors create delays or extra work?",
+        "3": "Do you need to request reports to know the current state of your business?",
+        "4": "Do you have trouble controlling who can access information?",
+        "5": "Do your departments work with information that is not synchronized?",
+        "6": "Is business growth making your files harder to manage?",
+        "7": "Do you spend too much time on repetitive administrative tasks?",
+        "8": "Do you need to connect platforms such as Siigo, Odoo, WhatsApp or other systems?",
+        "9": "Would you like to manage your operations from a centralized platform?"
+      },
+      "incompleteHint": "Answer all 10 questions to see your personalized recommendation.",
+      "reset": "Reset assessment",
+      "results": {
+        "scoreLabel": "Your score",
+        "low": {
+          "title": "Your current tools may be enough.",
+          "description": "You can continue using your current tools and evaluate targeted process improvements. You do not necessarily need to build a full platform right now.",
+          "cta": "Explore automation opportunities"
+        },
+        "medium": {
+          "title": "Your business has opportunities for optimization.",
+          "description": "Consider automating specific tasks, connecting your platforms, and centralizing the most important information. A gradual implementation could help you organize your operations more effectively.",
+          "cta": "Discover our solutions"
+        },
+        "high": {
+          "title": "Your business could benefit from a custom platform.",
+          "description": "A review of your processes could help you determine whether custom software would improve organization, coordination, and visibility across your operations.",
+          "cta": "Request a personalized consultation"
+        }
+      },
+      "disclaimer": "This assessment is illustrative and is not a technical diagnosis. Your answers are not stored or sent to any server."
     },
     "calculator": {
       "title": "Calculate How Much Time Your Business Could Recover",

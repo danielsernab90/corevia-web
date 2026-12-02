@@ -103,8 +103,9 @@ export function getRelatedArticles(
 export function getArticleHeadings(
   content: InsightArticleLocale
 ): { id: string; text: string }[] {
-  const headings = content.body.flatMap((block) =>
-    block.type === "h2" ? [{ id: block.id, text: block.text }] : []
-  );
-  return headings;
+  const from = (blocks: InsightArticleLocale["body"] = []) =>
+    blocks.flatMap((block) =>
+      block.type === "h2" ? [{ id: block.id, text: block.text }] : []
+    );
+  return [...from(content.body), ...from(content.closingBody)];
 }

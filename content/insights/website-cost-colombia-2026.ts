@@ -14,6 +14,7 @@ export const websiteCostColombia2026: InsightArticle = {
   author: "corevia",
   publishedAt: "2026-12-01",
   updatedAt: "2026-12-01",
+  related: ["business-processes-automate-ai-2026", "excel-vs-custom-software"],
   image: {
     src: "/images/insights/website-cost-colombia-2026/featured.webp",
     width: 1024,

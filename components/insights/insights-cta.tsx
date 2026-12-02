@@ -1,4 +1,4 @@
-import { CalendarDays } from "lucide-react";
+import { ArrowUpRight, CalendarDays } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
 import { buttonVariants } from "@/components/ui/button";
@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 
 type InsightsCtaProps = {
   title: string;
+  /** Optional accent clause rendered after the title. */
+  accent?: string;
   description: string;
   button: string;
   /** Stable id for the section heading (also used as the analytics location marker). */
@@ -14,6 +16,8 @@ type InsightsCtaProps = {
   className?: string;
   /** Wrap in the page container (index page) or render inline (inside an article column). */
   contained?: boolean;
+  secondaryButton?: string;
+  secondaryHref?: string;
 };
 
 /**
@@ -23,11 +27,14 @@ type InsightsCtaProps = {
  */
 export function InsightsCta({
   title,
+  accent,
   description,
   button,
   id,
   className,
   contained = false,
+  secondaryButton,
+  secondaryHref = "/work",
 }: InsightsCtaProps) {
   const band = (
     <section
@@ -41,19 +48,39 @@ export function InsightsCta({
         <div className="max-w-xl">
           <h2 id={id} className="font-display text-h2 text-foreground">
             {title}
+            {accent ? (
+              <>
+                {" "}
+                <span className="text-primary">{accent}</span>
+              </>
+            ) : null}
           </h2>
           <p className="mt-3 text-body text-foreground/75">{description}</p>
         </div>
-        <Link
-          href="/book-consultation"
-          className={cn(
-            buttonVariants({ size: "cta" }),
-            "w-full whitespace-normal text-center sm:w-auto md:shrink-0"
-          )}
-        >
-          <CalendarDays aria-hidden />
-          {button}
-        </Link>
+        <div className="flex w-full flex-col gap-3 sm:w-auto md:shrink-0">
+          <Link
+            href="/book-consultation"
+            className={cn(
+              buttonVariants({ size: "cta" }),
+              "w-full whitespace-normal text-center"
+            )}
+          >
+            <CalendarDays aria-hidden />
+            {button}
+          </Link>
+          {secondaryButton ? (
+            <Link
+              href={secondaryHref}
+              className={cn(
+                buttonVariants({ variant: "outline", size: "cta" }),
+                "w-full whitespace-normal text-center"
+              )}
+            >
+              {secondaryButton}
+              <ArrowUpRight aria-hidden className="size-4" />
+            </Link>
+          ) : null}
+        </div>
       </div>
     </section>
   );

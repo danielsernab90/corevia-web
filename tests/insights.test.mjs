@@ -14,6 +14,11 @@ import {
   calculateAutomationSavings,
 } from "../lib/insights/automation-calculator.ts";
 import {
+  ASSESSMENT_QUESTION_COUNT,
+  bandForScore,
+  scoreAssessment,
+} from "../lib/insights/business-readiness-assessment.ts";
+import {
   findPublishedArticleByAnySlug,
   getFeaturedArticle,
   getPublishedArticleBySlug,
@@ -111,7 +116,7 @@ test("internal article links point to real routes", () => {
   const texts = [];
   for (const article of articles) {
     for (const c of Object.values(article.locales)) {
-      for (const b of c.body) {
+      for (const b of [...c.body, ...(c.closingBody ?? [])]) {
         if (b.type === "p") texts.push(b.text);
         if (b.type === "ul" || b.type === "ol") texts.push(...b.items);
         if (b.type === "callout") texts.push(...b.paragraphs);
@@ -233,9 +238,12 @@ test("featured, categories and related only reflect published content", () => {
   assert.deepEqual(getPublishedCategories(), [
     "webDevelopment",
     "artificialIntelligence",
+    "businessSoftware",
   ]);
-  // Article 001 has no explicit related ids and no same-category peers.
-  assert.deepEqual(getRelatedArticles(first), []);
+  assert.deepEqual(
+    getRelatedArticles(first).map((a) => a.id),
+    ["business-processes-automate-ai-2026", "excel-vs-custom-software"]
+  );
 });
 
 test("reading time is derived from the text and never zero", () => {
@@ -341,6 +349,7 @@ test("sitemap lists published Resource Center pages and keeps every existing ent
   );
 
   const second = articles.find((a) => a.id === "business-processes-automate-ai-2026");
+  const third = articles.find((a) => a.id === "excel-vs-custom-software");
   for (const url of [
     `${site}/en/insights`,
     `${site}/es/recursos`,
@@ -348,6 +357,8 @@ test("sitemap lists published Resource Center pages and keeps every existing ent
     `${site}/es/recursos/${first.locales.es.slug}`,
     `${site}/en/insights/${second.locales.en.slug}`,
     `${site}/es/recursos/${second.locales.es.slug}`,
+    `${site}/en/insights/${third.locales.en.slug}`,
+    `${site}/es/recursos/${third.locales.es.slug}`,
   ]) {
     assert.ok(urls.includes(url), `sitemap is missing ${url}`);
   }
@@ -430,7 +441,10 @@ test("second article: metadata, category, images and related article", () => {
   assert.equal(second.author, "corevia");
   assert.equal(second.publishedAt, "2026-12-02");
   assert.equal(second.faqSchema, false);
-  assert.deepEqual(second.related, ["website-cost-colombia-2026"]);
+  assert.deepEqual(second.related, [
+    "website-cost-colombia-2026",
+    "excel-vs-custom-software",
+  ]);
   assert.equal(
     second.locales.es.slug,
     "procesos-empresariales-automatizar-inteligencia-artificial"
@@ -439,10 +453,10 @@ test("second article: metadata, category, images and related article", () => {
     second.locales.en.slug,
     "business-processes-automate-artificial-intelligence"
   );
-  assert.equal(
-    getRelatedArticles(second).map((a) => a.id)[0],
-    "website-cost-colombia-2026"
-  );
+  assert.deepEqual(getRelatedArticles(second).map((a) => a.id), [
+    "website-cost-colombia-2026",
+    "excel-vs-custom-software",
+  ]);
   assert.equal(
     messages.en.Insights.categories.artificialIntelligence,
     "Artificial Intelligence & Automation"
@@ -474,4 +488,110 @@ test("automation calculator default case matches the approved example", () => {
   assert.equal(result.annualRecoveredHours, 780);
   assert.equal(result.annualRecoveredWorkdays, 97.5);
   assert.equal(result.annualRecoveredTimeValue, 11_700_000);
+});
+
+/* ---------------------------------------------------------- article 003 */
+
+const third = articles.find((a) => a.id === "excel-vs-custom-software");
+
+test("third article: metadata, category, assessment, FAQ and figures", () => {
+  assert.ok(third);
+  assert.equal(third.status, "published");
+  assert.equal(third.featured, false);
+  assert.equal(third.category, "businessSoftware");
+  assert.equal(third.author, "corevia");
+  assert.equal(third.publishedAt, "2026-12-02");
+  assert.equal(third.faqSchema, false);
+  assert.deepEqual(third.related, [
+    "website-cost-colombia-2026",
+    "business-processes-automate-ai-2026",
+  ]);
+  assert.equal(third.locales.es.slug, "excel-vs-software-a-la-medida");
+  assert.equal(third.locales.en.slug, "excel-vs-custom-software");
+  assert.equal(getFeaturedArticle()?.id, "website-cost-colombia-2026");
+  assert.deepEqual(getRelatedArticles(third).map((a) => a.id), [
+    "website-cost-colombia-2026",
+    "business-processes-automate-ai-2026",
+  ]);
+  assert.equal(
+    messages.en.Insights.categories.businessSoftware,
+    "Custom Software Development"
+  );
+  assert.equal(
+    messages.es.Insights.categories.businessSoftware,
+    "Software a la Medida"
+  );
+
+  for (const locale of ["es", "en"]) {
+    const c = third.locales[locale];
+    assert.equal(c.faq.length, 8);
+    assert.ok(c.body.some((b) => b.type === "assessment"));
+    assert.ok(c.closingBody && c.closingBody.some((b) => b.type === "h2"));
+    assert.ok(c.imageDisclosure && c.imageDisclosure.length > 20);
+    assert.ok(c.cta?.accent && c.cta?.secondaryButton);
+    const figures = c.body.filter((b) => b.type === "figure");
+    assert.equal(figures.length, 6);
+    for (const figure of figures) {
+      const path = join(root, "public", figure.src);
+      assert.ok(existsSync(path), `missing figure ${figure.src}`);
+      assert.ok(statSync(path).size < 250_000);
+    }
+    const table = c.body.find((b) => b.type === "table");
+    assert.ok(table);
+    assert.equal(table.columns.length, 3);
+    assert.equal(table.rows.length, 12);
+  }
+});
+
+test("business readiness assessment scoring boundaries", () => {
+  assert.equal(ASSESSMENT_QUESTION_COUNT, 10);
+  assert.equal(bandForScore(0), "low");
+  assert.equal(bandForScore(30), "low");
+  assert.equal(bandForScore(40), "medium");
+  assert.equal(bandForScore(60), "medium");
+  assert.equal(bandForScore(70), "high");
+  assert.equal(bandForScore(100), "high");
+
+  const incomplete = scoreAssessment({ 0: "yes", 1: "no" });
+  assert.equal(incomplete.answeredCount, 2);
+  assert.equal(incomplete.complete, false);
+  assert.equal(incomplete.band, null);
+
+  const allNo = Object.fromEntries(
+    Array.from({ length: 10 }, (_, i) => [i, "no"])
+  );
+  const zero = scoreAssessment(allNo);
+  assert.equal(zero.complete, true);
+  assert.equal(zero.score, 0);
+  assert.equal(zero.band, "low");
+
+  const threeYes = Object.fromEntries(
+    Array.from({ length: 10 }, (_, i) => [i, i < 3 ? "yes" : "no"])
+  );
+  assert.equal(scoreAssessment(threeYes).score, 30);
+  assert.equal(scoreAssessment(threeYes).band, "low");
+
+  const fourYes = Object.fromEntries(
+    Array.from({ length: 10 }, (_, i) => [i, i < 4 ? "yes" : "no"])
+  );
+  assert.equal(scoreAssessment(fourYes).score, 40);
+  assert.equal(scoreAssessment(fourYes).band, "medium");
+
+  const sixYes = Object.fromEntries(
+    Array.from({ length: 10 }, (_, i) => [i, i < 6 ? "yes" : "no"])
+  );
+  assert.equal(scoreAssessment(sixYes).score, 60);
+  assert.equal(scoreAssessment(sixYes).band, "medium");
+
+  const sevenYes = Object.fromEntries(
+    Array.from({ length: 10 }, (_, i) => [i, i < 7 ? "yes" : "no"])
+  );
+  assert.equal(scoreAssessment(sevenYes).score, 70);
+  assert.equal(scoreAssessment(sevenYes).band, "high");
+
+  const allYes = Object.fromEntries(
+    Array.from({ length: 10 }, (_, i) => [i, "yes"])
+  );
+  assert.equal(scoreAssessment(allYes).score, 100);
+  assert.equal(scoreAssessment(allYes).band, "high");
 });

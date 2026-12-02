@@ -1408,7 +1408,7 @@
       "webDevelopment": "Desarrollo Web",
       "artificialIntelligence": "Inteligencia Artificial y Automatización",
       "businessAutomation": "Automatización Empresarial",
-      "businessSoftware": "Software Empresarial"
+      "businessSoftware": "Software a la Medida"
     },
     "list": {
       "featured": "Artículo destacado",
@@ -1441,6 +1441,48 @@
       "button": "Agenda una consulta gratuita",
       "articleTitle": "Da el siguiente paso con una consulta gratuita",
       "articleDescription": "Agenda una consulta gratuita y descubre cómo podemos ayudarte a fortalecer la presencia digital de tu negocio."
+    },
+    "assessment": {
+      "title": "¿Tu empresa está lista para dar el siguiente paso?",
+      "description": "Responde estas 10 preguntas para identificar oportunidades de mejora en la gestión de tu negocio.",
+      "progress": "{answered} de {total} preguntas respondidas",
+      "answers": {
+        "yes": "Sí",
+        "no": "No"
+      },
+      "questions": {
+        "0": "¿Tu empresa utiliza varios archivos de Excel para gestionar sus operaciones?",
+        "1": "¿Tu equipo registra la misma información en diferentes archivos o plataformas?",
+        "2": "¿Los errores manuales generan retrasos o trabajo adicional?",
+        "3": "¿Necesitas solicitar reportes para conocer el estado actual de tu negocio?",
+        "4": "¿Tienes dificultades para controlar los permisos de acceso a la información?",
+        "5": "¿Tus departamentos trabajan con información que no está sincronizada?",
+        "6": "¿El crecimiento de tu empresa está haciendo más difícil gestionar tus archivos?",
+        "7": "¿Dedicas demasiado tiempo a tareas administrativas repetitivas?",
+        "8": "¿Necesitas conectar plataformas como Siigo, Odoo, WhatsApp u otros sistemas?",
+        "9": "¿Te gustaría gestionar tus operaciones desde una plataforma centralizada?"
+      },
+      "incompleteHint": "Responde las 10 preguntas para ver tu recomendación personalizada.",
+      "reset": "Reiniciar evaluación",
+      "results": {
+        "scoreLabel": "Tu puntuación",
+        "low": {
+          "title": "Tus herramientas actuales podrían ser suficientes.",
+          "description": "Puedes continuar utilizando tus herramientas actuales y evaluar mejoras puntuales en tus procesos. No necesariamente necesitas desarrollar una plataforma completa en este momento.",
+          "cta": "Explora oportunidades de automatización"
+        },
+        "medium": {
+          "title": "Tu empresa tiene oportunidades de optimización.",
+          "description": "Considera automatizar tareas específicas, conectar tus plataformas y centralizar la información más importante. Una implementación gradual podría ayudarte a mejorar la organización de tus operaciones.",
+          "cta": "Descubre nuestras soluciones"
+        },
+        "high": {
+          "title": "Tu empresa podría beneficiarse de una plataforma personalizada.",
+          "description": "Una evaluación de tus procesos podría ayudarte a identificar si un software a la medida mejoraría la organización, coordinación y visibilidad de las operaciones de tu negocio.",
+          "cta": "Solicita una asesoría personalizada"
+        }
+      },
+      "disclaimer": "Esta evaluación es orientativa y no constituye un diagnóstico técnico. Tus respuestas no se almacenan ni se envían a ningún servidor."
     },
     "calculator": {
       "title": "Calcula cuánto tiempo podría recuperar tu empresa",

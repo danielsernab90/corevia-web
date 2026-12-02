@@ -9,10 +9,8 @@ function countWords(text: string): number {
   return words ? words.length : 0;
 }
 
-/** Plain text of everything a visitor reads in the article (body + FAQ). */
-export function articlePlainText(content: InsightArticleLocale): string {
-  const parts: string[] = [content.title, content.excerpt];
-  for (const block of content.body) {
+function appendBlocks(parts: string[], blocks: InsightArticleLocale["body"]) {
+  for (const block of blocks) {
     switch (block.type) {
       case "h2":
       case "h3":
@@ -35,13 +33,21 @@ export function articlePlainText(content: InsightArticleLocale): string {
         parts.push(block.alt);
         break;
       case "calculator":
+      case "assessment":
         // Interactive UI — excluded from reading-time word count.
         break;
     }
   }
+}
+
+/** Plain text of everything a visitor reads in the article (body + FAQ). */
+export function articlePlainText(content: InsightArticleLocale): string {
+  const parts: string[] = [content.title, content.excerpt];
+  appendBlocks(parts, content.body);
   for (const item of content.faq ?? []) {
     parts.push(item.question, inlineToPlainText(item.answer));
   }
+  if (content.closingBody) appendBlocks(parts, content.closingBody);
   return parts.join(" ");
 }
 

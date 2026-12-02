@@ -148,9 +148,10 @@ export function AutomationCalculator({ className }: { className?: string }) {
 
   return (
     <section
+      id="calculadora-automatizacion"
       aria-labelledby={`${baseId}-heading`}
       className={cn(
-        "mt-10 overflow-hidden rounded-2xl border border-border bg-card shadow-sm",
+        "mt-10 scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-card shadow-sm",
         className
       )}
     >

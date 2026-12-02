@@ -45,12 +45,26 @@ export async function InsightsArticlePage({
   const hasFaq = Boolean(content.faq && content.faq.length > 0);
   const faqTitle = content.faqTitle ?? t("article.faq");
   const ctaTitle = content.cta?.title ?? t("cta.articleTitle");
+  const ctaAccent = content.cta?.accent;
   const ctaDescription =
     content.cta?.description ?? t("cta.articleDescription");
   const ctaButton = content.cta?.button ?? t("cta.button");
+  const ctaSecondaryButton = content.cta?.secondaryButton;
+  const ctaSecondaryHref = content.cta?.secondaryHref ?? "/work";
+  const bodyHeadings = getArticleHeadings(content).filter((heading) =>
+    content.body.some(
+      (block) => block.type === "h2" && block.id === heading.id
+    )
+  );
+  const closingHeadings = getArticleHeadings(content).filter((heading) =>
+    (content.closingBody ?? []).some(
+      (block) => block.type === "h2" && block.id === heading.id
+    )
+  );
   const tocItems = [
-    ...getArticleHeadings(content),
+    ...bodyHeadings,
     ...(hasFaq ? [{ id: FAQ_ID, text: faqTitle }] : []),
+    ...closingHeadings,
   ];
 
   const related = getRelatedArticles(article);
@@ -156,6 +170,11 @@ export async function InsightsArticlePage({
               sizes="(min-width: 1088px) 1024px, 100vw"
               className="h-auto w-full rounded-2xl border border-border object-cover shadow-md"
             />
+            {content.imageDisclosure ? (
+              <figcaption className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
+                {content.imageDisclosure}
+              </figcaption>
+            ) : null}
           </figure>
 
           <div className="mx-auto mt-10 grid max-w-5xl gap-10 md:mt-14 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-14">
@@ -172,6 +191,12 @@ export async function InsightsArticlePage({
                     title={faqTitle}
                     items={content.faq}
                   />
+                </div>
+              ) : null}
+
+              {content.closingBody && content.closingBody.length > 0 ? (
+                <div className="mt-14">
+                  <ArticleBody blocks={content.closingBody} />
                 </div>
               ) : null}
 
@@ -194,8 +219,11 @@ export async function InsightsArticlePage({
           <InsightsCta
             id="article-cta-heading"
             title={ctaTitle}
+            accent={ctaAccent}
             description={ctaDescription}
             button={ctaButton}
+            secondaryButton={ctaSecondaryButton}
+            secondaryHref={ctaSecondaryHref}
           />
         </div>
       </Container>
