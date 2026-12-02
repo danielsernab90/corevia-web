@@ -10,6 +10,10 @@ import { parseInline, inlineToPlainText } from "../lib/insights/inline.ts";
 import { formatInsightDate } from "../lib/insights/format.ts";
 import { estimateReadingMinutes } from "../lib/insights/reading-time.ts";
 import {
+  CALCULATOR_DEFAULTS,
+  calculateAutomationSavings,
+} from "../lib/insights/automation-calculator.ts";
+import {
   findPublishedArticleByAnySlug,
   getFeaturedArticle,
   getPublishedArticleBySlug,
@@ -119,8 +123,9 @@ test("internal article links point to real routes", () => {
     for (const token of parseInline(text)) {
       if (token.type !== "link") continue;
       if (token.internal) {
+        const pathOnly = token.href.split("#")[0];
         assert.ok(
-          allowed.some((p) => token.href === p || token.href.startsWith(`${p}/`)),
+          allowed.some((p) => pathOnly === p || pathOnly.startsWith(`${p}/`)),
           `unexpected internal link ${token.href}`
         );
       } else {
@@ -206,10 +211,13 @@ test("drafts never leave the registry; published ones are sorted and filtered", 
   const list = selectPublished([draft, older, first]);
   assert.deepEqual(list.map((a) => a.id), ["website-cost-colombia-2026", "older-article"]);
 
-  // The live registry exposes exactly the published articles.
+  // The live registry exposes exactly the published articles (newest first).
   const live = getPublishedArticles();
   assert.ok(live.length >= 1 && live.every((a) => a.status === "published"));
-  assert.deepEqual(live.map((a) => a.id), articles.filter((a) => a.status === "published").map((a) => a.id).sort());
+  assert.deepEqual(
+    live.map((a) => a.id),
+    selectPublished(articles).map((a) => a.id)
+  );
 });
 
 test("lookup by slug is language-aware and tolerates wrong-language slugs", () => {
@@ -222,8 +230,11 @@ test("lookup by slug is language-aware and tolerates wrong-language slugs", () =
 
 test("featured, categories and related only reflect published content", () => {
   assert.equal(getFeaturedArticle()?.id, first.id);
-  assert.deepEqual(getPublishedCategories(), ["webDevelopment"]);
-  // Only one published article exists, so there is nothing relevant to relate.
+  assert.deepEqual(getPublishedCategories(), [
+    "webDevelopment",
+    "artificialIntelligence",
+  ]);
+  // Article 001 has no explicit related ids and no same-category peers.
   assert.deepEqual(getRelatedArticles(first), []);
 });
 
@@ -321,15 +332,22 @@ test("sitemap lists published Resource Center pages and keeps every existing ent
     for (const locale of ["en", "es"]) assert.ok(urls.includes(`${site}/${locale}${path}`), `${locale}${path}`);
   }
   // Existing pages (9 static + every portfolio project, per language) plus the
-  // Resource Center (index + first article, per language).
+  // Resource Center (index + every published article, per language).
   const { portfolioProjects } = await import("../lib/portfolio/registry.ts");
-  assert.equal(urls.length, 2 * (9 + portfolioProjects.length) + 4);
+  const publishedInsightPages = 1 + getPublishedArticles().length; // index + articles
+  assert.equal(
+    urls.length,
+    2 * (9 + portfolioProjects.length + publishedInsightPages)
+  );
 
+  const second = articles.find((a) => a.id === "business-processes-automate-ai-2026");
   for (const url of [
     `${site}/en/insights`,
     `${site}/es/recursos`,
     `${site}/en/insights/${first.locales.en.slug}`,
     `${site}/es/recursos/${first.locales.es.slug}`,
+    `${site}/en/insights/${second.locales.en.slug}`,
+    `${site}/es/recursos/${second.locales.es.slug}`,
   ]) {
     assert.ok(urls.includes(url), `sitemap is missing ${url}`);
   }
@@ -398,4 +416,62 @@ test("Insights message keys are identical in both languages", () => {
   const keys = (obj, prefix = "") =>
     Object.entries(obj).flatMap(([k, v]) => (v && typeof v === "object" ? keys(v, `${prefix}${k}.`) : [`${prefix}${k}`]));
   assert.deepEqual(keys(messages.en.Insights).sort(), keys(messages.es.Insights).sort());
+});
+
+/* ---------------------------------------------------------- article 002 */
+
+const second = articles.find((a) => a.id === "business-processes-automate-ai-2026");
+
+test("second article: metadata, category, images and related article", () => {
+  assert.ok(second);
+  assert.equal(second.status, "published");
+  assert.equal(second.featured, false);
+  assert.equal(second.category, "artificialIntelligence");
+  assert.equal(second.author, "corevia");
+  assert.equal(second.publishedAt, "2026-12-02");
+  assert.equal(second.faqSchema, false);
+  assert.deepEqual(second.related, ["website-cost-colombia-2026"]);
+  assert.equal(
+    second.locales.es.slug,
+    "procesos-empresariales-automatizar-inteligencia-artificial"
+  );
+  assert.equal(
+    second.locales.en.slug,
+    "business-processes-automate-artificial-intelligence"
+  );
+  assert.equal(
+    getRelatedArticles(second).map((a) => a.id)[0],
+    "website-cost-colombia-2026"
+  );
+  assert.equal(
+    messages.en.Insights.categories.artificialIntelligence,
+    "Artificial Intelligence & Automation"
+  );
+  assert.equal(
+    messages.es.Insights.categories.artificialIntelligence,
+    "Inteligencia Artificial y Automatización"
+  );
+
+  for (const locale of ["es", "en"]) {
+    const c = second.locales[locale];
+    assert.equal(c.faq.length, 6);
+    assert.ok(c.body.some((b) => b.type === "calculator"));
+    const figures = c.body.filter((b) => b.type === "figure");
+    assert.equal(figures.length, 4);
+    for (const figure of figures) {
+      const path = join(root, "public", figure.src);
+      assert.ok(existsSync(path), `missing figure ${figure.src}`);
+      assert.ok(statSync(path).size < 250_000);
+    }
+  }
+});
+
+test("automation calculator default case matches the approved example", () => {
+  const result = calculateAutomationSavings(CALCULATOR_DEFAULTS);
+  assert.equal(result.dailyRecoveredHours, 3);
+  assert.equal(result.weeklyRecoveredHours, 15);
+  assert.equal(result.monthlyRecoveredHours, 66);
+  assert.equal(result.annualRecoveredHours, 780);
+  assert.equal(result.annualRecoveredWorkdays, 97.5);
+  assert.equal(result.annualRecoveredTimeValue, 11_700_000);
 });

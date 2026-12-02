@@ -1,3 +1,6 @@
+import Image from "next/image";
+
+import { AutomationCalculator } from "@/components/insights/automation-calculator";
 import { InlineText } from "@/components/insights/inline-text";
 import type { InsightBlock } from "@/lib/insights/types";
 import { cn } from "@/lib/utils";
@@ -163,6 +166,23 @@ export function ArticleBody({ blocks }: { blocks: InsightBlock[] }) {
             return <Callout key={index} block={block} />;
           case "table":
             return <DataTable key={index} block={block} />;
+          case "figure":
+            return (
+              <figure key={index} className="mt-10">
+                <Image
+                  src={block.src}
+                  alt={block.alt}
+                  width={block.width}
+                  height={block.height}
+                  priority={block.priority === true}
+                  loading={block.priority === true ? "eager" : "lazy"}
+                  sizes="(min-width: 1088px) 704px, (min-width: 768px) 66vw, 100vw"
+                  className="h-auto w-full rounded-2xl border border-border object-cover shadow-md"
+                />
+              </figure>
+            );
+          case "calculator":
+            return <AutomationCalculator key={index} />;
         }
       })}
     </div>

@@ -48,9 +48,30 @@ export type InsightBlock =
       columns: string[];
       /** First cell of every row is rendered as the row header. */
       rows: string[][];
+    }
+  | {
+      type: "figure";
+      /** Public path of an optimized WebP (or JPEG) supporting image. */
+      src: string;
+      width: number;
+      height: number;
+      /** Localized meaningful alt text for this placement. */
+      alt: string;
+      /** Prefer lazy-loading (default true). Featured hero is separate. */
+      priority?: boolean;
+    }
+  | {
+      /** Interactive automation time-savings calculator (client island). */
+      type: "calculator";
     };
 
 export type InsightFaq = { question: string; answer: string };
+
+export type InsightArticleCta = {
+  title: string;
+  description: string;
+  button: string;
+};
 
 export type InsightArticleLocale = {
   /** URL slug (lowercase ASCII, hyphen-separated). Unique per language. */
@@ -67,6 +88,10 @@ export type InsightArticleLocale = {
   imageAlt: string;
   body: InsightBlock[];
   faq?: InsightFaq[];
+  /** Optional FAQ section heading (defaults to Insights.article.faq). */
+  faqTitle?: string;
+  /** Optional end-of-article CTA copy (defaults to Insights.cta.article*). */
+  cta?: InsightArticleCta;
 };
 
 export type InsightImage = {

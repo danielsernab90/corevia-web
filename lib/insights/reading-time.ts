@@ -31,6 +31,12 @@ export function articlePlainText(content: InsightArticleLocale): string {
         parts.push(block.caption, ...block.columns);
         for (const row of block.rows) parts.push(...row.map(inlineToPlainText));
         break;
+      case "figure":
+        parts.push(block.alt);
+        break;
+      case "calculator":
+        // Interactive UI — excluded from reading-time word count.
+        break;
     }
   }
   for (const item of content.faq ?? []) {

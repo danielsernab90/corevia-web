@@ -1406,7 +1406,7 @@
     },
     "categories": {
       "webDevelopment": "Web Development",
-      "artificialIntelligence": "Artificial Intelligence",
+      "artificialIntelligence": "Artificial Intelligence & Automation",
       "businessAutomation": "Business Automation",
       "businessSoftware": "Business Software"
     },
@@ -1441,6 +1441,24 @@
       "button": "Book a free consultation",
       "articleTitle": "Take the next step with a free consultation",
       "articleDescription": "Book a free consultation and discover how we can help strengthen your business's digital presence."
+    },
+    "calculator": {
+      "title": "Calculate How Much Time Your Business Could Recover",
+      "description": "Estimate the potential impact of automating repetitive business tasks.",
+      "inputs": {
+        "dailyHours": "Daily hours spent on repetitive tasks per employee",
+        "dailyHoursValue": "{hours} h",
+        "reduction": "Estimated time reduction",
+        "employees": "Employees involved",
+        "hourlyCost": "Estimated hourly labor cost (COP)"
+      },
+      "results": {
+        "monthlyHours": "Hours recovered per month",
+        "annualHours": "Hours recovered per year",
+        "annualWorkdays": "Workdays recovered per year",
+        "annualValue": "Annual value of recovered time"
+      },
+      "disclaimer": "Illustrative estimate based on 22 working days per month, 260 working days per year, and eight-hour workdays. Monthly and annual estimates use independent assumptions. The value of recovered time does not necessarily represent direct financial savings. Implementation and maintenance costs are not included. Actual results depend on each company's processes and circumstances."
     },
     "networks": {
       "linkedin": "LinkedIn",

@@ -43,9 +43,14 @@ export async function InsightsArticlePage({
   );
 
   const hasFaq = Boolean(content.faq && content.faq.length > 0);
+  const faqTitle = content.faqTitle ?? t("article.faq");
+  const ctaTitle = content.cta?.title ?? t("cta.articleTitle");
+  const ctaDescription =
+    content.cta?.description ?? t("cta.articleDescription");
+  const ctaButton = content.cta?.button ?? t("cta.button");
   const tocItems = [
     ...getArticleHeadings(content),
-    ...(hasFaq ? [{ id: FAQ_ID, text: t("article.faq") }] : []),
+    ...(hasFaq ? [{ id: FAQ_ID, text: faqTitle }] : []),
   ];
 
   const related = getRelatedArticles(article);
@@ -164,7 +169,7 @@ export async function InsightsArticlePage({
                 <div className="mt-14">
                   <ArticleFaq
                     id={FAQ_ID}
-                    title={t("article.faq")}
+                    title={faqTitle}
                     items={content.faq}
                   />
                 </div>
@@ -188,9 +193,9 @@ export async function InsightsArticlePage({
         <div className="mx-auto max-w-5xl">
           <InsightsCta
             id="article-cta-heading"
-            title={t("cta.articleTitle")}
-            description={t("cta.articleDescription")}
-            button={t("cta.button")}
+            title={ctaTitle}
+            description={ctaDescription}
+            button={ctaButton}
           />
         </div>
       </Container>

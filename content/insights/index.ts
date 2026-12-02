@@ -1,4 +1,5 @@
 import type { InsightArticle } from "../../lib/insights/types.ts";
+import { businessProcessesAutomateAi2026 } from "./business-processes-automate-ai-2026.ts";
 import { websiteCostColombia2026 } from "./website-cost-colombia-2026.ts";
 
 /**
@@ -7,7 +8,9 @@ import { websiteCostColombia2026 } from "./website-cost-colombia-2026.ts";
  * keeps it private (no page, no sitemap entry, no indexing).
  *
  * Planned, NOT yet written (do not add placeholders for them):
- *  - 10 Business Processes You Can Automate
  *  - Excel vs. Custom Software: When Is It Time to Upgrade?
  */
-export const articles: InsightArticle[] = [websiteCostColombia2026];
+export const articles: InsightArticle[] = [
+  websiteCostColombia2026,
+  businessProcessesAutomateAi2026,
+];

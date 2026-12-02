@@ -1406,7 +1406,7 @@
     },
     "categories": {
       "webDevelopment": "Desarrollo Web",
-      "artificialIntelligence": "Inteligencia Artificial",
+      "artificialIntelligence": "Inteligencia Artificial y Automatización",
       "businessAutomation": "Automatización Empresarial",
       "businessSoftware": "Software Empresarial"
     },
@@ -1441,6 +1441,24 @@
       "button": "Agenda una consulta gratuita",
       "articleTitle": "Da el siguiente paso con una consulta gratuita",
       "articleDescription": "Agenda una consulta gratuita y descubre cómo podemos ayudarte a fortalecer la presencia digital de tu negocio."
+    },
+    "calculator": {
+      "title": "Calcula cuánto tiempo podría recuperar tu empresa",
+      "description": "Estima el impacto potencial de automatizar tus tareas repetitivas.",
+      "inputs": {
+        "dailyHours": "Horas diarias en tareas repetitivas por empleado",
+        "dailyHoursValue": "{hours} h",
+        "reduction": "Reducción estimada del tiempo",
+        "employees": "Empleados involucrados",
+        "hourlyCost": "Costo laboral estimado por hora (COP)"
+      },
+      "results": {
+        "monthlyHours": "Horas recuperadas al mes",
+        "annualHours": "Horas recuperadas al año",
+        "annualWorkdays": "Jornadas laborales recuperadas al año",
+        "annualValue": "Valor anual del tiempo recuperado"
+      },
+      "disclaimer": "Estimación ilustrativa basada en 22 días laborales al mes, 260 días laborales al año y jornadas de ocho horas. Las estimaciones mensuales y anuales utilizan supuestos independientes. El valor del tiempo recuperado no representa necesariamente un ahorro directo de dinero. No incluye costos de implementación o mantenimiento. Los resultados reales dependen de los procesos y las condiciones de cada empresa."
     },
     "networks": {
       "linkedin": "LinkedIn",
