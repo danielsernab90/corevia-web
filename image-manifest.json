@@ -1,13 +1,13 @@
 {
   "version": 3,
-  "generatedAt": "2026-12-03T14:04:05.811Z",
+  "generatedAt": "2026-12-03T14:25:19.147Z",
   "images": {
     "portfolio-summit-and-stone-image-3-00-30": {
       "id": "portfolio-summit-and-stone-image-3-00-30",
       "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.00.30.jpg",
       "sourceHash": "f6ca5095ded21905f066c0ae5651bfd1de2de444b0e7ef00c74693d566c1ac8f",
-      "configHash": "5695238799131e7ee2fe1f8b30f6a36b2be0f80b302378b0cd5d6dbd362e4a57",
+      "configHash": "35a0f32c60bd7e0aa7b7279c7722f1c26d2fb3c47c1831c5d5bdaf145803a353",
       "sourceBytes": 355327,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -35,14 +35,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.626Z"
+      "updatedAt": "2026-12-03T14:20:22.575Z"
     },
     "portfolio-summit-and-stone-image-3-00-38": {
       "id": "portfolio-summit-and-stone-image-3-00-38",
       "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.00.38.jpg",
       "sourceHash": "1f34d5832b92fa33b494a7ce2f88cc08819c7c1096a829f45c800101017bbdbe",
-      "configHash": "98d0a3eeedba5833c41520e09b63c4861d7d8c58cc5a613a1b35c3f393aecebc",
+      "configHash": "2f8e556efd03d5865f937cee351c4092eb172cc947aa356b61493ab2ef30a532",
       "sourceBytes": 233155,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -70,14 +70,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:54.994Z"
+      "updatedAt": "2026-12-03T14:20:22.680Z"
     },
     "portfolio-summit-and-stone-image-3-00-45": {
       "id": "portfolio-summit-and-stone-image-3-00-45",
       "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.00.45.jpg",
       "sourceHash": "da0c6dd872a94f2944bf50d92430bd6251e0fb8b2d74cb4e9da5fa026a7f9df6",
-      "configHash": "2c1b04e2645c997468bb37e19174a502b563c33ff4d40ccae2e1a679f3387640",
+      "configHash": "b897a52f4dc39e71ff6582695bb09ad385f1b048d68e9c5cd7d86baba2e8347a",
       "sourceBytes": 261086,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -105,14 +105,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:55.097Z"
+      "updatedAt": "2026-12-03T14:20:22.789Z"
     },
     "portfolio-summit-and-stone-image-3-00-49": {
       "id": "portfolio-summit-and-stone-image-3-00-49",
       "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.00.49.jpg",
       "sourceHash": "3a66cbc1364320eb588d6751f52e5864a4f0425fc4ad08497f7b29f679175839",
-      "configHash": "8c026f520ea57178e8d0bb0da8fd044aa1c75530ab8ba8a1eb7c8aa0476c87b0",
+      "configHash": "f309550ae8229dc59bc620246b125fd7ae88daaae834017a849edf67a5b83d3f",
       "sourceBytes": 324385,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -140,14 +140,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.743Z"
+      "updatedAt": "2026-12-03T14:20:22.909Z"
     },
     "portfolio-summit-and-stone-image-3-00-57": {
       "id": "portfolio-summit-and-stone-image-3-00-57",
       "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.00.57.jpg",
       "sourceHash": "09900aa574ea3641ee8c890894edf58cafe28faaeffdc645b4f1e7142b313b53",
-      "configHash": "17bbd613a70e950a998e88dcbc7dc570d65c26ab7143254453121a48c471fa72",
+      "configHash": "900a38be2242bfd2f89bde405d14e124efd319a76bcc7d30a0811363d27275d6",
       "sourceBytes": 163744,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -175,14 +175,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:55.183Z"
+      "updatedAt": "2026-12-03T14:20:22.996Z"
     },
     "portfolio-summit-and-stone-image-3-01-02": {
       "id": "portfolio-summit-and-stone-image-3-01-02",
       "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.01.02.jpg",
       "sourceHash": "418c53344517260acd505745a2a6d4a1e4a57a24368793dc139443bad7f5c1c9",
-      "configHash": "2c3194ae20d6dafac63f7912c3281ca74bfa4bde748fb5c6516af6e7e421cde3",
+      "configHash": "e32c6a9ba09cc0c841516c79047e18c019ae4bcbd54d5c0304b82799bbf6175b",
       "sourceBytes": 176713,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -210,14 +210,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:55.271Z"
+      "updatedAt": "2026-12-03T14:20:23.095Z"
     },
     "portfolio-summit-and-stone-image-3-01-14": {
       "id": "portfolio-summit-and-stone-image-3-01-14",
       "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.01.14.jpg",
       "sourceHash": "422d3585594cea95ccf2b4aeef633530b80791012f09faf2c75fab4df19e63ee",
-      "configHash": "097b69a27ec7c6f75e25f16891800d6192a9dc11495643357f00c1ed6d25e3dd",
+      "configHash": "cfd6e96a89520c9afcf395c6a94e4ac480c81da297f4e17e4db4f65702dc1969",
       "sourceBytes": 100535,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -245,14 +245,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:55.346Z"
+      "updatedAt": "2026-12-03T14:20:23.176Z"
     },
     "portfolio-summit-and-stone-image-3-01-58": {
       "id": "portfolio-summit-and-stone-image-3-01-58",
       "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.01.58.jpg",
       "sourceHash": "2c3d2fd80688de11036c87855387e101a9cc74ea0970960a5bd41264b5f61cfe",
-      "configHash": "860587b1ac06ffaf1b6e2e65a05365942b1f04f495d2c626a00b72f01e7b3449",
+      "configHash": "abdac6d08e0285f740e280cd38622f568eb4b22b6d6feafa5326d5c2011f7238",
       "sourceBytes": 110783,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -280,14 +280,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:55.424Z"
+      "updatedAt": "2026-12-03T14:20:23.258Z"
     },
     "portfolio-summit-and-stone-image-3-02-07": {
       "id": "portfolio-summit-and-stone-image-3-02-07",
       "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.07.jpg",
       "sourceHash": "79bced5bb65f84114a2c2ace2070c8ccb1efdb7719afff34312712f86730f9e3",
-      "configHash": "0bf035c9d6ee59adeae6fcd1e63ae000e3c7b3c3591e36dc1ef884697d98c25b",
+      "configHash": "26a402dc27d7855bebe58ddecfc019e021d29829d06c663939436af27b30adc4",
       "sourceBytes": 190741,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -315,14 +315,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:55.514Z"
+      "updatedAt": "2026-12-03T14:20:23.350Z"
     },
     "portfolio-summit-and-stone-image-3-02-13": {
       "id": "portfolio-summit-and-stone-image-3-02-13",
       "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.13.jpg",
       "sourceHash": "b919ec7e351c9068c04d5affbaeb331551779d77a0e6e2a534447d5d0c7287b4",
-      "configHash": "901209ca302296dca3721220872ee31527bbb9bb4ddd5b3f6816f08574a54ea2",
+      "configHash": "1f9bf3b379051f3faa42ed1e4969436fac75eecf2d0d3f7e20fbb5858468728e",
       "sourceBytes": 252740,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -350,14 +350,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:55.615Z"
+      "updatedAt": "2026-12-03T14:20:23.457Z"
     },
     "portfolio-summit-and-stone-image-3-02-21": {
       "id": "portfolio-summit-and-stone-image-3-02-21",
       "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.21.jpg",
       "sourceHash": "dd3a877c9e7cf70e595559fbcb56c51ee47d9616d6dbd622688db43c6bd37c09",
-      "configHash": "c4df7d3bf133b12704930ab8d8d5f51fc582fd23f05b49d292b5178cefc53f00",
+      "configHash": "21a9e0e1d587ffe56ba44614c2bf3b1d79a3fb7c3bf7d2fd0562c31f71b244f8",
       "sourceBytes": 244912,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -385,14 +385,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:55.712Z"
+      "updatedAt": "2026-12-03T14:20:23.559Z"
     },
     "portfolio-summit-and-stone-image-3-02-27": {
       "id": "portfolio-summit-and-stone-image-3-02-27",
       "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.27.jpg",
       "sourceHash": "e32fbb43abd2386ab29e326f2923e9546a477802da7036dfde617c8905c8de47",
-      "configHash": "f0ff0201acce6cfe0736232b173020e5971892ce991ee69ea774cee1659f0eb2",
+      "configHash": "1d05b586efa23b03f264ab461041292921074924e5b98b3a66a1891c8b5f627f",
       "sourceBytes": 258472,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -420,14 +420,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:55.813Z"
+      "updatedAt": "2026-12-03T14:20:23.667Z"
     },
     "portfolio-summit-and-stone-image-3-02-34": {
       "id": "portfolio-summit-and-stone-image-3-02-34",
       "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.34.jpg",
       "sourceHash": "a79276f4e5c15aa1a251a7434582c33d047376cb981d02024efbeaa7b7580088",
-      "configHash": "83fd1f3c242109a00ef15d900dd3adf7f3e7ff49819b2b5b6bb5dcd232eeac8d",
+      "configHash": "f0683da2327af01a1d0f4b8d164aa8803486272983d8f6f499f65b2ce064f1f2",
       "sourceBytes": 175219,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -455,14 +455,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:55.900Z"
+      "updatedAt": "2026-12-03T14:20:23.756Z"
     },
     "portfolio-summit-and-stone-image-3-02-42": {
       "id": "portfolio-summit-and-stone-image-3-02-42",
       "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.42.jpg",
       "sourceHash": "07b018d40a002b431e149337f9724622840f547ae994bd59afb19fee57c423f4",
-      "configHash": "024f4e44a0be55737d5e465a87d0c94fb04d117511fc622cdbff3cb458578660",
+      "configHash": "a53bf57e3c2f29d47cebc0ffab78b013551926c4c5959415473c8f706d2aaec4",
       "sourceBytes": 224010,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -490,14 +490,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:55.997Z"
+      "updatedAt": "2026-12-03T14:20:23.854Z"
     },
     "portfolio-summit-and-stone-image-3-02-53": {
       "id": "portfolio-summit-and-stone-image-3-02-53",
       "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.53.jpg",
       "sourceHash": "1bc5a8122ab904127b61ae850fd75f8d6b1fe9cc1dce624ace853ee282185e05",
-      "configHash": "b5ea10a646e2cd2036e1143c6aa8ec48dc73430673b5b5c294a59cde5e1a4d91",
+      "configHash": "98a7433273c3f7fdf59c506d884cd1c2fd4de281147f5562087e488cb7367a3f",
       "sourceBytes": 170386,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -525,14 +525,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:56.083Z"
+      "updatedAt": "2026-12-03T14:20:23.948Z"
     },
     "portfolio-summit-and-stone-image-3-03-09": {
       "id": "portfolio-summit-and-stone-image-3-03-09",
       "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.03.09.jpg",
       "sourceHash": "0ef865f222a4bb55ae29b030d8a81d2e9a9dd95d8aa2f0b78a4a7d5d623f54fe",
-      "configHash": "c3a0be518376c7ce017c2bbdcb7e9fc4321c5bcd925e9a2c4030f24f4b124bb7",
+      "configHash": "d0841254d5994c2580c72deb9c0cde9c3185ce567d05e5f5de1c4719fbf0ba11",
       "sourceBytes": 258230,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -560,14 +560,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:56.182Z"
+      "updatedAt": "2026-12-03T14:20:24.067Z"
     },
     "portfolio-cgs-operations-hub-cgs-operations-project-management": {
       "id": "portfolio-cgs-operations-hub-cgs-operations-project-management",
       "strategy": "direct",
       "source": "public/images/portfolio/cgs-operations-hub/cgs-operations-project-management.webp",
       "sourceHash": "988750a57ad17c566af0b4d18330f70502af7d3d7b0c1afb1c9f3675faa77008",
-      "configHash": "a0774f15a7862638f47fbc0fd52a030f054f525b3759f46899f4db6a25732899",
+      "configHash": "bfa537eb4c80eb7f6c1da3e17a3aeba44e679c3f979f914defc8df0ccf096f7d",
       "sourceBytes": 51720,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
@@ -586,14 +586,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.754Z"
+      "updatedAt": "2026-12-03T14:20:24.069Z"
     },
     "portfolio-cgs-operations-hub-cgs-operations-subcontractor-payments": {
       "id": "portfolio-cgs-operations-hub-cgs-operations-subcontractor-payments",
       "strategy": "direct",
       "source": "public/images/portfolio/cgs-operations-hub/cgs-operations-subcontractor-payments.webp",
       "sourceHash": "0d79788a6082bf77c5f5ca37cb005a645e5d016cc08d70893ba0e5d71462e7f5",
-      "configHash": "29a562e1c8fbf06fe47921a359130a5d13afd6763b982226ac9298507a539436",
+      "configHash": "19bb6e6f1fb2fb11541721a6d22a9b38276a69288b39cab2092bde335551f011",
       "sourceBytes": 28372,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
@@ -612,14 +612,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.754Z"
+      "updatedAt": "2026-12-03T14:20:24.071Z"
     },
     "portfolio-cgs-operations-hub-cgs-operations-purchase-orders": {
       "id": "portfolio-cgs-operations-hub-cgs-operations-purchase-orders",
       "strategy": "direct",
       "source": "public/images/portfolio/cgs-operations-hub/cgs-operations-purchase-orders.webp",
       "sourceHash": "8336124431c06cfdc82760f962b4ba03d94aab7d6002f0ebd5b3c960313c6609",
-      "configHash": "086a9d4caea070d7b312ed840de07eb3106dd6e657e54ea34c22076f24eaeb74",
+      "configHash": "bfab232ae2a394adeea3a5c27831c8a02f90230a03f1628e059f08728d8ffd9b",
       "sourceBytes": 53658,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
@@ -638,14 +638,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.755Z"
+      "updatedAt": "2026-12-03T14:20:24.073Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-46-27": {
       "id": "portfolio-cotinga-hotel-spa-image-2-46-27",
       "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.46.27.jpg",
       "sourceHash": "5fc8cff9cdddaad179a87b59f7037890bc24a8ef17739e3311eb2ec38a56f1c6",
-      "configHash": "b48a8752de0860778586c6b6fcaff7d46643e9ed51dabbe0df79230c1ddfc7cb",
+      "configHash": "72e6e0ced6d0ad0a9e64e0a5780fc6af3938fd1d268b3c4407808118818ade03",
       "sourceBytes": 314160,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -673,14 +673,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.874Z"
+      "updatedAt": "2026-12-03T14:20:24.208Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-46-36": {
       "id": "portfolio-cotinga-hotel-spa-image-2-46-36",
       "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.46.36.jpg",
       "sourceHash": "dedb3c6ad4bd3c8150ba97a93d4269d7aa564abdf74ee45f12f1272a07cc3411",
-      "configHash": "d36ae44b7de8bd4aafaf011d8914369caff399b5adb8236ddd6739b22dcf3551",
+      "configHash": "387b44ed8cefa41fb06ec4dbf5fb43ddb79f0101401f3b9c6f1fb537e15062de",
       "sourceBytes": 197382,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -708,14 +708,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:56.279Z"
+      "updatedAt": "2026-12-03T14:20:24.303Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-46-46": {
       "id": "portfolio-cotinga-hotel-spa-image-2-46-46",
       "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.46.46.jpg",
       "sourceHash": "132328f7f2236cf5e1b46a39e5dd9a2994c77be245be73a21ca07f4d7dd38af6",
-      "configHash": "3953dcb71531d8d22490a6bc0f5042a96df5d12049312920aca8107ff2b93588",
+      "configHash": "9c271261dab05e36f3f59be5e363efc5831bc10f25bfda359cc2d2e48be47bb7",
       "sourceBytes": 247297,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -743,14 +743,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:56.382Z"
+      "updatedAt": "2026-12-03T14:20:24.412Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-46-53": {
       "id": "portfolio-cotinga-hotel-spa-image-2-46-53",
       "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.46.53.jpg",
       "sourceHash": "dbef656997647e726ad48c80c14efc906ec77decd72e80a36edc5151cfec7a66",
-      "configHash": "db6621df31f77f19f13724ebcb263300f1ca8d741f63ec80c8b8363f72d19c7b",
+      "configHash": "1ba1ecd698a45ea9a9af26435ac105892df51b5d92aa111de3c393eb7cbafbd3",
       "sourceBytes": 199188,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -778,14 +778,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:56.473Z"
+      "updatedAt": "2026-12-03T14:20:24.508Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-47-05": {
       "id": "portfolio-cotinga-hotel-spa-image-2-47-05",
       "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.47.05.jpg",
       "sourceHash": "c4ebcf8d965df2ee675a0c02bb5ee784ecce0364261a69cb7044209a1ddc991f",
-      "configHash": "953921356b1a4397f28b217920dc137c835cfeeaec909cc0572048277f0c7ef5",
+      "configHash": "d06f245e33b27360bebd23144c12bd967406061bae20865de13390058718dbb0",
       "sourceBytes": 191776,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -813,14 +813,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:56.574Z"
+      "updatedAt": "2026-12-03T14:20:24.620Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-47-11": {
       "id": "portfolio-cotinga-hotel-spa-image-2-47-11",
       "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.47.11.jpg",
       "sourceHash": "4549aa37a2082991c8ff8e8a4fc39b415446764c2077e9e834873931bd48afb4",
-      "configHash": "74bb72b0bf21424557699caf2a4a08a560db78c82bc819ace7507160b20d6486",
+      "configHash": "0856e4411ce108d766444f76333f0ce00c6dad59c4c54b2b00008171c91031ad",
       "sourceBytes": 327396,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -848,14 +848,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.993Z"
+      "updatedAt": "2026-12-03T14:20:24.744Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-47-20": {
       "id": "portfolio-cotinga-hotel-spa-image-2-47-20",
       "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.47.20.jpg",
       "sourceHash": "bb5588ccd02a8e6865eea3cb2b417f3d28f14dad4dd2ef5c65c80945bea7bebc",
-      "configHash": "d08cffefc2a1fdf2abe597a0b44eca30313ee13821864fcd79899e14e536e497",
+      "configHash": "835642209302e3c7e4e86a795d6112e0d1ce7dafcd18dc0ee190acffa938f23b",
       "sourceBytes": 139508,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -883,14 +883,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:56.658Z"
+      "updatedAt": "2026-12-03T14:20:24.828Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-47-35": {
       "id": "portfolio-cotinga-hotel-spa-image-2-47-35",
       "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.47.35.jpg",
       "sourceHash": "5ff9f5ac1fb94476fd8963532979dc3de50756dc5ac79b10829098d5444f5f5a",
-      "configHash": "1bb5ef97f6f28945f209711df286dce6c6e1478ecb8258c4a6ff851e7c9f8237",
+      "configHash": "fb3e85770755309747522f413cf660517aa3a957f81b67741094c15e58b7c0f3",
       "sourceBytes": 225251,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -918,14 +918,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:56.761Z"
+      "updatedAt": "2026-12-03T14:20:24.941Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-47-43": {
       "id": "portfolio-cotinga-hotel-spa-image-2-47-43",
       "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.47.43.jpg",
       "sourceHash": "62d9d650c5e675bf83ffb8edf382045b25253f970cc6f5cb295246309ab929e9",
-      "configHash": "b52d8eda599a5a388a3d1a1ce8cc4c48971290dd96f46d8f9935eec1a6ead7bc",
+      "configHash": "5a538e09515f3a8b88adc187f0517b1e9ef9ab357d097c5f55a9c638d3e61f65",
       "sourceBytes": 283243,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -953,14 +953,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:56.878Z"
+      "updatedAt": "2026-12-03T14:20:25.070Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-47-54": {
       "id": "portfolio-cotinga-hotel-spa-image-2-47-54",
       "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.47.54.jpg",
       "sourceHash": "4203eff465c170545b3d3882fd852c1e2e9bd2d988b53c214d62a877e2025032",
-      "configHash": "bd42c7c394a9dbdcc98720fec7429d709bc8fb64db284fd0054a6c4e3daef391",
+      "configHash": "c276dc76e2cd24915d81820e361da659f1c5763f2b80acea2b78004086830d93",
       "sourceBytes": 292974,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -988,14 +988,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.104Z"
+      "updatedAt": "2026-12-03T14:20:25.192Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-50-52": {
       "id": "portfolio-cotinga-hotel-spa-image-2-50-52",
       "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.50.52.jpg",
       "sourceHash": "35400489f0405cf376b5a3a499c32d936e396b2e5a4e4e840cfa4aeedc6bed5f",
-      "configHash": "435bc6838fa807dc1fa36a2f65356de6d1c8c34c969064e670707a2bf0ccea1f",
+      "configHash": "3c6abbb14a369c4cda001ca4c6fdb43c4d25c38292544a65d3b499a3962ca962",
       "sourceBytes": 253958,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1023,14 +1023,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:56.984Z"
+      "updatedAt": "2026-12-03T14:20:25.308Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-50-59": {
       "id": "portfolio-cotinga-hotel-spa-image-2-50-59",
       "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.50.59.jpg",
       "sourceHash": "e7077dbdddc8162a0c2bad8a036f76fceb22ab1604df69cb4f1aaa5414eee18e",
-      "configHash": "c821af498a073491f45ee5a022cc86d27705645ae96976ca50fcb3c5ada9aada",
+      "configHash": "62a85a0d6a60a562d769bd7b397813bdf60d37bc9a7f1b7782dc96f9122d6089",
       "sourceBytes": 208188,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1058,14 +1058,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:57.077Z"
+      "updatedAt": "2026-12-03T14:20:25.406Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-51-07": {
       "id": "portfolio-cotinga-hotel-spa-image-2-51-07",
       "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.51.07.jpg",
       "sourceHash": "b1fd244256326b0c6107822ea8918b1e0bd675f38a49836f76fcc9e9834ece4c",
-      "configHash": "57e975a71934b86733393ee25daf2a67e84cdfc81e34fb43e47b1d98f600dd57",
+      "configHash": "62bb35fbdd32bcdebd2983e932cd73a581420d3d66d5f0507702fc575fdf6087",
       "sourceBytes": 204217,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1093,14 +1093,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:57.168Z"
+      "updatedAt": "2026-12-03T14:20:25.501Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-51-16": {
       "id": "portfolio-cotinga-hotel-spa-image-2-51-16",
       "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.51.16.jpg",
       "sourceHash": "9d0d43cf6371bc3f5c1a41854570beae8a0502f48512cb944e1374c1644708a5",
-      "configHash": "396d7c9a616f8911e31162feb67efa172ba4ca66a5e0fe09872d5ce72c2a688b",
+      "configHash": "9bb678144728fe6a3a013a23b4142b436aa8655ca0c6520820e907f85622e762",
       "sourceBytes": 224642,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1128,14 +1128,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:57.263Z"
+      "updatedAt": "2026-12-03T14:20:25.606Z"
     },
     "portfolio-perritos-gourmet-image-3-19-52": {
       "id": "portfolio-perritos-gourmet-image-3-19-52",
       "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.19.52.jpg",
       "sourceHash": "9c2cd6144c89bb832e215d6dcfb201504a15c85aebc4a2c6c6d04d80e29f57fa",
-      "configHash": "b7295460d91f98ad92e275593e04b2dcda781ffc1924c3394d70eb2064b0b1b2",
+      "configHash": "4b37ae094c66a05610b83deb4091cb83537d88cf7359e2c6ef9a0dfb11b09979",
       "sourceBytes": 225535,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1163,14 +1163,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:57.361Z"
+      "updatedAt": "2026-12-03T14:20:25.709Z"
     },
     "portfolio-perritos-gourmet-image-3-19-59": {
       "id": "portfolio-perritos-gourmet-image-3-19-59",
       "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.19.59.jpg",
       "sourceHash": "19d4f64d4f4b79ad8e26c48747f1dae307ab542775a3ebdf0a5fe76b823f411a",
-      "configHash": "661ed976984056e9e9df680ec038f729ff9687017409dc045e0977d7416bf14b",
+      "configHash": "61ad50b9e9f55c92df453d05341d0c94686ff31e0284ccdb464d259ff4d6c626",
       "sourceBytes": 221970,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1198,14 +1198,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:57.459Z"
+      "updatedAt": "2026-12-03T14:20:25.811Z"
     },
     "portfolio-perritos-gourmet-image-3-20-10": {
       "id": "portfolio-perritos-gourmet-image-3-20-10",
       "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.20.10.jpg",
       "sourceHash": "284005e52ae11ceef988887c7c0ac0452d3879ba3bb644ed67ff248e7bb60baf",
-      "configHash": "df0df065932fa434eff679139380c482b4945f04d917ea557c9dcf5ab955da93",
+      "configHash": "253290a2bcebb951fcf16eb5e1cfaa224c49b18c3bf374ccd23f15f63e34e3e0",
       "sourceBytes": 149700,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1233,14 +1233,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:57.547Z"
+      "updatedAt": "2026-12-03T14:20:25.901Z"
     },
     "portfolio-perritos-gourmet-image-3-20-28": {
       "id": "portfolio-perritos-gourmet-image-3-20-28",
       "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.20.28.jpg",
       "sourceHash": "0d75935e3190e4569fb3d38245a66d6dd46b52aca4e47a3ed43192ecb3cc6f60",
-      "configHash": "ae28925d78932f365e5033fed43c2fa404813222694b5dfd7f5c5e152e8e1fef",
+      "configHash": "ee24e2acc168a365a2628beb679fc92694494dbf1c885361e6a0d34bd00375ed",
       "sourceBytes": 162846,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1268,14 +1268,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:57.639Z"
+      "updatedAt": "2026-12-03T14:20:25.993Z"
     },
     "portfolio-perritos-gourmet-image-3-20-41": {
       "id": "portfolio-perritos-gourmet-image-3-20-41",
       "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.20.41.jpg",
       "sourceHash": "a652698afc8037b80d42c4420f1072dd977cf2099b1dfeee4ee78b68ddeea1c0",
-      "configHash": "be630beb42381e8e796c29f03a3ea0da80730149993ecff067bc4ab1359ac700",
+      "configHash": "b60bea6d1206f3d2a887b4de6c5d61d6e3565d015e16aa9e7fd82652ab4a850d",
       "sourceBytes": 154394,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1303,14 +1303,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:57.730Z"
+      "updatedAt": "2026-12-03T14:20:26.080Z"
     },
     "portfolio-perritos-gourmet-image-3-20-56": {
       "id": "portfolio-perritos-gourmet-image-3-20-56",
       "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.20.56.jpg",
       "sourceHash": "755099a4febf3e810fa9fcbb15f28ed33d0de10e96ffe587bc3dda18991d49a6",
-      "configHash": "d62386458a377cd2e545116192efa3de684d1e9e021e3ca11f8e5a47bec5ad3a",
+      "configHash": "a392fcb7a5d4c4dc2904716b459cc1f716a17731c828e0172d81b66e7585e2a2",
       "sourceBytes": 179699,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1338,14 +1338,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:57.819Z"
+      "updatedAt": "2026-12-03T14:20:26.173Z"
     },
     "portfolio-perritos-gourmet-image-3-21-11": {
       "id": "portfolio-perritos-gourmet-image-3-21-11",
       "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.21.11.jpg",
       "sourceHash": "7e979670f2d0123f93d3f263fdd580512300f11ce45f0c5ab17c30edccc947ee",
-      "configHash": "48f94bc71133d842a487c7a6df74f87b30125b2c14cba4b72a406f8beb320b4b",
+      "configHash": "8a09cdcbf750d95a01848920de87a7a199423d11efba1a86be1c4b373192963b",
       "sourceBytes": 170759,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1373,14 +1373,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:57.903Z"
+      "updatedAt": "2026-12-03T14:20:26.263Z"
     },
     "portfolio-perritos-gourmet-image-3-21-16": {
       "id": "portfolio-perritos-gourmet-image-3-21-16",
       "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.21.16.jpg",
       "sourceHash": "7f8e4a1127087835bf747b5eea6ead11a70e59b70184d519dbf4f2dc2eb596f0",
-      "configHash": "91277895a7203a90385604e9a4c49420beae4f106b9fbd472807a86aeb1311cb",
+      "configHash": "944e3a1ef4ea3a0dab0df76e1dcd7450f1306bd3e0ba08781763b5a2ecbf0e73",
       "sourceBytes": 168788,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1408,14 +1408,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:57.989Z"
+      "updatedAt": "2026-12-03T14:20:26.352Z"
     },
     "portfolio-dixie-remodeling-image-1-56-26": {
       "id": "portfolio-dixie-remodeling-image-1-56-26",
       "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.56.26.jpg",
       "sourceHash": "d2758502978307c9cd3bbb044bffb112d4da8d142f8916941493c753cca765a4",
-      "configHash": "ba462643e1c3132143b1981ca2beb6c95dcb29f579ecb69b73ff7840035165fb",
+      "configHash": "cd644d279308c4b5e70caeb25e1d8d4647d57583b8743bdff4d90b6f41f46236",
       "sourceBytes": 345934,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1443,14 +1443,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.242Z"
+      "updatedAt": "2026-12-03T14:20:26.487Z"
     },
     "portfolio-dixie-remodeling-image-1-56-41": {
       "id": "portfolio-dixie-remodeling-image-1-56-41",
       "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.56.41.jpg",
       "sourceHash": "2e2bee657baf95d09a0ff054730fe4f4209c99551ddb7db3dc9fc64f7cf357f6",
-      "configHash": "2475df094eccd9b6ad98bf216920ada588f7b47b2abdb7bbd76ab9df83462784",
+      "configHash": "4f828470ff3eb8fda7e2cbd180b8ff0299fb2cbc1c1cc56677cb01d4aae387a6",
       "sourceBytes": 232659,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1478,14 +1478,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:58.094Z"
+      "updatedAt": "2026-12-03T14:20:26.592Z"
     },
     "portfolio-dixie-remodeling-image-1-56-48": {
       "id": "portfolio-dixie-remodeling-image-1-56-48",
       "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.56.48.jpg",
       "sourceHash": "fedb4a4f45882d5826ad6ec129deb75483f31edc29cc6956f82420fd3a2e88a4",
-      "configHash": "fd74a6b20526e236fb5273944a6f540fe210a06462b0e45654a1affea51a1fb9",
+      "configHash": "ab57d9ae91e0237be4c272ffc4e3c16ffa8cd4bd73a25de219e72f14bff0d693",
       "sourceBytes": 251350,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1513,14 +1513,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:58.199Z"
+      "updatedAt": "2026-12-03T14:20:26.700Z"
     },
     "portfolio-dixie-remodeling-image-1-57-05": {
       "id": "portfolio-dixie-remodeling-image-1-57-05",
       "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.05.jpg",
       "sourceHash": "a6f81d5b17dbfeeafcfd0737c8c8835ad1f115c3b73061b581d35d77759f9af5",
-      "configHash": "42da952b57031a4535eeab3623144380d5e4d80893d30b0f5352e2ca615cf4c8",
+      "configHash": "9716ae0eceeb1e45c5147518b9f1f35ac08d4ace471bfcf52729f4e5ee3d6d7a",
       "sourceBytes": 138018,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1548,14 +1548,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:58.285Z"
+      "updatedAt": "2026-12-03T14:20:26.789Z"
     },
     "portfolio-dixie-remodeling-image-1-57-15": {
       "id": "portfolio-dixie-remodeling-image-1-57-15",
       "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.15.jpg",
       "sourceHash": "30501809ec3d7572f84b3e27149a7e3c9125073ca8c5b034a9b8d0718b89e884",
-      "configHash": "5f67f52c6d7bd60c7a0942bd9c486bf613238ff8ac5c68e7d803f3f6632ed583",
+      "configHash": "0c1888279a174648a1d3e5d662b9bac4745d5a8969303da27f3223e7686641df",
       "sourceBytes": 139454,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1583,14 +1583,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:58.369Z"
+      "updatedAt": "2026-12-03T14:20:26.875Z"
     },
     "portfolio-dixie-remodeling-image-1-57-22": {
       "id": "portfolio-dixie-remodeling-image-1-57-22",
       "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.22.jpg",
       "sourceHash": "2e173c75e1014897fd7c112cfe3ecc54c1153b38f2ef172773a1a8e1655249ad",
-      "configHash": "c7bd3b5fedd89937db17cc5f9011c8bce2ecc6dc1b3b8c44c8156a95932e5dd9",
+      "configHash": "7cc7b033e240b607832e7762d8141c9aaee881ddfcbfa9d5be008a53bd3a3553",
       "sourceBytes": 236252,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1618,14 +1618,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:58.468Z"
+      "updatedAt": "2026-12-03T14:20:26.980Z"
     },
     "portfolio-dixie-remodeling-image-1-57-30": {
       "id": "portfolio-dixie-remodeling-image-1-57-30",
       "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.30.jpg",
       "sourceHash": "65078d1848550b563012a054e32f65611c302ec9cd4679de5a90454a7a34b1d1",
-      "configHash": "80c51d06c1cf7d7a9c737e367cb721056fbd50e3e9eb605ed40471a238fdbedb",
+      "configHash": "4295dec5a439789915bea55ce5943afb788aeddce97921a03a841d2f8e9d1b8b",
       "sourceBytes": 162077,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1653,14 +1653,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:58.557Z"
+      "updatedAt": "2026-12-03T14:20:27.069Z"
     },
     "portfolio-dixie-remodeling-image-1-57-37": {
       "id": "portfolio-dixie-remodeling-image-1-57-37",
       "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.37.jpg",
       "sourceHash": "a848a3bb42ca4ec0a371f8089b8fec47aadaf0be499b4f6851f93270add936a3",
-      "configHash": "932c90fcc2d0c0be1da2fac08b73dc3ccd39d1a7291344e8e6c63b24021e673b",
+      "configHash": "4e5a6cc41ca21a736a6d6f061f321ff98837359f1f9bf1e004bc0c986db3fdf5",
       "sourceBytes": 165894,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1688,14 +1688,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:58.649Z"
+      "updatedAt": "2026-12-03T14:20:27.166Z"
     },
     "portfolio-dixie-remodeling-image-1-57-46": {
       "id": "portfolio-dixie-remodeling-image-1-57-46",
       "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.46.jpg",
       "sourceHash": "16bb78b532cf362609bf3f35c52c13f3d71c1295c62ef99ed632105348a6c63d",
-      "configHash": "9f3bc0f7da7d2e68cd27cad642bdeb9cdc6b374195847573e9ab7c16dd160454",
+      "configHash": "037c65f52bcc89df1bedc026a2c76b37cbaec642f3dbc806143467e07085e078",
       "sourceBytes": 309197,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1723,14 +1723,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.366Z"
+      "updatedAt": "2026-12-03T14:20:27.287Z"
     },
     "portfolio-dixie-remodeling-image-1-57-59": {
       "id": "portfolio-dixie-remodeling-image-1-57-59",
       "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.59.jpg",
       "sourceHash": "4fd7f1037aac960c5819a908a7d03bf1d8f58fb9844d4840d2ce3664c78a9648",
-      "configHash": "6a8d5642d11bacc0c7cd11a1a1e8a851528b6c2930eac2f6accd38fa8ac11bbd",
+      "configHash": "a1d6a959bded95bfbf41d851e7338daf661e96133d8ff024086dafe1be85076a",
       "sourceBytes": 137233,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1758,14 +1758,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:58.732Z"
+      "updatedAt": "2026-12-03T14:20:27.371Z"
     },
     "portfolio-la-gallinita-image-3-44-04": {
       "id": "portfolio-la-gallinita-image-3-44-04",
       "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.04.jpg",
       "sourceHash": "a2bcce8bd93d2f3166e6dc4de10ca8f25a01d35b02cb5d33c9b803edba5307a5",
-      "configHash": "e5935b1e167338974da25660dc8b00f1fe317441948e9c61b6c5aa3a14b2217a",
+      "configHash": "b917af06f9eefd4cdefb3e5bf778fbc7c68cf35c206d322428f572b583f53f97",
       "sourceBytes": 233920,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1793,14 +1793,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:58.829Z"
+      "updatedAt": "2026-12-03T14:20:27.472Z"
     },
     "portfolio-la-gallinita-image-3-44-11": {
       "id": "portfolio-la-gallinita-image-3-44-11",
       "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.11.jpg",
       "sourceHash": "4aa2c46337a8b3d1cdceed081ee56588d6aed089675611c456f3d5e12c17e058",
-      "configHash": "4a3e16aa1f1923de7391b34a6f805cc41a0464f2fbd1e5a9e733f2341f010197",
+      "configHash": "d7ed4af4c468b2d5eb3cc22c05400da0758950723befd050625d655a0753dac0",
       "sourceBytes": 278438,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1828,14 +1828,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:58.934Z"
+      "updatedAt": "2026-12-03T14:20:27.585Z"
     },
     "portfolio-la-gallinita-image-3-44-18": {
       "id": "portfolio-la-gallinita-image-3-44-18",
       "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.18.jpg",
       "sourceHash": "7887ea83d0f40825c036a921e2790c988b8981cc04a6c772a34da503aa6792e0",
-      "configHash": "4cfb39050c60f75c42d5125e5f2be326bd1bf0db04b0da840ae27af3f52d910e",
+      "configHash": "73bfb7dc8f7415a92fbf2dc70d2e797c39a5c2fba681a6f513c08cb43889dd30",
       "sourceBytes": 199631,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1863,14 +1863,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:59.023Z"
+      "updatedAt": "2026-12-03T14:20:27.763Z"
     },
     "portfolio-la-gallinita-image-3-44-54": {
       "id": "portfolio-la-gallinita-image-3-44-54",
       "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.54.jpg",
       "sourceHash": "4cfa8c14bd068c6912673413fb03229815a8d788f10a22ee79ef6b45dbfebc89",
-      "configHash": "a5abc5a307bd0a288a5adf92ef51710e56f6e786cf6fba5233950167fbfe34d3",
+      "configHash": "c51063cef6ab689475fe5f906185e3b66a2c93c47bfd46385a7754879b5c624a",
       "sourceBytes": 152224,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1898,14 +1898,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:59.107Z"
+      "updatedAt": "2026-12-03T14:20:27.850Z"
     },
     "portfolio-la-gallinita-image-3-44-40": {
       "id": "portfolio-la-gallinita-image-3-44-40",
       "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.40.jpg",
       "sourceHash": "cfeaafd7ff93275d5785df33e2b77e5c1657f5c1abc74156ebd93131b332726a",
-      "configHash": "81f4b8b7c2a156e160cc344af539230dc27b9ebfcf20b6bf874683634d2e90b9",
+      "configHash": "f2a794575c4d0cef2f97c86c76913037244cbd74fefd18db32f7426e30ab173c",
       "sourceBytes": 195364,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1933,14 +1933,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:59.197Z"
+      "updatedAt": "2026-12-03T14:20:27.942Z"
     },
     "portfolio-la-gallinita-image-3-44-47": {
       "id": "portfolio-la-gallinita-image-3-44-47",
       "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.47.jpg",
       "sourceHash": "788f3b1f3e363da53cd5f05093ac22130a6324a55cf85a5afb60baac0bf9457d",
-      "configHash": "dbdff60f14d8c7d7dd641484026d4ae1b3fe59b2085262133890d8d328d0dcce",
+      "configHash": "b47861014f5cc690ca88980fd2f860b8b7222c700883ae7d232080116488e17c",
       "sourceBytes": 274000,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -1968,14 +1968,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:59.302Z"
+      "updatedAt": "2026-12-03T14:20:28.049Z"
     },
     "portfolio-la-gallinita-image-3-45-16": {
       "id": "portfolio-la-gallinita-image-3-45-16",
       "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.16.jpg",
       "sourceHash": "c552405e210ade29ca9465b358dbea38eafe7b00bf8d36d0a556d544e3aed3ea",
-      "configHash": "0382cbe1ae2694e720fcba1faea026162c5ce2fabd4eb259b4373e2f7d506bbc",
+      "configHash": "a366d9cc1c1043da55fa8c9aef3896e3e34e71d134c11c6213317e4ab6cd8405",
       "sourceBytes": 120754,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -2003,14 +2003,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:59.382Z"
+      "updatedAt": "2026-12-03T14:20:28.130Z"
     },
     "portfolio-la-gallinita-image-3-45-22": {
       "id": "portfolio-la-gallinita-image-3-45-22",
       "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.22.jpg",
       "sourceHash": "e2844a05fd8444c715f9b74808ea373c483d90f72a2b72972272a3b368a9d128",
-      "configHash": "b727693b2c4cf5d6e5b3c79b82f60d08d2950fbbf72e23e71208794f648c9bb6",
+      "configHash": "714538b3242eeeae915f0f8225ec558b5a00ad8ee228b1f1588fe07d685bc008",
       "sourceBytes": 169172,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -2038,14 +2038,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:59.469Z"
+      "updatedAt": "2026-12-03T14:20:28.218Z"
     },
     "portfolio-la-gallinita-image-3-45-31": {
       "id": "portfolio-la-gallinita-image-3-45-31",
       "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.31.jpg",
       "sourceHash": "637cefbfa1254a4807e22fa078c5f188edbed615c93897430aab97f915307db5",
-      "configHash": "73b9a8c096b9af15f7d997f7b4df5b0da515f9df7d5b06cea34d582093faa5af",
+      "configHash": "3b52be847e47383398c7c671cdb59c9f8b20df1efeac8bb83c9110fa05f4b88c",
       "sourceBytes": 157662,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -2073,14 +2073,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:59.554Z"
+      "updatedAt": "2026-12-03T14:20:28.308Z"
     },
     "portfolio-la-gallinita-image-3-45-39": {
       "id": "portfolio-la-gallinita-image-3-45-39",
       "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.39.jpg",
       "sourceHash": "a4f04a7a4cda8dd1ff491900d12aa93af7c9ecf9e3e0db693617b42d63a16b1c",
-      "configHash": "94dfbed2d13a35886c5a51bf020174dd8f06be5032569ceec1b3f89a0ba27b47",
+      "configHash": "e3a4519f83233936a3650e5f27c65b2b38be2103e0ef9a43d6122ea7e8ac75c8",
       "sourceBytes": 189569,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -2108,14 +2108,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:59.643Z"
+      "updatedAt": "2026-12-03T14:20:28.400Z"
     },
     "portfolio-la-gallinita-image-3-45-46": {
       "id": "portfolio-la-gallinita-image-3-45-46",
       "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.46.jpg",
       "sourceHash": "9c86ffff76c215745a416b17cbc5e4f212e1fa2286172b535a4b66958ae27f86",
-      "configHash": "139bafb5fc46c4c31855033eae1b5d7f2df0c34d48d0c3a82d9b8563f4961176",
+      "configHash": "b3718cd0afe32ede7a0c845f5b5faaba9c63241b6dfea043356e19628f249db5",
       "sourceBytes": 159085,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -2143,14 +2143,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:59.731Z"
+      "updatedAt": "2026-12-03T14:20:28.488Z"
     },
     "portfolio-la-gallinita-image-3-45-57": {
       "id": "portfolio-la-gallinita-image-3-45-57",
       "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.57.jpg",
       "sourceHash": "719bc3bdbf78b94020e5705fd311e33644d4feaeb4eb0143765851a5d756536a",
-      "configHash": "d1609a7324e08495f8c6f7cfb20527c58dc0555c43dda7cbc7597bc015a450b5",
+      "configHash": "ca6f8f4474128dcd1be4319b3f7f62dd0306faa3821195630de4fcfbf0bac2de",
       "sourceBytes": 189796,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
@@ -2178,14 +2178,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:59.822Z"
+      "updatedAt": "2026-12-03T14:20:28.578Z"
     },
     "portfolio-montana-inmobiliaria-image-1-07-40": {
       "id": "portfolio-montana-inmobiliaria-image-1-07-40",
       "strategy": "generate",
       "source": "public/images/portfolio/montana-inmobiliaria/image-1.07.40.png",
       "sourceHash": "f82f2be228d71da31bab42b7bc99bc6d3bf1d40a7383a7ccce8e72be70398bef",
-      "configHash": "ce4b315c4cdd6d97248e98703639ccc20473e5e3c5c73c9e1a6c2caf9213c254",
+      "configHash": "003e99cc282dcc6a477a62b776ca01beadb49ff66f0584edcdcb81df3069b075",
       "sourceBytes": 562810,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 518,
@@ -2213,14 +2213,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:22.441Z"
+      "updatedAt": "2026-12-03T14:20:28.678Z"
     },
     "portfolio-montana-inmobiliaria-image-1-07-55": {
       "id": "portfolio-montana-inmobiliaria-image-1-07-55",
       "strategy": "generate",
       "source": "public/images/portfolio/montana-inmobiliaria/image-1.07.55.png",
       "sourceHash": "ee9099e851ba86d9775860be2356a1acc5a0968fbf80288ed19171ecf9f819a4",
-      "configHash": "161496b6ea8bc29289071ed84313906ed0de43f343e5e5d165901cb81f77422a",
+      "configHash": "d263eb640b6531666ae52729ea56841f41d68547d591af822b57f87672363710",
       "sourceBytes": 415804,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 518,
@@ -2248,14 +2248,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:22.533Z"
+      "updatedAt": "2026-12-03T14:20:28.773Z"
     },
     "portfolio-montana-inmobiliaria-image-1-08-03": {
       "id": "portfolio-montana-inmobiliaria-image-1-08-03",
       "strategy": "generate",
       "source": "public/images/portfolio/montana-inmobiliaria/image-1.08.03.png",
       "sourceHash": "922daa85442e516342ab834f80ba9b655e346919035dfa4ac64b3106d2296cbb",
-      "configHash": "506363a8db547462df7fcb2b83e791e86ae0dab746447182862de413623687ae",
+      "configHash": "d0b9c90e2d3df454e6e78d63d5a6102ca040fb5f88e559f9f739f36ce025d78b",
       "sourceBytes": 622845,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 518,
@@ -2283,14 +2283,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:22.634Z"
+      "updatedAt": "2026-12-03T14:20:28.880Z"
     },
     "portfolio-montana-inmobiliaria-image-1-08-10": {
       "id": "portfolio-montana-inmobiliaria-image-1-08-10",
       "strategy": "generate",
       "source": "public/images/portfolio/montana-inmobiliaria/image-1.08.10.png",
       "sourceHash": "648586cb224a69128a42dadcf1bff72cc236c5508f105c8a6055d259bb923ed7",
-      "configHash": "42ae624b3ef6a838f192566a20dbc9505d72b111fc6778524f6b6b154119792a",
+      "configHash": "de376e11b0db22b473bdedcd256a68c39bc353dd7203b2ff5c4ad5a970613e50",
       "sourceBytes": 115671,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 518,
@@ -2318,14 +2318,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:22.702Z"
+      "updatedAt": "2026-12-03T14:20:28.950Z"
     },
     "portfolio-montana-inmobiliaria-image-1-08-17": {
       "id": "portfolio-montana-inmobiliaria-image-1-08-17",
       "strategy": "generate",
       "source": "public/images/portfolio/montana-inmobiliaria/image-1.08.17.png",
       "sourceHash": "cc68acd593e5d361641cb1579d12860711b0eadaaa5d2a759d72a51b08f56319",
-      "configHash": "221011e3788e85a0df5da60b79bbf150f6aa76e3867ebb21807790c4a1b5dfa0",
+      "configHash": "cdf7ea5c6f48fb80cbfe705849d8cf878ee879d4455e5b51f96fbaf08a985f0b",
       "sourceBytes": 505120,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 518,
@@ -2353,14 +2353,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:22.791Z"
+      "updatedAt": "2026-12-03T14:20:29.041Z"
     },
     "portfolio-montana-inmobiliaria-image-1-08-30": {
       "id": "portfolio-montana-inmobiliaria-image-1-08-30",
       "strategy": "generate",
       "source": "public/images/portfolio/montana-inmobiliaria/image-1.08.30.png",
       "sourceHash": "cc849c25f51eea0d2a2e1dff24b295aded1679cbbfb12c0bb9e9920dc7f4bdc4",
-      "configHash": "4ac70842c52b97fa605119765c148d057e5ab0bb9ab94ff69175711b188d6952",
+      "configHash": "42f5075fb1ae2bf2c467c0f14dfe9b1556c118406da548f8019e3c10bdd50efd",
       "sourceBytes": 112023,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 518,
@@ -2388,14 +2388,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:22.860Z"
+      "updatedAt": "2026-12-03T14:20:29.110Z"
     },
     "portfolio-montana-inmobiliaria-image-1-08-58": {
       "id": "portfolio-montana-inmobiliaria-image-1-08-58",
       "strategy": "generate",
       "source": "public/images/portfolio/montana-inmobiliaria/image-1.08.58.png",
       "sourceHash": "ae271d10c4f01742a25d3967873b352510a36834c360008666bc83728b328f49",
-      "configHash": "67119d64d56958e18335258804d3ce70c57ed64bdaa745f166bd2e0b61b9becd",
+      "configHash": "d52fcf89d178d2f96c30dccfc19aae992f2b5454e841cf514724f83bdb931db9",
       "sourceBytes": 371934,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 518,
@@ -2423,14 +2423,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:22.949Z"
+      "updatedAt": "2026-12-03T14:20:29.203Z"
     },
     "portfolio-montana-inmobiliaria-image-1-09-05": {
       "id": "portfolio-montana-inmobiliaria-image-1-09-05",
       "strategy": "generate",
       "source": "public/images/portfolio/montana-inmobiliaria/image-1.09.05.png",
       "sourceHash": "2584620178744fee86f8dc4f614c6f82d4da16b706bb30da638548706bb1462e",
-      "configHash": "757c87fdc31bedb5c8e977b2d0910046529654cc4a6dc9b697726e2b6b01778e",
+      "configHash": "dc885acae121067b66bcf2bd15d7dfec2414b0f51512dc8b696328d65816e6f0",
       "sourceBytes": 98274,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 518,
@@ -2458,14 +2458,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:23.018Z"
+      "updatedAt": "2026-12-03T14:20:29.273Z"
     },
     "portfolio-odontologia-miguel-maya-image-1-17-44": {
       "id": "portfolio-odontologia-miguel-maya-image-1-17-44",
       "strategy": "generate",
       "source": "public/images/portfolio/odontologia-miguel-maya/image-1.17.44.png",
       "sourceHash": "9d5d73ab76f1447b06ea1887c739f196d58431a64591ddad4d736d5e531f5e8f",
-      "configHash": "d6a1072950d011f1bdaaab5f7484ef9c46e1574a229ea3761e19ac2f42445524",
+      "configHash": "62006034e5f0d41fa9f7409f3cb8815c4bea0110ef79ffd02c837a24a9867b7f",
       "sourceBytes": 435678,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 518,
@@ -2493,14 +2493,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:23.108Z"
+      "updatedAt": "2026-12-03T14:20:29.364Z"
     },
     "portfolio-odontologia-miguel-maya-image-1-17-55": {
       "id": "portfolio-odontologia-miguel-maya-image-1-17-55",
       "strategy": "generate",
       "source": "public/images/portfolio/odontologia-miguel-maya/image-1.17.55.png",
       "sourceHash": "f7c3030b7920d30235b6250ba315bb397ae8ab66a0ab9de82f6c9bd46fa8e355",
-      "configHash": "06e78c073d49ec56ab731756ee45775fa8faea5c85115ca8bf81d25fe0ac4ccd",
+      "configHash": "2cc7af46bc9eed2244b0044d97014815a0ce18c9fe14c2291a2637afc4bebd1f",
       "sourceBytes": 104864,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 518,
@@ -2528,14 +2528,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:23.177Z"
+      "updatedAt": "2026-12-03T14:20:29.437Z"
     },
     "portfolio-odontologia-miguel-maya-image-1-18-01": {
       "id": "portfolio-odontologia-miguel-maya-image-1-18-01",
       "strategy": "generate",
       "source": "public/images/portfolio/odontologia-miguel-maya/image-1.18.01.png",
       "sourceHash": "f7c5031a085703123a70ccb50d0def97ec6f501433cdffc58a7e5e72ecc329e9",
-      "configHash": "0579e60ccf4a508537f4ef6e70940669b7a2141511a508ca22f6a07535051600",
+      "configHash": "565975443acb4bbb627550d327aad78b220ae6022f0974c10e7bebe24f94a94e",
       "sourceBytes": 441767,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 518,
@@ -2563,14 +2563,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:23.267Z"
+      "updatedAt": "2026-12-03T14:20:29.529Z"
     },
     "portfolio-odontologia-miguel-maya-image-1-18-08": {
       "id": "portfolio-odontologia-miguel-maya-image-1-18-08",
       "strategy": "generate",
       "source": "public/images/portfolio/odontologia-miguel-maya/image-1.18.08.png",
       "sourceHash": "d9aca07358404015bb78e82696d4e71d7ab41730a874719cb3a741d7a6c07e8b",
-      "configHash": "3e6a42cd2001f476e68d64a74ca535ef22c97ff4b9d72f235dabc41339a260bb",
+      "configHash": "44eb778a0e87c6a9995292e002fdbe9371cc376f1e119c71c769c554dd7db3c7",
       "sourceBytes": 262996,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 518,
@@ -2598,14 +2598,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:23.345Z"
+      "updatedAt": "2026-12-03T14:20:29.611Z"
     },
     "portfolio-odontologia-miguel-maya-image-1-18-14": {
       "id": "portfolio-odontologia-miguel-maya-image-1-18-14",
       "strategy": "generate",
       "source": "public/images/portfolio/odontologia-miguel-maya/image-1.18.14.png",
       "sourceHash": "c6a2e598b4bd13f4e47aab831c35271987fe78fd62f90098083b1a35bd02ec2f",
-      "configHash": "94905d593a405f59f3d3f87f18a028ec24a0a4f1e99f124d2016f520547ac989",
+      "configHash": "c58ecfa94559fb087dfa14634d886849d204a53241c946e6f8bbceaa611dac1d",
       "sourceBytes": 110849,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 518,
@@ -2633,14 +2633,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:23.416Z"
+      "updatedAt": "2026-12-03T14:20:29.684Z"
     },
     "portfolio-odontologia-miguel-maya-image-1-18-21": {
       "id": "portfolio-odontologia-miguel-maya-image-1-18-21",
       "strategy": "generate",
       "source": "public/images/portfolio/odontologia-miguel-maya/image-1.18.21.png",
       "sourceHash": "6dd910dcecedd9439109cb3f2bca3569dd1af7b49b02d76ab6dcd8432bd5a4df",
-      "configHash": "73b72a2b4d55940e3411270285ac6d87307636e7fed178ad52303cce19347808",
+      "configHash": "cd8b87381935f889f6fbe37e460355a3a0d72e9d40a2f051d0959e9cc3034384",
       "sourceBytes": 120100,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 518,
@@ -2668,14 +2668,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:23.487Z"
+      "updatedAt": "2026-12-03T14:20:29.756Z"
     },
     "portfolio-odontologia-miguel-maya-image-1-18-28": {
       "id": "portfolio-odontologia-miguel-maya-image-1-18-28",
       "strategy": "generate",
       "source": "public/images/portfolio/odontologia-miguel-maya/image-1.18.28.png",
       "sourceHash": "0220af63f6d4260197f3ffcf2a5fc168f603ca6d234d2c6bb8da73c1d96fe380",
-      "configHash": "c70f9336f5a16e624e4314290b5bb5183392b6e9a25441f83d91baaef3fe27d8",
+      "configHash": "718a59885c0a7e99bfe952a553d3af828fedb7058405f3cb446306c3f6cf4561",
       "sourceBytes": 326631,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 518,
@@ -2703,14 +2703,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:23.576Z"
+      "updatedAt": "2026-12-03T14:20:29.849Z"
     },
     "portfolio-as-maderas-as-maderas-homepage-hero": {
       "id": "portfolio-as-maderas-as-maderas-homepage-hero",
       "strategy": "generate",
       "source": "public/images/portfolio/as-maderas/as-maderas-homepage-hero.png",
       "sourceHash": "d48f70c8325b0ff4224878af675263406d51ecb77bb02b1bfd6a75e27fbe5e9d",
-      "configHash": "ff07ae80771f0b578c05ae34b121915648827fd84d0b0202af15d68c34523672",
+      "configHash": "442dd39cf978985b3beff4a7d868cd31b8ce0849b8cfd3a89510639929e55db4",
       "sourceBytes": 349997,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 533,
@@ -2738,14 +2738,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:23.671Z"
+      "updatedAt": "2026-12-03T14:20:29.980Z"
     },
     "portfolio-as-maderas-as-maderas-about-custom-furniture": {
       "id": "portfolio-as-maderas-as-maderas-about-custom-furniture",
       "strategy": "generate",
       "source": "public/images/portfolio/as-maderas/as-maderas-about-custom-furniture.png",
       "sourceHash": "3df2daa6e83002bfc10ea6061d06b83d991f9db8517fbf94341f506721a7c970",
-      "configHash": "ff27d4e7f0880a3eba20abce7a184cd5fb2409518f2d483e6857ef0abf4a123a",
+      "configHash": "bf51a692004399a2c0d92489ac09b19066061602f537d500b2b82f96ba11b64e",
       "sourceBytes": 365818,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 533,
@@ -2773,14 +2773,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:23.762Z"
+      "updatedAt": "2026-12-03T14:20:30.111Z"
     },
     "portfolio-as-maderas-as-maderas-services": {
       "id": "portfolio-as-maderas-as-maderas-services",
       "strategy": "generate",
       "source": "public/images/portfolio/as-maderas/as-maderas-services.png",
       "sourceHash": "632f955959b9f29e0af64df866975b7871523e7bd47bd3869357e10977d3b1d6",
-      "configHash": "f079d52978b9595b6120a676629d59f79cafbeb2d30151750af2ef96db7b17e0",
+      "configHash": "82b1db8dc980a3ddbd7110e8454c48988e2041d38a7d7e710f77177162dbdb2d",
       "sourceBytes": 385350,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 533,
@@ -2808,14 +2808,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:23.857Z"
+      "updatedAt": "2026-12-03T14:20:30.209Z"
     },
     "portfolio-as-maderas-as-maderas-project-gallery-filters": {
       "id": "portfolio-as-maderas-as-maderas-project-gallery-filters",
       "strategy": "generate",
       "source": "public/images/portfolio/as-maderas/as-maderas-project-gallery-filters.png",
       "sourceHash": "4c960548889a24f227f1b9e8fcf2586f2a60a0520efbff604822fbb377e66484",
-      "configHash": "dfef74839c6047eb6d480de75a8737248e4b9e1017126ae9cfcb08c10ae00847",
+      "configHash": "d88486f457d1930f7699c2f39eb4b8bd3289f2c2da73af5d97a64ba1a34e5bff",
       "sourceBytes": 381094,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 533,
@@ -2843,14 +2843,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:23.950Z"
+      "updatedAt": "2026-12-03T14:20:30.305Z"
     },
     "portfolio-as-maderas-as-maderas-project-process": {
       "id": "portfolio-as-maderas-as-maderas-project-process",
       "strategy": "generate",
       "source": "public/images/portfolio/as-maderas/as-maderas-project-process.png",
       "sourceHash": "da461a790da78043a8b0d8cdfb170a3d1ba81c058eca535939e174d2886c835d",
-      "configHash": "e3395ebf53e1de085c0c44af236daa3f724f583e73f4e0ffa9e8b99f2e209227",
+      "configHash": "49a8da83f6ed3007cfb2a73b14b4eb846372998f2b65fb4bda2f4e02cd371b87",
       "sourceBytes": 62947,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 533,
@@ -2878,14 +2878,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:24.022Z"
+      "updatedAt": "2026-12-03T14:20:30.378Z"
     },
     "portfolio-as-maderas-as-maderas-service-area-workshop": {
       "id": "portfolio-as-maderas-as-maderas-service-area-workshop",
       "strategy": "generate",
       "source": "public/images/portfolio/as-maderas/as-maderas-service-area-workshop.png",
       "sourceHash": "efb572885289f7cb7073e2a92be70ec43cbe9c065d74b28c4e4d556b9f01dd9d",
-      "configHash": "48ba2241e9c3ea35ae997066ce3df02fd49267dcd37ef58893fd5617146acf03",
+      "configHash": "27eb116e5f36cb9277ebe89fb086be48e316b71d3141276831bed9cdb618ecc3",
       "sourceBytes": 319471,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 533,
@@ -2913,14 +2913,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:24.112Z"
+      "updatedAt": "2026-12-03T14:20:30.468Z"
     },
     "portfolio-as-maderas-as-maderas-whatsapp-quotation-form": {
       "id": "portfolio-as-maderas-as-maderas-whatsapp-quotation-form",
       "strategy": "generate",
       "source": "public/images/portfolio/as-maderas/as-maderas-whatsapp-quotation-form.png",
       "sourceHash": "63b823f5318d08b5031680aa381ef2815719f12ede0a835d160b36cf49486009",
-      "configHash": "af40313915cb6c7719c474eec6642973a59107d3d253ef74f06bcf0f3086825b",
+      "configHash": "460293f4bd9f9fc11f314574d5734c675190e5f4cc8d9bb890795c7cbc6df570",
       "sourceBytes": 66190,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 533,
@@ -2948,14 +2948,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:24.184Z"
+      "updatedAt": "2026-12-03T14:20:30.549Z"
     },
     "portfolio-glamping-el-paraiso-glamping-el-paraiso-homepage": {
       "id": "portfolio-glamping-el-paraiso-glamping-el-paraiso-homepage",
       "strategy": "generate",
       "source": "public/images/portfolio/glamping-el-paraiso/glamping-el-paraiso-homepage.png",
       "sourceHash": "c448b8d52099d59f733e127fd3a372233cac805752edb4353d1ecaa95a2aafb2",
-      "configHash": "b414e4875409d0ec4bdeadd664bf86d3b1551d6e26486925f1cf1cf9a6777293",
+      "configHash": "7c4fbf6ca435939c38378d0cf19d205ca13648702c8da14007dc88bdcc936e7f",
       "sourceBytes": 725961,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
@@ -2983,14 +2983,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:24.303Z"
+      "updatedAt": "2026-12-03T14:20:30.680Z"
     },
     "portfolio-glamping-el-paraiso-glamping-el-paraiso-discover-caramanta": {
       "id": "portfolio-glamping-el-paraiso-glamping-el-paraiso-discover-caramanta",
       "strategy": "generate",
       "source": "public/images/portfolio/glamping-el-paraiso/glamping-el-paraiso-discover-caramanta.png",
       "sourceHash": "130b6c6b8b9bf0a1f8c4539e7df6572db65797a226f977d73dc372b86a50dc42",
-      "configHash": "9ed990cca076e25f6af097c9f41bee45789bf18616f2b6cb34858390457f79cd",
+      "configHash": "9648ce3883e20e2e99246385daf446f65bee3f857d19bb464020d76431cb14a4",
       "sourceBytes": 391994,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
@@ -3018,14 +3018,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:24.394Z"
+      "updatedAt": "2026-12-03T14:20:30.776Z"
     },
     "portfolio-glamping-el-paraiso-glamping-el-paraiso-gallery": {
       "id": "portfolio-glamping-el-paraiso-glamping-el-paraiso-gallery",
       "strategy": "generate",
       "source": "public/images/portfolio/glamping-el-paraiso/glamping-el-paraiso-gallery.png",
       "sourceHash": "13806707ede1aaa5378712982940a1d5bc3ec4164f74f97d1d7977ba54c22e8a",
-      "configHash": "d1dc726e9849ad154d01bf2b87365d218cb2f9bd6d30cc4b20ba57360aa93a36",
+      "configHash": "f8a0ed771f166ef2a567e82cb132a6d1baa031c519a1e41beab9c3cdc50e262a",
       "sourceBytes": 497590,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
@@ -3053,14 +3053,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:24.489Z"
+      "updatedAt": "2026-12-03T14:20:30.877Z"
     },
     "portfolio-glamping-el-paraiso-glamping-el-paraiso-contact-footer": {
       "id": "portfolio-glamping-el-paraiso-glamping-el-paraiso-contact-footer",
       "strategy": "generate",
       "source": "public/images/portfolio/glamping-el-paraiso/glamping-el-paraiso-contact-footer.png",
       "sourceHash": "6dd44ea7063b8aa55f1a95f60383f9acddc6e5676a99546c024fb47cd8256062",
-      "configHash": "1cc9cbdc33ead241905af7bc3ea9f3f113f6e400a001eb0b9aca6c5a44f45ead",
+      "configHash": "245f65a23dcd7b223740fa594952dff4dc939e6124c5fcedcffa79d7738b4f50",
       "sourceBytes": 188615,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
@@ -3088,14 +3088,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:24.559Z"
+      "updatedAt": "2026-12-03T14:20:30.951Z"
     },
     "portfolio-cremebrulee-cremebrulee-homepage-hero": {
       "id": "portfolio-cremebrulee-cremebrulee-homepage-hero",
       "strategy": "generate",
       "source": "public/images/portfolio/cremebrulee/cremebrulee-homepage-hero.png",
       "sourceHash": "b30aa5ebbf639031426851817e9e9af8d160470035326505345a65cba26ded20",
-      "configHash": "9b7df038d60da2047099dabbc5f7902a1de7285b97403348c03d319f5867d7d7",
+      "configHash": "06f6cb2d9b18cdd8060c6e02d22577f80175bbe2b4b31c6d2a93de13cdb8b0e6",
       "sourceBytes": 456501,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
@@ -3123,14 +3123,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:24.657Z"
+      "updatedAt": "2026-12-03T14:20:31.050Z"
     },
     "portfolio-cremebrulee-cremebrulee-product-creations": {
       "id": "portfolio-cremebrulee-cremebrulee-product-creations",
       "strategy": "generate",
       "source": "public/images/portfolio/cremebrulee/cremebrulee-product-creations.png",
       "sourceHash": "381ee9e69d5eb7df3779380e1771985d7f207c2f747b835f9089f0b93cb91e41",
-      "configHash": "7a0faf87430b51053d93b53f577017c7a6eebf8c568bff44ee6245414afa5a1b",
+      "configHash": "dd2169369d1ab20764f75b5359f2d79280ec948eb7f10f87b47e02596f4c079d",
       "sourceBytes": 533609,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
@@ -3158,14 +3158,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:24.760Z"
+      "updatedAt": "2026-12-03T14:20:31.159Z"
     },
     "portfolio-cremebrulee-cremebrulee-founder-yessica-pino": {
       "id": "portfolio-cremebrulee-cremebrulee-founder-yessica-pino",
       "strategy": "generate",
       "source": "public/images/portfolio/cremebrulee/cremebrulee-founder-yessica-pino.png",
       "sourceHash": "12c943eaa36d3f944b69ceee4c961091fda4616aa87c1788dcc5366172e5e878",
-      "configHash": "de67bc9843a62389dbc495ef592f306eaefccbe727452c40b25b505433466b2d",
+      "configHash": "21fee4846c6af6bc642f9984450f1bca5fd67d8dd75fbe3bbdbf9a9f47af796b",
       "sourceBytes": 320716,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
@@ -3193,14 +3193,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:24.846Z"
+      "updatedAt": "2026-12-03T14:20:31.251Z"
     },
     "portfolio-cremebrulee-cremebrulee-workshops-collections": {
       "id": "portfolio-cremebrulee-cremebrulee-workshops-collections",
       "strategy": "generate",
       "source": "public/images/portfolio/cremebrulee/cremebrulee-workshops-collections.png",
       "sourceHash": "a4cf86ff3b3e68ac1f78c98b49d27664d88a5789cb00c05593c489877865640b",
-      "configHash": "1188e93a17a0fe9fc3bfbe605d24039ff346f4faf4210cc64fc61b0ebf57a22e",
+      "configHash": "e50fe036547d2703212f7ee9e69f26da53ba42f2143047b1ddcb68ee59e251ba",
       "sourceBytes": 366718,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
@@ -3228,14 +3228,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:24.934Z"
+      "updatedAt": "2026-12-03T14:20:31.340Z"
     },
     "portfolio-cremebrulee-cremebrulee-instagram-footer": {
       "id": "portfolio-cremebrulee-cremebrulee-instagram-footer",
       "strategy": "generate",
       "source": "public/images/portfolio/cremebrulee/cremebrulee-instagram-footer.png",
       "sourceHash": "301d439735730184519c591bf9874212a0e4f3d64ad12f4f0e5cd2047ffb211a",
-      "configHash": "a484a065184afa1b2d05774ab8813e0b54736f4db0caf91456ba88de1c196055",
+      "configHash": "512a7de38f6e68089a6a43caf82e02f98e0bc506fb7dfdb8a469466fcb3268e6",
       "sourceBytes": 292994,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
@@ -3263,14 +3263,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:25.015Z"
+      "updatedAt": "2026-12-03T14:20:31.425Z"
     },
     "portfolio-ath-fitness-ath-fitness-homepage-hero": {
       "id": "portfolio-ath-fitness-ath-fitness-homepage-hero",
       "strategy": "generate",
       "source": "public/images/portfolio/ath-fitness/ath-fitness-homepage-hero.jpg",
       "sourceHash": "dd5a12269f9a84380f005b1ce8c1250725370626f36513af8453b97155988160",
-      "configHash": "71cfdc4796e2b3b64660242c7db39a2e45b061ccd58f3540dbf95609eb26a288",
+      "configHash": "10d1c79fe3fe3542cded7da8e07e3b1093d901e5dfd9fc715cffbdc601ad37a4",
       "sourceBytes": 100391,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
@@ -3298,14 +3298,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:01:59.964Z"
+      "updatedAt": "2026-12-03T14:20:31.523Z"
     },
     "portfolio-ath-fitness-ath-fitness-community-gallery": {
       "id": "portfolio-ath-fitness-ath-fitness-community-gallery",
       "strategy": "generate",
       "source": "public/images/portfolio/ath-fitness/ath-fitness-community-gallery.jpg",
       "sourceHash": "afa8ed5ffbcf1fb6ac95f911a2b47260548284ae2ee6b951137ed1c379502ba5",
-      "configHash": "ad3ed515fb5347c462e923068fd376f7fa9d1512f0be1a85748323e61bfcf4d5",
+      "configHash": "e1fa6e769b8971ef75ec087174d0a836769ba25b631c17300258bbea56a8c2c2",
       "sourceBytes": 116479,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
@@ -3333,14 +3333,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:02:00.057Z"
+      "updatedAt": "2026-12-03T14:20:31.621Z"
     },
     "portfolio-ath-fitness-ath-fitness-location-contact": {
       "id": "portfolio-ath-fitness-ath-fitness-location-contact",
       "strategy": "generate",
       "source": "public/images/portfolio/ath-fitness/ath-fitness-location-contact.jpg",
       "sourceHash": "3f065685b890d76a671ab2b7e3e2821822016881e4480278be9e97fd16b5d486",
-      "configHash": "c532b84f755c0e8a5f3b86230efbeeff1e78e3a3745eecd57b387bd408c8e055",
+      "configHash": "3e21d0e2d49cb18ce08d28dca0cf0db99d1e593aa5de142c12f573e805cd0b81",
       "sourceBytes": 80573,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
@@ -3368,14 +3368,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:02:00.137Z"
+      "updatedAt": "2026-12-03T14:20:31.703Z"
     },
     "insights-website-cost-featured": {
       "id": "insights-website-cost-featured",
       "strategy": "direct",
       "source": "public/images/insights/website-cost-colombia-2026/featured.webp",
       "sourceHash": "4c362ba04702cd09559d42a900709526bb236e38d737aeea4db4aa63fe32affb",
-      "configHash": "2b06c4fdc9ebe03bdf159b77cdc4827a3f97cd4956cd50b6a96a62baa49ddcbb",
+      "configHash": "d3a4203fd2e3c75b09b56833e6af4fa9c5ccc988435fe51a4a4e51865083deb7",
       "sourceBytes": 78274,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 576,
@@ -3394,14 +3394,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.571Z"
+      "updatedAt": "2026-12-03T14:20:31.704Z"
     },
     "insights-automation-featured": {
       "id": "insights-automation-featured",
       "strategy": "direct",
       "source": "public/images/insights/business-processes-automate-ai-2026/automatizacion-empresarial-ia-2026.webp",
       "sourceHash": "bc435badeb66b36208ebb1c08a8ed694eff12d06511139707b5794963ba34be0",
-      "configHash": "469b449a3e46028ae698a0cd5d01c080513c76cc7d80fb9d9b1e423e2a28655b",
+      "configHash": "694e42ca529703ed21bae14c31e35e10fb4f3676f20e7d6f500cbf29e98a6430",
       "sourceBytes": 90868,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 576,
@@ -3420,14 +3420,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.572Z"
+      "updatedAt": "2026-12-03T14:20:31.705Z"
     },
     "insights-automation-crm": {
       "id": "insights-automation-crm",
       "strategy": "direct",
       "source": "public/images/insights/business-processes-automate-ai-2026/automatizacion-atencion-clientes-crm.webp",
       "sourceHash": "6a2714414601d8e670e8b9519edc760a240a7bd789fac8d77dcc37a25ffa2614",
-      "configHash": "ed26ea594fd378fb897e4774bda311ebb727d87e29fe82361d0b35ba1f3fd7e1",
+      "configHash": "d6295b45e5519e8334c32f8b00a1c962bb1c5dc3c0106d42a30c8b7468827799",
       "sourceBytes": 71812,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 576,
@@ -3446,14 +3446,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.573Z"
+      "updatedAt": "2026-12-03T14:20:31.706Z"
     },
     "insights-automation-inventory": {
       "id": "insights-automation-inventory",
       "strategy": "direct",
       "source": "public/images/insights/business-processes-automate-ai-2026/automatizacion-pedidos-inventario-empresarial.webp",
       "sourceHash": "297ddbe0bdb32a13334d85e6dd6566f918c43766e0591e87d0e850134afa15da",
-      "configHash": "d1d21bb69c58e0e889803057ad966dc72d9bd29a0a938a43730500a4bedfb11d",
+      "configHash": "fd3c4287be6a967f4b3e53a65b3f6fe15b8b5ddb3f13ceca0970718e24b70e76",
       "sourceBytes": 52326,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 576,
@@ -3472,14 +3472,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.574Z"
+      "updatedAt": "2026-12-03T14:20:31.707Z"
     },
     "insights-automation-finance": {
       "id": "insights-automation-finance",
       "strategy": "direct",
       "source": "public/images/insights/business-processes-automate-ai-2026/automatizacion-financiera-documentos-dashboards.webp",
       "sourceHash": "e5aa6c8b3c7f42f3cf22c5afd60a33d256223bca67d821c20f1e1b1eebb77426",
-      "configHash": "587da32c61ae35e081c7aee46a786a8e4850e2efbf44a85c3f5073bbf506cff9",
+      "configHash": "f2091af1185a18654d67cf67a0fc9d72bf98b0509327f449f69fbc73b692ffc9",
       "sourceBytes": 75398,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 576,
@@ -3498,14 +3498,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.575Z"
+      "updatedAt": "2026-12-03T14:20:31.708Z"
     },
     "insights-automation-consulting": {
       "id": "insights-automation-consulting",
       "strategy": "direct",
       "source": "public/images/insights/business-processes-automate-ai-2026/consultoria-automatizacion-transformacion-digital.webp",
       "sourceHash": "bbc96f339304c7e5b180b9de845ed372e2ca715474edd861167e7973aff5c1c1",
-      "configHash": "24e8a94a7783570e9b04eb1c39ce1c9f45aac14e79a1b905dd2414b2635556d2",
+      "configHash": "2413454a2bbd93149523192e40a4277f8a925d37477b6fd9a630fb7d25ac4ba5",
       "sourceBytes": 66732,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 576,
@@ -3524,14 +3524,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.576Z"
+      "updatedAt": "2026-12-03T14:20:31.709Z"
     },
     "insights-excel-featured": {
       "id": "insights-excel-featured",
       "strategy": "direct",
       "source": "public/images/insights/excel-vs-custom-software/excel-vs-software-a-medida.webp",
       "sourceHash": "7e5d90089443d68dc6b3a3f18f1934eabbba32f82e3dbe6ff4d7fdd748c2ebd1",
-      "configHash": "115bf624349fecf18c21af9f29bcb752c2afa682ab9d786adeea97224545038e",
+      "configHash": "c56cd68487d1afe9e395ce9d7e96ef689cc54b5f01ef15418f8d31e3a8c92cf3",
       "sourceBytes": 79188,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 576,
@@ -3550,14 +3550,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.576Z"
+      "updatedAt": "2026-12-03T14:20:31.709Z"
     },
     "insights-excel-limitaciones": {
       "id": "insights-excel-limitaciones",
       "strategy": "direct",
       "source": "public/images/insights/excel-vs-custom-software/limitaciones-excel-gestion-empresarial.webp",
       "sourceHash": "4b61f286786b63076ee97b75ad6e1397d8ad0289f9b8b2950d207210b2b53071",
-      "configHash": "219565447c6c77ba2b7c2b4020c2bab0512a8f0ac9854b9161b8f5df6258bbeb",
+      "configHash": "ae2a50f9e9950d5c0d36b6f3dbc36117a4782c60fadc63d08873ea93a0e6a739",
       "sourceBytes": 71820,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 576,
@@ -3576,14 +3576,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.577Z"
+      "updatedAt": "2026-12-03T14:20:31.710Z"
     },
     "insights-excel-dashboard": {
       "id": "insights-excel-dashboard",
       "strategy": "direct",
       "source": "public/images/insights/excel-vs-custom-software/dashboard-software-empresarial-a-medida.webp",
       "sourceHash": "dadbb8b7f1d6a4acbdf5493e339b8028e08e6a649766937c429772072aa181ad",
-      "configHash": "c31abd30155244fc25989e8d9ecaccf451a0ea368394f0ed01854a4c31946a8c",
+      "configHash": "f95fdf8f3ee08b76908b7a6e59ac52e81d7c91f1e25f087114e9d1db71a833a0",
       "sourceBytes": 64238,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 576,
@@ -3602,14 +3602,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.578Z"
+      "updatedAt": "2026-12-03T14:20:31.711Z"
     },
     "insights-excel-integracion": {
       "id": "insights-excel-integracion",
       "strategy": "direct",
       "source": "public/images/insights/excel-vs-custom-software/software-integracion-departamentos-empresariales.webp",
       "sourceHash": "7a8d76352cea36bbacb16848252d71fa7770d4e870c33a1a5e73696cd50f3e26",
-      "configHash": "b4e2a9508504c8cf8d1e3ac8bca3637f759982a8c45568dd8e3e183bbaf5d5cd",
+      "configHash": "fee9ebc16584633bcbd74111a0d65a68f98e4c74dae4643c603b44a0aee1b79c",
       "sourceBytes": 80272,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 576,
@@ -3628,14 +3628,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.578Z"
+      "updatedAt": "2026-12-03T14:20:31.712Z"
     },
     "insights-excel-restaurantes": {
       "id": "insights-excel-restaurantes",
       "strategy": "direct",
       "source": "public/images/insights/excel-vs-custom-software/software-a-medida-gestion-restaurantes.webp",
       "sourceHash": "4783e3aafe7a9ab7cfd92fed40cdc45459b21926344e06eb3871f3b6c7e57443",
-      "configHash": "d1e9183cbbac660ceb09fc5235ce8db04e5552e37bee242829d61f2c2a3a345e",
+      "configHash": "b8ac49ba79853eb9babe7b67df10bef1aee881890d9f715b7aef21db41c822d2",
       "sourceBytes": 84032,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 576,
@@ -3654,14 +3654,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.579Z"
+      "updatedAt": "2026-12-03T14:20:31.713Z"
     },
     "insights-excel-migracion": {
       "id": "insights-excel-migracion",
       "strategy": "direct",
       "source": "public/images/insights/excel-vs-custom-software/migracion-excel-software-personalizado.webp",
       "sourceHash": "685ba8782aff0d925ec1c41c773ff10634ff5ebba2de279fa029c055e5756c6a",
-      "configHash": "5a99bdbfa98c6b6e38aff8820ada196bd7e52e25674c4d2a2cdec0d697517313",
+      "configHash": "d126d02b83b7dedf11c83588dbc2ab212a17a9157fc5051da87453082beab1d4",
       "sourceBytes": 79790,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 576,
@@ -3680,14 +3680,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.580Z"
+      "updatedAt": "2026-12-03T14:20:31.713Z"
     },
     "insights-excel-inversion": {
       "id": "insights-excel-inversion",
       "strategy": "direct",
       "source": "public/images/insights/excel-vs-custom-software/inversion-software-personalizado-crecimiento-empresarial.webp",
       "sourceHash": "fbdb00ca06bd286b33b080b16d63fc2912fc7095b8a3fae4c138dec94a8ffa1f",
-      "configHash": "a9480706f59ef8f3383802100c566c01a155458312188f15a724c1f3a15dcb02",
+      "configHash": "38eae68465e090cff65876f8e09fbc2e18eed14e490d22bc0a184343ff97941b",
       "sourceBytes": 79944,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 576,
@@ -3706,14 +3706,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.580Z"
+      "updatedAt": "2026-12-03T14:20:31.714Z"
     },
     "hero-devices": {
       "id": "hero-devices",
       "strategy": "generate",
       "source": "public/images/hero-devices.png",
       "sourceHash": "5847ac38ba53a47d65fe185e019bac1bdd7a3d44420640bebc8aa557350db30e",
-      "configHash": "386226d57bb69c18cf867b68969cd41f096ce514648b68fd8d7cb8f84190c9f9",
+      "configHash": "b02a309c1d65a1099f1db0343f820b66d77946f0b631317435c5178fec74cfe0",
       "sourceBytes": 2076677,
       "intrinsicWidth": 1536,
       "intrinsicHeight": 1024,
@@ -3750,14 +3750,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.857Z"
+      "updatedAt": "2026-12-03T14:25:19.101Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1ZIJlWxCTIK7Wixya7N0YmwJmbYu2ke_h",
+        "driveParentFolderId": "1ET52ALGLx1YJSNJl3RjMcAGixwyOkBso",
+        "expectedSha256": "5847ac38ba53a47d65fe185e019bac1bdd7a3d44420640bebc8aa557350db30e",
+        "expectedBytes": 2076677,
+        "restorePath": "public/images/hero-devices.png",
+        "category": "Branding"
+      }
     },
     "hero-illustration": {
       "id": "hero-illustration",
       "strategy": "generate",
       "source": "public/images/hero-illustration.png",
       "sourceHash": "1b398581fdfa167da03857b54777b6b43316c9ff2cee0c1ac86820579cf83ed1",
-      "configHash": "a0054e9c45e8d5425fd19c960b2b93963a876a2a4c5e8e1412a18f9f69db4921",
+      "configHash": "12de2d4837efeefe803ebeae59e75f3de43c1b75aa8d4b16ead8b3725ec783d7",
       "sourceBytes": 2043321,
       "intrinsicWidth": 1536,
       "intrinsicHeight": 1024,
@@ -3794,14 +3804,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:34.159Z"
+      "updatedAt": "2026-12-03T14:25:19.104Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1r_xa9mIvND6NhRAE4roj5PebzDAoZUqZ",
+        "driveParentFolderId": "1ET52ALGLx1YJSNJl3RjMcAGixwyOkBso",
+        "expectedSha256": "1b398581fdfa167da03857b54777b6b43316c9ff2cee0c1ac86820579cf83ed1",
+        "expectedBytes": 2043321,
+        "restorePath": "public/images/hero-illustration.png",
+        "category": "Branding"
+      }
     },
     "built-around-business-en": {
       "id": "built-around-business-en",
       "strategy": "generate",
       "source": "public/images/home/built-around-business-en-transparent.png",
       "sourceHash": "8174cd24e1c60b4462459d5375af5d8a0c9a928dfa418dcfa3a5ca8390299e7b",
-      "configHash": "0fb530d49d5c068a70d2740064318474546511cea1cabc5fe8454d5dfa0da2af",
+      "configHash": "20ecce3edae6ea3ef987494c00361dcd2b8adc088110e22d3ec61856ba65c85a",
       "sourceBytes": 787432,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 866,
@@ -3829,14 +3849,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:34.612Z"
+      "updatedAt": "2026-12-03T14:25:19.105Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1hKLgGU5TjrhPQuNCzPH2SnLZDgkQBwPb",
+        "driveParentFolderId": "1ET52ALGLx1YJSNJl3RjMcAGixwyOkBso",
+        "expectedSha256": "8174cd24e1c60b4462459d5375af5d8a0c9a928dfa418dcfa3a5ca8390299e7b",
+        "expectedBytes": 787432,
+        "restorePath": "public/images/home/built-around-business-en-transparent.png",
+        "category": "Branding"
+      }
     },
     "built-around-business-es": {
       "id": "built-around-business-es",
       "strategy": "generate",
       "source": "public/images/home/built-around-business-es-transparent.png",
       "sourceHash": "a872adc7befe3149cc8331a0db1446769a02ccd96a22b7ac9211d4b6ff9946b0",
-      "configHash": "4023c91de5dd7c21be62b54980cd1e2a7e29de7cdcd19c5ca639922176731913",
+      "configHash": "7baef9880659c2afd51134590c2e692160f10377b32b3b220d8786055ceadb5e",
       "sourceBytes": 802481,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 866,
@@ -3864,14 +3894,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:35.061Z"
+      "updatedAt": "2026-12-03T14:25:19.105Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1JASf2Evh4ZsLyvXRahdrtyyFPIuGxJiv",
+        "driveParentFolderId": "1ET52ALGLx1YJSNJl3RjMcAGixwyOkBso",
+        "expectedSha256": "a872adc7befe3149cc8331a0db1446769a02ccd96a22b7ac9211d4b6ff9946b0",
+        "expectedBytes": 802481,
+        "restorePath": "public/images/home/built-around-business-es-transparent.png",
+        "category": "Branding"
+      }
     },
     "team-johana-arcila": {
       "id": "team-johana-arcila",
       "strategy": "generate",
       "source": "public/images/team/johana-arcila.png",
       "sourceHash": "070d84021a80c454dce136428dbd176d3fe0613faa964208db761a5082a62283",
-      "configHash": "1cf18b149663dad15149ba7396e75fba3941ecbb8caf6397b66ce1646501ac50",
+      "configHash": "63988669964ae41572f9854ee5f353a6f0fdf8e548e658c62f75fc601b8b900f",
       "sourceBytes": 640241,
       "intrinsicWidth": 681,
       "intrinsicHeight": 1024,
@@ -3899,14 +3939,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:25.157Z"
+      "updatedAt": "2026-12-03T14:20:31.844Z"
     },
     "team-sofia-villa": {
       "id": "team-sofia-villa",
       "strategy": "generate",
       "source": "public/images/team/sofia-villa.jpg",
       "sourceHash": "517f29d26330c79d676196f11fe9b398a718ae6cb7398137d56295e5e5c64009",
-      "configHash": "570301a8aeb88433468e2091e7122e99afc404a028b347b01b00a278891e6d29",
+      "configHash": "5eb8cd508b8336628a2dc2c21b1995474b1014a8ac97e327f271f05a7cccc64e",
       "sourceBytes": 112457,
       "intrinsicWidth": 819,
       "intrinsicHeight": 1024,
@@ -3934,14 +3974,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:00:25.266Z"
+      "updatedAt": "2026-12-03T14:20:31.957Z"
     },
     "about-founder": {
       "id": "about-founder",
       "strategy": "generate",
       "source": "public/images/about-founder.jpg",
       "sourceHash": "f2674a251739211ea15a29bc4385b494f11bd5a4bd17d877688f6759eb0231ec",
-      "configHash": "5d12863e79bfda4bf0365af8d0f446ccb192a91ff3a8c5a17e57e4d108e03718",
+      "configHash": "9d82dd5281aa29925b02dda38cdefcc2689f3353e93251e9126d0bd433985960",
       "sourceBytes": 197427,
       "intrinsicWidth": 1600,
       "intrinsicHeight": 1035,
@@ -3969,14 +4009,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:35.204Z"
+      "updatedAt": "2026-12-03T14:20:32.012Z"
     },
     "logo-nav-light": {
       "id": "logo-nav-light",
       "strategy": "generate",
       "source": "public/logos/corevia-nav-logo-light.png",
       "sourceHash": "6fded577ee7a81e7c71b2b4cb2f04877e8ee281fe9a19b5fadece005120f1636",
-      "configHash": "726704ced664c52e60c3077d3df62779604e16140a6c720b731fa7701058aa92",
+      "configHash": "3a36a23aaaeec72b29caa1c43086a495db463f61a19086f635aaea3ace84e358",
       "sourceBytes": 141078,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 341,
@@ -4004,14 +4044,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:35.237Z"
+      "updatedAt": "2026-12-03T14:20:32.048Z"
     },
     "logo-nav-dark": {
       "id": "logo-nav-dark",
       "strategy": "generate",
       "source": "public/logos/corevia-nav-logo-dark.png",
       "sourceHash": "dbefc4ddaacaf22d3d94e51b1ac8ecce967019032d3354d7057305d107ce6109",
-      "configHash": "855a01095be92aedf9380bec246953370de10cb8506b3eb0df9d51673870e0a7",
+      "configHash": "11d103502f90c12e72d4364282ba2d62d7ea131cd443d948f3458130d681ca29",
       "sourceBytes": 120344,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 341,
@@ -4039,14 +4079,14 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:35.270Z"
+      "updatedAt": "2026-12-03T14:20:32.087Z"
     },
     "logo-3d-white": {
       "id": "logo-3d-white",
       "strategy": "direct",
       "source": "public/logos/corevia-logo-3d-white.png",
       "sourceHash": "dbefc4ddaacaf22d3d94e51b1ac8ecce967019032d3354d7057305d107ce6109",
-      "configHash": "768e97edffc76fa8fbe58aedeb18a46f3358d819f6409a0f280317c63a3cc9e3",
+      "configHash": "9e11ebf03d7c0f5c4e3ad720ea2451b619f253a086f0af029e28e409eb79dc08",
       "sourceBytes": 120344,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 341,
@@ -4065,14 +4105,14 @@
           "format": "png"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:35.270Z"
+      "updatedAt": "2026-12-03T14:20:32.088Z"
     },
     "work-financial-report": {
       "id": "work-financial-report",
       "strategy": "generate",
       "source": "public/images/work-financial-report.png",
       "sourceHash": "8f57ecb475ed29b7229ca4613389674e3ad1ed63fec63115edfddd0a65f0464f",
-      "configHash": "ed869a7b179080c373fcfb688a8edd2d475def8de0aa0d4aefb6a68176a395f7",
+      "configHash": "a7e294658073b0e0c3495c38b028ebdd26efabb1581645bede00f21515f64722",
       "sourceBytes": 533220,
       "intrinsicWidth": 2876,
       "intrinsicHeight": 1482,
@@ -4100,14 +4140,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:35.612Z"
+      "updatedAt": "2026-12-03T14:25:19.115Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1ppw6_I3Jl54gy3a8lvNa47KcC-5MZsML",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "8f57ecb475ed29b7229ca4613389674e3ad1ed63fec63115edfddd0a65f0464f",
+        "expectedBytes": 533220,
+        "restorePath": "public/images/work-financial-report.png",
+        "category": "Screenshots"
+      }
     },
     "work-property-portfolio": {
       "id": "work-property-portfolio",
       "strategy": "generate",
       "source": "public/images/work-property-portfolio.png",
       "sourceHash": "0f42223cad8d8563d60e67b6deef140fb014e5aec53266334ae6d81dd61bef84",
-      "configHash": "dd5e80f6e731162524907239b1273ac9a0229191ec90485e315fa5fbae180f9d",
+      "configHash": "b2cf13f59b1849c03d905f058dcd8c28a4bcb41f9eb4a9113e8cdf41f7699a74",
       "sourceBytes": 1092393,
       "intrinsicWidth": 1672,
       "intrinsicHeight": 941,
@@ -4135,14 +4185,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:35.753Z"
+      "updatedAt": "2026-12-03T14:25:19.116Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1VydhtXyGQtUXLjBO1Ba2BJ343ThpejO7",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "0f42223cad8d8563d60e67b6deef140fb014e5aec53266334ae6d81dd61bef84",
+        "expectedBytes": 1092393,
+        "restorePath": "public/images/work-property-portfolio.png",
+        "category": "Screenshots"
+      }
     },
     "work-vida-green-market": {
       "id": "work-vida-green-market",
       "strategy": "generate",
       "source": "public/images/work-vida-green-market.png",
       "sourceHash": "f3b43b1a2b61b375d47bfd3281863bcfbe922c1469e27df28f50433da327ac75",
-      "configHash": "04586218fae5036697bb862ca421b277db04df75c6e320fd94ae104455b0eb01",
+      "configHash": "19af922c62ca284e357495a28174aafca8783ae88529131b57978b0b85923e5c",
       "sourceBytes": 1071452,
       "intrinsicWidth": 1672,
       "intrinsicHeight": 941,
@@ -4170,14 +4230,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:35.889Z"
+      "updatedAt": "2026-12-03T14:25:19.117Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1Yq8IK6rym1zaLR39QQhXPpaLnnywbjHt",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "f3b43b1a2b61b375d47bfd3281863bcfbe922c1469e27df28f50433da327ac75",
+        "expectedBytes": 1071452,
+        "restorePath": "public/images/work-vida-green-market.png",
+        "category": "Screenshots"
+      }
     },
     "work-juice-delivery": {
       "id": "work-juice-delivery",
       "strategy": "generate",
       "source": "public/images/work-juice-delivery.png",
       "sourceHash": "2e513ab1bedd848a8e9bb10fa6b114213b682414333782903b52dfd2ce0ef6d7",
-      "configHash": "1cfbd8c018fd58b78be5bb105415a44f4dc98223bb3c70bb61c8830bd3721794",
+      "configHash": "6006b3d53ebb495f21e661c21dce107617b585fe52b368f7e56bbdb87b41af2c",
       "sourceBytes": 992922,
       "intrinsicWidth": 1797,
       "intrinsicHeight": 875,
@@ -4205,14 +4275,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:36.007Z"
+      "updatedAt": "2026-12-03T14:25:19.117Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1iMarAlckB1hlVPzxpoulKWWBzFA9zKfq",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "2e513ab1bedd848a8e9bb10fa6b114213b682414333782903b52dfd2ce0ef6d7",
+        "expectedBytes": 992922,
+        "restorePath": "public/images/work-juice-delivery.png",
+        "category": "Screenshots"
+      }
     },
     "work-alchones-dashboard": {
       "id": "work-alchones-dashboard",
       "strategy": "generate",
       "source": "public/images/work-alchones-dashboard.png",
       "sourceHash": "e0c032e39ec197a1e544f692cc29a6341747c2bacc0560fc5581cc43c1cfa63a",
-      "configHash": "ddca9b6cd8b996baf1cd1dd2f5602f8f1bd36edb683e85ff2894be94c32d2fde",
+      "configHash": "be4631e4a6edb6b4fa0ac2be8967eb408f3f9726b9f70b8e044b91b992a64730",
       "sourceBytes": 1215871,
       "intrinsicWidth": 1536,
       "intrinsicHeight": 1024,
@@ -4240,14 +4320,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:36.177Z"
+      "updatedAt": "2026-12-03T14:25:19.118Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1VXgHufJuTrh61V44XQMAgu-EEsn4EZYe",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "e0c032e39ec197a1e544f692cc29a6341747c2bacc0560fc5581cc43c1cfa63a",
+        "expectedBytes": 1215871,
+        "restorePath": "public/images/work-alchones-dashboard.png",
+        "category": "Screenshots"
+      }
     },
     "work-alchones-payments": {
       "id": "work-alchones-payments",
       "strategy": "generate",
       "source": "public/images/work-alchones-payments.png",
       "sourceHash": "924e547a27cba1ca894bfb003bfcadef54c21994ed747d0ef5be26fdf85f747b",
-      "configHash": "701bcb9ce4de8c890a9f06131b19310a490ad045c3d97340d1ed632b809b901e",
+      "configHash": "5b560d2404294e5076bb4973e48eaf0d71bae655b94a86050d7134fa386df556",
       "sourceBytes": 1255275,
       "intrinsicWidth": 1536,
       "intrinsicHeight": 1024,
@@ -4275,14 +4365,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:36.349Z"
+      "updatedAt": "2026-12-03T14:25:19.119Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1BWZGlg3rWnR8VQdJJqnZnLNSl5ijjaVD",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "924e547a27cba1ca894bfb003bfcadef54c21994ed747d0ef5be26fdf85f747b",
+        "expectedBytes": 1255275,
+        "restorePath": "public/images/work-alchones-payments.png",
+        "category": "Screenshots"
+      }
     },
     "work-alchones-reports": {
       "id": "work-alchones-reports",
       "strategy": "generate",
       "source": "public/images/work-alchones-reports.png",
       "sourceHash": "e37aa3e17bf56085e1f884d635ee33f8aea05f8a743c57aec4d5f5ed73d91ad7",
-      "configHash": "6de5e104b5d81c2a2b11b572fca5d94e07fa5a962950711966d25fbf6de3990e",
+      "configHash": "6318d8f7eb37d21a3af0b7b85f637c9d6be2899fe4e5b413dd446814f14c5706",
       "sourceBytes": 1234115,
       "intrinsicWidth": 1536,
       "intrinsicHeight": 1024,
@@ -4310,14 +4410,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:36.515Z"
+      "updatedAt": "2026-12-03T14:25:19.119Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1ICK-0X5CKvIrhF1mMRChMs12dwJHUWQt",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "e37aa3e17bf56085e1f884d635ee33f8aea05f8a743c57aec4d5f5ed73d91ad7",
+        "expectedBytes": 1234115,
+        "restorePath": "public/images/work-alchones-reports.png",
+        "category": "Screenshots"
+      }
     },
     "work-alchones-players": {
       "id": "work-alchones-players",
       "strategy": "generate",
       "source": "public/images/work-alchones-players.png",
       "sourceHash": "79d776f4420ea167fc0c370c62629f3c9ae0df2d5e92bdb5f014e67eca7d74d1",
-      "configHash": "d7c2b859f616ee7284bdb145b406f361940b973c57ba5673ca4aa1d712727170",
+      "configHash": "9ee99f1d6ecd7c5cea530996c1be8e9feaa4b333b136467dddb43883b8889a28",
       "sourceBytes": 1192761,
       "intrinsicWidth": 1536,
       "intrinsicHeight": 1024,
@@ -4345,14 +4455,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:36.682Z"
+      "updatedAt": "2026-12-03T14:25:19.120Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1xhdAZHaI8d_TDXIY8aOi-Kn028LiP51_",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "79d776f4420ea167fc0c370c62629f3c9ae0df2d5e92bdb5f014e67eca7d74d1",
+        "expectedBytes": 1192761,
+        "restorePath": "public/images/work-alchones-players.png",
+        "category": "Screenshots"
+      }
     },
     "work-cleaningos-agenda": {
       "id": "work-cleaningos-agenda",
       "strategy": "generate",
       "source": "public/images/work-cleaningos-agenda.png",
       "sourceHash": "0eae375de98a7d10d15da04c11e0c1475f04144fda2c8142b4b5ed5dc047078f",
-      "configHash": "929d6056e5362900a678ba49daf5d1f9be0d0f5a0dc39e9e4156317cea86e231",
+      "configHash": "6ca8503ff2c87187720571ba1ad9b8551dbb95c96d969053603100dcc3f9ed15",
       "sourceBytes": 515693,
       "intrinsicWidth": 2876,
       "intrinsicHeight": 1490,
@@ -4380,14 +4500,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:37.009Z"
+      "updatedAt": "2026-12-03T14:25:19.120Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1jaXksh4BO869e5TBylvQLRKLWtdlKbHE",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "0eae375de98a7d10d15da04c11e0c1475f04144fda2c8142b4b5ed5dc047078f",
+        "expectedBytes": 515693,
+        "restorePath": "public/images/work-cleaningos-agenda.png",
+        "category": "Screenshots"
+      }
     },
     "work-cleaningos-clients": {
       "id": "work-cleaningos-clients",
       "strategy": "generate",
       "source": "public/images/work-cleaningos-clients.png",
       "sourceHash": "69cd4cd77f5f663263f685181f6bc9575ac712ed979ba9e5ab9f213f250419fe",
-      "configHash": "76bdf5d378b0030d5d13f7459d2beeeefaf5cf801e699625ceb97d9c11cf191c",
+      "configHash": "ff9ba05e60e3abd947541337769fdc02ddc7f0d53db91f4cfd815d91780c252d",
       "sourceBytes": 466462,
       "intrinsicWidth": 2870,
       "intrinsicHeight": 1484,
@@ -4415,14 +4545,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:37.328Z"
+      "updatedAt": "2026-12-03T14:25:19.121Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1oEVHaZvqY5TJ8JbE3mdT9Yw1SBVsUs7v",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "69cd4cd77f5f663263f685181f6bc9575ac712ed979ba9e5ab9f213f250419fe",
+        "expectedBytes": 466462,
+        "restorePath": "public/images/work-cleaningos-clients.png",
+        "category": "Screenshots"
+      }
     },
     "work-cleaningos-expenses": {
       "id": "work-cleaningos-expenses",
       "strategy": "generate",
       "source": "public/images/work-cleaningos-expenses.png",
       "sourceHash": "8521461a7ced85d4d25a0cc67ac464b89c991f153dcdd381495b325b90ea00b5",
-      "configHash": "cbe7c1b97745e8c224bd54bae7e5a90d1b72722dcdfdd05f031702ba16e52129",
+      "configHash": "8bf2c067af6a2a07ba25fb1cfbfc6a02aa01647805fc9f722634469e32963bbb",
       "sourceBytes": 481322,
       "intrinsicWidth": 2878,
       "intrinsicHeight": 1494,
@@ -4450,14 +4590,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:37.654Z"
+      "updatedAt": "2026-12-03T14:25:19.121Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1pgf3ocdl0yYipUy5JUK0gSH4XV1wE2ZO",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "8521461a7ced85d4d25a0cc67ac464b89c991f153dcdd381495b325b90ea00b5",
+        "expectedBytes": 481322,
+        "restorePath": "public/images/work-cleaningos-expenses.png",
+        "category": "Screenshots"
+      }
     },
     "work-lending-route": {
       "id": "work-lending-route",
       "strategy": "generate",
       "source": "public/images/work-lending-route.png",
       "sourceHash": "454f558b7fdc429138de80f0e2b2083abe71d5c30383a573e011bb39cc9d8e65",
-      "configHash": "2630dd59ad648dd90a9e92e9d2b263dc9788fea0cede669909a27d895fa364d5",
+      "configHash": "51d09676be271d0b48ddc7cb7693f7eee7d104693a74c153849a06b9e8fc9e50",
       "sourceBytes": 1501362,
       "intrinsicWidth": 1536,
       "intrinsicHeight": 1024,
@@ -4485,14 +4635,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:37.839Z"
+      "updatedAt": "2026-12-03T14:25:19.122Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1fSGaM5NoXVOQq9saG20wZMf-HPXVA3dT",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "454f558b7fdc429138de80f0e2b2083abe71d5c30383a573e011bb39cc9d8e65",
+        "expectedBytes": 1501362,
+        "restorePath": "public/images/work-lending-route.png",
+        "category": "Screenshots"
+      }
     },
     "work-lending-new-loan": {
       "id": "work-lending-new-loan",
       "strategy": "generate",
       "source": "public/images/work-lending-new-loan.png",
       "sourceHash": "405a5dd6df668df0bd2efa369240f33d7bd49d5231e71bb10b73fad04cfb77bc",
-      "configHash": "f42461c003e70fb2129c7b2ef3b3d2cf5ef6ef8fa348537e7290c2ac6b9bfa90",
+      "configHash": "d22868acca0bf88dc9cf6c5cc2bfe7a2baef3183a88d0000e1fa66184db5c4f1",
       "sourceBytes": 725982,
       "intrinsicWidth": 2880,
       "intrinsicHeight": 1490,
@@ -4520,14 +4680,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:38.200Z"
+      "updatedAt": "2026-12-03T14:25:19.122Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1JFVDn5CKslN2fEytkblAkZ0Ck35Pu752",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "405a5dd6df668df0bd2efa369240f33d7bd49d5231e71bb10b73fad04cfb77bc",
+        "expectedBytes": 725982,
+        "restorePath": "public/images/work-lending-new-loan.png",
+        "category": "Screenshots"
+      }
     },
     "work-lending-register-client": {
       "id": "work-lending-register-client",
       "strategy": "generate",
       "source": "public/images/work-lending-register-client.png",
       "sourceHash": "c00d13c75c7ebef61c047166e904a0617e488dea32030ea63ad4cf7cfaafca4b",
-      "configHash": "d43cd60529afd7268a3c0ddaaa8bb6328f0cfe96b6458a6a0c16549441c7557a",
+      "configHash": "c28b74cadb419209ba672c012ff7483e403dce07c482c276d5dfb54b11673c74",
       "sourceBytes": 717027,
       "intrinsicWidth": 2880,
       "intrinsicHeight": 1488,
@@ -4555,14 +4725,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:38.557Z"
+      "updatedAt": "2026-12-03T14:25:19.123Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1a3t4CoSCUubqT4m4mlIr3Be4DOxfkF2w",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "c00d13c75c7ebef61c047166e904a0617e488dea32030ea63ad4cf7cfaafca4b",
+        "expectedBytes": 717027,
+        "restorePath": "public/images/work-lending-register-client.png",
+        "category": "Screenshots"
+      }
     },
     "work-lending-operations": {
       "id": "work-lending-operations",
       "strategy": "generate",
       "source": "public/images/work-lending-operations.png",
       "sourceHash": "cb18f36c76d13b05792af976480a3144f59fe5ed896b43cd63ebfda1b850e0c4",
-      "configHash": "dfb3257002dba0789eab4b2fc5e24371c3ff9c96eb1c42069604a228454202d1",
+      "configHash": "58041460b6bb57381cea5ec7c7626299740113bb0782eb36cdb738a6223ea8e4",
       "sourceBytes": 579105,
       "intrinsicWidth": 2880,
       "intrinsicHeight": 1482,
@@ -4590,14 +4770,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:38.924Z"
+      "updatedAt": "2026-12-03T14:25:19.123Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1XOYJ7mSJkP_XRWkg5Z9baEF27seBvn9x",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "cb18f36c76d13b05792af976480a3144f59fe5ed896b43cd63ebfda1b850e0c4",
+        "expectedBytes": 579105,
+        "restorePath": "public/images/work-lending-operations.png",
+        "category": "Screenshots"
+      }
     },
     "work-lending-operations-2": {
       "id": "work-lending-operations-2",
       "strategy": "generate",
       "source": "public/images/work-lending-operations-2.png",
       "sourceHash": "96287c81e75942a22513178b5e7af4ab9fec4e648e35ff147cda5a011faaac72",
-      "configHash": "666e9608b502971b7dc08ce4a7619c970d1f86167cefa180a7d5369dbb15e0b4",
+      "configHash": "16e1675acc004c1b42ae650f6a25b74c731d78c17086dea08313856a65982823",
       "sourceBytes": 587233,
       "intrinsicWidth": 2880,
       "intrinsicHeight": 1478,
@@ -4625,14 +4815,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:39.285Z"
+      "updatedAt": "2026-12-03T14:25:19.124Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1v7v8LQlWuqSDFquO1VKdExI7Y3CJDrLE",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "96287c81e75942a22513178b5e7af4ab9fec4e648e35ff147cda5a011faaac72",
+        "expectedBytes": 587233,
+        "restorePath": "public/images/work-lending-operations-2.png",
+        "category": "Screenshots"
+      }
     },
     "work-lending-client": {
       "id": "work-lending-client",
       "strategy": "generate",
       "source": "public/images/work-lending-client.png",
       "sourceHash": "906897e7fef01688f4fc2273f4d116ba13ef7897c76f188ec2d3c49a5c9330a1",
-      "configHash": "5bd1ba455f0b9e1743fcfabe9da905055754b2a2d55e1bacc97ddf36064e9a08",
+      "configHash": "9c611bbd4fd80762703da39914758a7648a3bd6d17c4262aca9cbba2069b897a",
       "sourceBytes": 529485,
       "intrinsicWidth": 2878,
       "intrinsicHeight": 1486,
@@ -4660,14 +4860,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:39.641Z"
+      "updatedAt": "2026-12-03T14:25:19.124Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1CLJ2_JBOCnEjbCq17o3NdV3MOZQE3gMt",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "906897e7fef01688f4fc2273f4d116ba13ef7897c76f188ec2d3c49a5c9330a1",
+        "expectedBytes": 529485,
+        "restorePath": "public/images/work-lending-client.png",
+        "category": "Screenshots"
+      }
     },
     "work-lending-loans": {
       "id": "work-lending-loans",
       "strategy": "generate",
       "source": "public/images/work-lending-loans.png",
       "sourceHash": "07fcc4df5e061886894dba9102a37fda6d86b884a994d86eded8822d57111b8a",
-      "configHash": "65cabe26d228d17d24634e452d4c9b88fffaecfb5277eaeb7e579f2c2756a13f",
+      "configHash": "0ced313f0ceafba87105cc620a7e96754e26356979ead1ba1cf158ad1c035a31",
       "sourceBytes": 508109,
       "intrinsicWidth": 2880,
       "intrinsicHeight": 1480,
@@ -4695,14 +4905,24 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:39.997Z"
+      "updatedAt": "2026-12-03T14:25:19.125Z",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1GnnWmkLINjuHcSrzRSla8fjt7d83S0aD",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "07fcc4df5e061886894dba9102a37fda6d86b884a994d86eded8822d57111b8a",
+        "expectedBytes": 508109,
+        "restorePath": "public/images/work-lending-loans.png",
+        "category": "Screenshots"
+      }
     },
     "home-massage-services": {
       "id": "home-massage-services",
       "strategy": "direct",
       "source": "public/images/home/massage-automation-services.jpg",
       "sourceHash": "55ac83f7eeb8bc5597e39c83a7c9e60937d2f345799f655f5311e664a1b02f90",
-      "configHash": "d8ac9346cf51ac1aa3db214517f08686cab97321ef42405325801cf32ba4504c",
+      "configHash": "044c15175f5a5b033dd7c746b5b2d262a651cf52d13a03ac88de43f48f9952c4",
       "sourceBytes": 89008,
       "intrinsicWidth": 554,
       "intrinsicHeight": 1024,
@@ -4721,14 +4941,14 @@
           "format": "jpeg"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:39.998Z"
+      "updatedAt": "2026-12-03T14:20:32.103Z"
     },
     "home-massage-scheduling": {
       "id": "home-massage-scheduling",
       "strategy": "direct",
       "source": "public/images/home/massage-automation-scheduling.jpg",
       "sourceHash": "0226346f4a66c575898cb0e41997e5f7226816aa793c4bba0115ca7eeca6feac",
-      "configHash": "e3c220308a6bc8198c6818f21e9b51339d5e40e86c181c738bae2e10970491fb",
+      "configHash": "dd8d52e1a60fc4ac332193b6a06b5c63cf5f94ca4a22da451ca25b1cde3c6825",
       "sourceBytes": 57137,
       "intrinsicWidth": 534,
       "intrinsicHeight": 1024,
@@ -4747,14 +4967,14 @@
           "format": "jpeg"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:39.998Z"
+      "updatedAt": "2026-12-03T14:20:32.104Z"
     },
     "home-massage-confirmation": {
       "id": "home-massage-confirmation",
       "strategy": "direct",
       "source": "public/images/home/massage-automation-confirmation.jpg",
       "sourceHash": "4947ffc745317a9b210099f3cd0bd18d72c184031143788ba216295e194306e2",
-      "configHash": "5d551e60a9cf16db8445de1e27fd9ff3a4f65d151b1acfc550876cbe34fcc3ec",
+      "configHash": "142dc7aa29e824357a30122bb02242d2196e3d1f497399d825615066e0ea4cce",
       "sourceBytes": 53309,
       "intrinsicWidth": 556,
       "intrinsicHeight": 1024,
@@ -4773,14 +4993,14 @@
           "format": "jpeg"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:39.999Z"
+      "updatedAt": "2026-12-03T14:20:32.105Z"
     },
     "home-ordering-main": {
       "id": "home-ordering-main",
       "strategy": "direct",
       "source": "public/images/home/automated-ordering-main.jpg",
       "sourceHash": "a0c7c6fd6d317e47ef9587562fd75884f6c39a167f4642f09501cd85476c8ad0",
-      "configHash": "6f542c8ed48dc327927b9dacd04e5eefb83d9a08b1a22da527d2d775978145a1",
+      "configHash": "c3fe858cc9e28d2c3370967c543b0839f522a766a73f2b62fc421725ab83deb1",
       "sourceBytes": 98995,
       "intrinsicWidth": 533,
       "intrinsicHeight": 1024,
@@ -4799,14 +5019,14 @@
           "format": "jpeg"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:40.000Z"
+      "updatedAt": "2026-12-03T14:20:32.105Z"
     },
     "home-ordering-customize": {
       "id": "home-ordering-customize",
       "strategy": "direct",
       "source": "public/images/home/automated-ordering-customize.jpg",
       "sourceHash": "478eb119f004aadc3532cbec0066397c54848fe63990c005b641c3598b6c4ce9",
-      "configHash": "d95bae1602f977a65c7d053b80425dfcad4c26901d1f733c40fd4868ae99eb49",
+      "configHash": "228ebe75600625322fe094d2934c73869c606278b0252a70c382ff6be6fbe9a5",
       "sourceBytes": 60422,
       "intrinsicWidth": 552,
       "intrinsicHeight": 1024,
@@ -4825,14 +5045,14 @@
           "format": "jpeg"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:40.000Z"
+      "updatedAt": "2026-12-03T14:20:32.106Z"
     },
     "home-ordering-cart": {
       "id": "home-ordering-cart",
       "strategy": "direct",
       "source": "public/images/home/automated-ordering-cart.jpg",
       "sourceHash": "05bfecf8d1c02faefa8701ce30576691cb6aabe417e884d9188752e1ce225da6",
-      "configHash": "4eaa00afed11be0c2fe0d6c8f480ef58c74a0fe1c63e30979c2acc6f883cd36d",
+      "configHash": "2d9b5f8228edbf7ac1467c8f6ea3bbfea6dcedf6a868ba6a0a2c97b610c7ff9c",
       "sourceBytes": 60360,
       "intrinsicWidth": 571,
       "intrinsicHeight": 1024,
@@ -4851,14 +5071,14 @@
           "format": "jpeg"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:40.001Z"
+      "updatedAt": "2026-12-03T14:20:32.107Z"
     },
     "preserve-social-share-en": {
       "id": "preserve-social-share-en",
       "strategy": "preserve",
       "source": "public/images/social/corevia-social-share-en.png",
       "sourceHash": "1474fafbdcdfd0f9516189b864bf0db4b22f1602fc6c7f1856c3a660ffe05531",
-      "configHash": "ff8ce0e7d4d1c7db5b185b0fd22ceea34d14e826dfef750b0bc756421b46be78",
+      "configHash": "05d5693dbb32337f28215deb550a780368ccd501344dce90e050f17e6473e65a",
       "sourceBytes": 1189404,
       "intrinsicWidth": 1200,
       "intrinsicHeight": 630,
@@ -4877,7 +5097,7 @@
           "format": "png"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:40.003Z",
+      "updatedAt": "2026-12-03T14:20:32.110Z",
       "note": "Special-purpose asset; not migrated to StaticImage delivery."
     },
     "preserve-social-share-es": {
@@ -4885,7 +5105,7 @@
       "strategy": "preserve",
       "source": "public/images/social/corevia-social-share-es.png",
       "sourceHash": "c0849c4ef9a235d1e9f5361dfef0bb35b9e92e091f7ca20d2e1bb38058c09455",
-      "configHash": "455032f65e72f709c37584fad9337b13fb2c81c7e2d2b6c09078f559ea54690d",
+      "configHash": "35cd9db53ba71ea2e276a08fc31316609f9ec9cbaf130f119593fb58b9551a92",
       "sourceBytes": 1204567,
       "intrinsicWidth": 1200,
       "intrinsicHeight": 630,
@@ -4904,7 +5124,7 @@
           "format": "png"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:40.006Z",
+      "updatedAt": "2026-12-03T14:20:32.113Z",
       "note": "Special-purpose asset; not migrated to StaticImage delivery."
     },
     "preserve-insights-og-website-cost": {
@@ -4912,7 +5132,7 @@
       "strategy": "preserve",
       "source": "public/images/insights/website-cost-colombia-2026/og.jpg",
       "sourceHash": "240fac9c6076c622940af42a8e6270f4c36dbc313a9b690b371e9102dafcc3f9",
-      "configHash": "975a103aa0611bb1099e0cb0e51dd9d7d2501c50726ff08cef12badbe07dcd7e",
+      "configHash": "4497e017a2157e49fe1c74bd5f6323562a0cf1ba3e3181eb3f8174029e6c22fc",
       "sourceBytes": 95212,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 576,
@@ -4931,7 +5151,7 @@
           "format": "jpeg"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:40.007Z",
+      "updatedAt": "2026-12-03T14:20:32.114Z",
       "note": "Special-purpose asset; not migrated to StaticImage delivery."
     },
     "preserve-insights-og-automation": {
@@ -4939,7 +5159,7 @@
       "strategy": "preserve",
       "source": "public/images/insights/business-processes-automate-ai-2026/og.jpg",
       "sourceHash": "76c3ef81fc8e7c278d15a5f1dc959b85b10ecacb2a403eb419b8dcf785602a77",
-      "configHash": "a2050d69c6d6e1e77755f021051ee061b3973c52f4edd5ae73112f544da1051b",
+      "configHash": "e04ee5e2d8ecb8d30000452d47561462a78879c1dbe64316666ce6e2334d13e7",
       "sourceBytes": 117460,
       "intrinsicWidth": 1200,
       "intrinsicHeight": 630,
@@ -4958,7 +5178,7 @@
           "format": "jpeg"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:40.008Z",
+      "updatedAt": "2026-12-03T14:20:32.115Z",
       "note": "Special-purpose asset; not migrated to StaticImage delivery."
     },
     "preserve-insights-og-excel": {
@@ -4966,7 +5186,7 @@
       "strategy": "preserve",
       "source": "public/images/insights/excel-vs-custom-software/og.jpg",
       "sourceHash": "1ffd71ac32e86b56277d2b8e0898d3b6a48c92378198156ec15fd2c6defea5fa",
-      "configHash": "56a556cc55e7ca3e4c600b42aed222c4c76beea8f25c143d99337724ce4a420a",
+      "configHash": "a1230be0f843be58fc9f36b2e6de2992d31e96333bc47e67267d9ee6e416b9e7",
       "sourceBytes": 102858,
       "intrinsicWidth": 1200,
       "intrinsicHeight": 630,
@@ -4985,7 +5205,7 @@
           "format": "jpeg"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:40.009Z",
+      "updatedAt": "2026-12-03T14:20:32.116Z",
       "note": "Special-purpose asset; not migrated to StaticImage delivery."
     },
     "preserve-cinematic-poster-en": {
@@ -4993,7 +5213,7 @@
       "strategy": "preserve",
       "source": "public/cinematic/en/intro-poster.jpg",
       "sourceHash": "ed26623d39243ff48fe75b876efdb6a85b5668394521f24be4139fa49eb39abf",
-      "configHash": "305c5548e3dd9b2b4eed4fe428dcaebff2b6b72fe1ba14550b1b445748214141",
+      "configHash": "4c2cbebc5eebc5e7869b4a5236876f51befd8f82f00f6ba7bf6e3cd3d41f7fe1",
       "sourceBytes": 102019,
       "intrinsicWidth": 1280,
       "intrinsicHeight": 720,
@@ -5012,7 +5232,7 @@
           "format": "jpeg"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:40.009Z",
+      "updatedAt": "2026-12-03T14:20:32.116Z",
       "note": "Special-purpose asset; not migrated to StaticImage delivery."
     },
     "preserve-cinematic-poster-es": {
@@ -5020,7 +5240,7 @@
       "strategy": "preserve",
       "source": "public/cinematic/es/intro-mobile-poster.jpg",
       "sourceHash": "fff220db1b306928f4846f92dc972a78399a6844739c7c5f3c7f8a9ce764a823",
-      "configHash": "07a03773027fddcaf661460800f841d541b4411b68b9cd350ec0dfa67c8f0bf4",
+      "configHash": "04a5b072819c44bab0db52ab02b5e5723ae334e4b97495d5ccfb92554e147dab",
       "sourceBytes": 175507,
       "intrinsicWidth": 720,
       "intrinsicHeight": 1280,
@@ -5039,7 +5259,7 @@
           "format": "jpeg"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:40.010Z",
+      "updatedAt": "2026-12-03T14:20:32.117Z",
       "note": "Special-purpose asset; not migrated to StaticImage delivery."
     }
   },
@@ -5708,25 +5928,25 @@
       "id": "hero-devices",
       "strategy": "generate",
       "source": "public/images/hero-devices.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "hero-illustration",
       "strategy": "generate",
       "source": "public/images/hero-illustration.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "built-around-business-en",
       "strategy": "generate",
       "source": "public/images/home/built-around-business-en-transparent.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "built-around-business-es",
       "strategy": "generate",
       "source": "public/images/home/built-around-business-es-transparent.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "team-johana-arcila",
@@ -5768,109 +5988,109 @@
       "id": "work-financial-report",
       "strategy": "generate",
       "source": "public/images/work-financial-report.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-property-portfolio",
       "strategy": "generate",
       "source": "public/images/work-property-portfolio.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-vida-green-market",
       "strategy": "generate",
       "source": "public/images/work-vida-green-market.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-juice-delivery",
       "strategy": "generate",
       "source": "public/images/work-juice-delivery.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-alchones-dashboard",
       "strategy": "generate",
       "source": "public/images/work-alchones-dashboard.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-alchones-payments",
       "strategy": "generate",
       "source": "public/images/work-alchones-payments.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-alchones-reports",
       "strategy": "generate",
       "source": "public/images/work-alchones-reports.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-alchones-players",
       "strategy": "generate",
       "source": "public/images/work-alchones-players.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-cleaningos-agenda",
       "strategy": "generate",
       "source": "public/images/work-cleaningos-agenda.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-cleaningos-clients",
       "strategy": "generate",
       "source": "public/images/work-cleaningos-clients.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-cleaningos-expenses",
       "strategy": "generate",
       "source": "public/images/work-cleaningos-expenses.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-lending-route",
       "strategy": "generate",
       "source": "public/images/work-lending-route.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-lending-new-loan",
       "strategy": "generate",
       "source": "public/images/work-lending-new-loan.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-lending-register-client",
       "strategy": "generate",
       "source": "public/images/work-lending-register-client.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-lending-operations",
       "strategy": "generate",
       "source": "public/images/work-lending-operations.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-lending-operations-2",
       "strategy": "generate",
       "source": "public/images/work-lending-operations-2.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-lending-client",
       "strategy": "generate",
       "source": "public/images/work-lending-client.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "work-lending-loans",
       "strategy": "generate",
       "source": "public/images/work-lending-loans.png",
-      "archived": false
+      "archived": true
     },
     {
       "id": "home-massage-services",

@@ -1,0 +1,952 @@
+{
+  "version": 1,
+  "project": "CoreVia Software",
+  "account": "coreviasoftware1@gmail.com",
+  "rootFolderId": "1i0u1WUhhl5CcSrJky3eoj_zw0ayU2rmA",
+  "projectFolderId": "1S2gYkSkjP7lb-w8G5A7YTqP6vsbSDZ2z",
+  "updatedAt": "2026-12-03T14:19:35.355670+00:00",
+  "entries": [
+    {
+      "originalRepositoryPath": "public/corevia-logo.png",
+      "filename": "corevia-logo.png",
+      "assetCategory": "Branding",
+      "googleDriveFileId": "1J80UGkEBwGJpGB7fPtYNOF1tCB8FkdtT",
+      "googleDriveParentFolderId": "1ET52ALGLx1YJSNJl3RjMcAGixwyOkBso",
+      "originalByteSize": 64533,
+      "sha256": "3b6a399edb04d748091fe8aee03da31043e9b9e575206c6373d5fd2aee048f72",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 295,
+        "height": 295
+      },
+      "hasAlpha": true,
+      "relatedSharpJobId": null,
+      "relatedOptimizedOutputs": [],
+      "relatedOptimizedOutputSha256": [],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-brand-archive",
+      "restorationInstructions": "Download Drive file 1J80UGkEBwGJpGB7fPtYNOF1tCB8FkdtT to public/corevia-logo.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-cleaningos-clients.png",
+      "filename": "work-cleaningos-clients.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1oEVHaZvqY5TJ8JbE3mdT9Yw1SBVsUs7v",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 466462,
+      "sha256": "69cd4cd77f5f663263f685181f6bc9575ac712ed979ba9e5ab9f213f250419fe",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 2870,
+        "height": 1484
+      },
+      "hasAlpha": true,
+      "relatedSharpJobId": "work-cleaningos-clients",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-cleaningos-clients@750.webp",
+        "/images/optimized/work-cleaningos-clients@1280.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "e3389f7130ceeb5dd57383a47ec7de377c7db8a5c6b4e6ef48b34c5855bcf323",
+        "c67c4f69b1267414594d8d4aaec9d8d38419314fea16924e61d98cefbc5060a5"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1oEVHaZvqY5TJ8JbE3mdT9Yw1SBVsUs7v to public/images/work-cleaningos-clients.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-cleaningos-expenses.png",
+      "filename": "work-cleaningos-expenses.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1pgf3ocdl0yYipUy5JUK0gSH4XV1wE2ZO",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 481322,
+      "sha256": "8521461a7ced85d4d25a0cc67ac464b89c991f153dcdd381495b325b90ea00b5",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 2878,
+        "height": 1494
+      },
+      "hasAlpha": true,
+      "relatedSharpJobId": "work-cleaningos-expenses",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-cleaningos-expenses@750.webp",
+        "/images/optimized/work-cleaningos-expenses@1280.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "83ffac43bd51eda627c291ef8e9b05e014736ab8ba7dd9910415dc2836bab3fc",
+        "abd1fdbca007830547668c9538f216199cbf91f0396489e0e04ab7d3e64539a8"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1pgf3ocdl0yYipUy5JUK0gSH4XV1wE2ZO to public/images/work-cleaningos-expenses.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-lending-loans.png",
+      "filename": "work-lending-loans.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1GnnWmkLINjuHcSrzRSla8fjt7d83S0aD",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 508109,
+      "sha256": "07fcc4df5e061886894dba9102a37fda6d86b884a994d86eded8822d57111b8a",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 2880,
+        "height": 1480
+      },
+      "hasAlpha": true,
+      "relatedSharpJobId": "work-lending-loans",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-lending-loans@960.webp",
+        "/images/optimized/work-lending-loans@1600.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "fcf42417020334a59bc4eb96f4cbb51e88bed609149781c8c9b34f02ca477a4b",
+        "00e5a87ae4e4a0acf561a8539980e287c20eeb60b1c0d711281076d15f3b4bad"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1GnnWmkLINjuHcSrzRSla8fjt7d83S0aD to public/images/work-lending-loans.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-cleaningos-agenda.png",
+      "filename": "work-cleaningos-agenda.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1jaXksh4BO869e5TBylvQLRKLWtdlKbHE",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 515693,
+      "sha256": "0eae375de98a7d10d15da04c11e0c1475f04144fda2c8142b4b5ed5dc047078f",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 2876,
+        "height": 1490
+      },
+      "hasAlpha": true,
+      "relatedSharpJobId": "work-cleaningos-agenda",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-cleaningos-agenda@750.webp",
+        "/images/optimized/work-cleaningos-agenda@1280.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "6a6c96c749ce10d5bc881c8ffceb31f09426d08158b69f8b10c89f584c7817ef",
+        "845f5df912eacfe4d0a53b460c7066973f74ee0d7fed912a4859436e43aaedb8"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1jaXksh4BO869e5TBylvQLRKLWtdlKbHE to public/images/work-cleaningos-agenda.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-lending-client.png",
+      "filename": "work-lending-client.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1CLJ2_JBOCnEjbCq17o3NdV3MOZQE3gMt",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 529485,
+      "sha256": "906897e7fef01688f4fc2273f4d116ba13ef7897c76f188ec2d3c49a5c9330a1",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 2878,
+        "height": 1486
+      },
+      "hasAlpha": true,
+      "relatedSharpJobId": "work-lending-client",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-lending-client@960.webp",
+        "/images/optimized/work-lending-client@1600.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "d7df34def1fc5d038551116861720e3136efc767f3c5ef5460de38d97eb63153",
+        "bc5e43bd414a1f83cddbda3c13e42bb8969665a55b791848c00a0baffd3dbdab"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1CLJ2_JBOCnEjbCq17o3NdV3MOZQE3gMt to public/images/work-lending-client.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-financial-report.png",
+      "filename": "work-financial-report.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1ppw6_I3Jl54gy3a8lvNa47KcC-5MZsML",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 533220,
+      "sha256": "8f57ecb475ed29b7229ca4613389674e3ad1ed63fec63115edfddd0a65f0464f",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 2876,
+        "height": 1482
+      },
+      "hasAlpha": true,
+      "relatedSharpJobId": "work-financial-report",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-financial-report@750.webp",
+        "/images/optimized/work-financial-report@1280.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "31c2ddbbba3b6a39986149e76e2ef89280e8fff49f772ea13a3f6d82b0ddfd27",
+        "2502be084f2015e413ff2aa3d626d62a4e265afa984a91a85e76043bd72d56ed"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1ppw6_I3Jl54gy3a8lvNa47KcC-5MZsML to public/images/work-financial-report.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-lending-operations.png",
+      "filename": "work-lending-operations.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1XOYJ7mSJkP_XRWkg5Z9baEF27seBvn9x",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 579105,
+      "sha256": "cb18f36c76d13b05792af976480a3144f59fe5ed896b43cd63ebfda1b850e0c4",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 2880,
+        "height": 1482
+      },
+      "hasAlpha": true,
+      "relatedSharpJobId": "work-lending-operations",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-lending-operations@960.webp",
+        "/images/optimized/work-lending-operations@1600.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "4ac4b5505165f376b27b8e65e434bf8a37e496ca622600d299c7d1f9d966175f",
+        "17bc12f500d5f16dd11375080d90fd56c4f5a06e395e66d1166d0f13e189f1a9"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1XOYJ7mSJkP_XRWkg5Z9baEF27seBvn9x to public/images/work-lending-operations.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-lending-operations-2.png",
+      "filename": "work-lending-operations-2.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1v7v8LQlWuqSDFquO1VKdExI7Y3CJDrLE",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 587233,
+      "sha256": "96287c81e75942a22513178b5e7af4ab9fec4e648e35ff147cda5a011faaac72",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 2880,
+        "height": 1478
+      },
+      "hasAlpha": true,
+      "relatedSharpJobId": "work-lending-operations-2",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-lending-operations-2@960.webp",
+        "/images/optimized/work-lending-operations-2@1600.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "d98b4bdb839fd68fc6aaa6e1c82309fb86671bee004b016f6c0e506c463192cc",
+        "214b9f7020cda9c3b434aeef107425741e94ca508981067370d6cb42188233ab"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1v7v8LQlWuqSDFquO1VKdExI7Y3CJDrLE to public/images/work-lending-operations-2.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/logos/COREVIA FLAVICON 1200X630.png",
+      "filename": "COREVIA FLAVICON 1200X630.png",
+      "assetCategory": "Branding",
+      "googleDriveFileId": "12WZ64mH2GhG9nkkg-R6PUHAHhJr7UtnM",
+      "googleDriveParentFolderId": "1ET52ALGLx1YJSNJl3RjMcAGixwyOkBso",
+      "originalByteSize": 706881,
+      "sha256": "cc7c92a375b67b7db2cf3409b0f02a02fb2c818b3ebd841ff0da8e8ff4d82b06",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 1731,
+        "height": 909
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": null,
+      "relatedOptimizedOutputs": [],
+      "relatedOptimizedOutputSha256": [],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-brand-archive",
+      "restorationInstructions": "Download Drive file 12WZ64mH2GhG9nkkg-R6PUHAHhJr7UtnM to public/logos/COREVIA FLAVICON 1200X630.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-lending-register-client.png",
+      "filename": "work-lending-register-client.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1a3t4CoSCUubqT4m4mlIr3Be4DOxfkF2w",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 717027,
+      "sha256": "c00d13c75c7ebef61c047166e904a0617e488dea32030ea63ad4cf7cfaafca4b",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 2880,
+        "height": 1488
+      },
+      "hasAlpha": true,
+      "relatedSharpJobId": "work-lending-register-client",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-lending-register-client@960.webp",
+        "/images/optimized/work-lending-register-client@1600.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "5ee3e8438d6e19b39acd5f74d4ca3a6f740b5f50b781ca2802022d992d12beee",
+        "b112f11812edb41f169e4a74a7de9f7e21d811ad60d7606d2f37602d17d17d72"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1a3t4CoSCUubqT4m4mlIr3Be4DOxfkF2w to public/images/work-lending-register-client.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-lending-new-loan.png",
+      "filename": "work-lending-new-loan.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1JFVDn5CKslN2fEytkblAkZ0Ck35Pu752",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 725982,
+      "sha256": "405a5dd6df668df0bd2efa369240f33d7bd49d5231e71bb10b73fad04cfb77bc",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 2880,
+        "height": 1490
+      },
+      "hasAlpha": true,
+      "relatedSharpJobId": "work-lending-new-loan",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-lending-new-loan@960.webp",
+        "/images/optimized/work-lending-new-loan@1600.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "69fb4e2610c7dca7551fb4fe0b8ba49f0e7e444f4471f545b7a263db8da0ce09",
+        "cc847c75b394fc5038fe8886c9d0f396bd6ebe32e2e36bd368921c6ffeeb5401"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1JFVDn5CKslN2fEytkblAkZ0Ck35Pu752 to public/images/work-lending-new-loan.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/home/built-around-business-en-transparent.png",
+      "filename": "built-around-business-en-transparent.png",
+      "assetCategory": "Branding",
+      "googleDriveFileId": "1hKLgGU5TjrhPQuNCzPH2SnLZDgkQBwPb",
+      "googleDriveParentFolderId": "1ET52ALGLx1YJSNJl3RjMcAGixwyOkBso",
+      "originalByteSize": 787432,
+      "sha256": "8174cd24e1c60b4462459d5375af5d8a0c9a928dfa418dcfa3a5ca8390299e7b",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 1024,
+        "height": 866
+      },
+      "hasAlpha": true,
+      "relatedSharpJobId": "built-around-business-en",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/built-around-business-en@640.webp",
+        "/images/optimized/built-around-business-en@1024.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "761d8772b71ac6b726f1e880838564c405506dce20673e1215ce48430319528f",
+        "f7cbbfc8561f97ef6824c1163b784c8b8413f3a418042567f8bcace2ea48da7f"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1hKLgGU5TjrhPQuNCzPH2SnLZDgkQBwPb to public/images/home/built-around-business-en-transparent.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/home/built-around-business-es-transparent.png",
+      "filename": "built-around-business-es-transparent.png",
+      "assetCategory": "Branding",
+      "googleDriveFileId": "1JASf2Evh4ZsLyvXRahdrtyyFPIuGxJiv",
+      "googleDriveParentFolderId": "1ET52ALGLx1YJSNJl3RjMcAGixwyOkBso",
+      "originalByteSize": 802481,
+      "sha256": "a872adc7befe3149cc8331a0db1446769a02ccd96a22b7ac9211d4b6ff9946b0",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 1024,
+        "height": 866
+      },
+      "hasAlpha": true,
+      "relatedSharpJobId": "built-around-business-es",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/built-around-business-es@640.webp",
+        "/images/optimized/built-around-business-es@1024.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "db1042b95c85d509818760b9228d32733dcbf538754ec60b527e554121616917",
+        "b86ea46dd7ac03157dd27e493edcff0d3b28e829d0d6291abbb0ace0a03ad1aa"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1JASf2Evh4ZsLyvXRahdrtyyFPIuGxJiv to public/images/home/built-around-business-es-transparent.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/logos/COREVIA FLAVICON SQUARE.png",
+      "filename": "COREVIA FLAVICON SQUARE.png",
+      "assetCategory": "Branding",
+      "googleDriveFileId": "1RMVLujwSf-4PNERRiv6jKSxGN1Q5jwV1",
+      "googleDriveParentFolderId": "1ET52ALGLx1YJSNJl3RjMcAGixwyOkBso",
+      "originalByteSize": 858056,
+      "sha256": "6cd2b6b353fcc3bcb815187b7005ba98b22d1afb698248d94699237de15253fd",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": null,
+      "relatedOptimizedOutputs": [],
+      "relatedOptimizedOutputSha256": [],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-brand-archive",
+      "restorationInstructions": "Download Drive file 1RMVLujwSf-4PNERRiv6jKSxGN1Q5jwV1 to public/logos/COREVIA FLAVICON SQUARE.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-juice-delivery.png",
+      "filename": "work-juice-delivery.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1iMarAlckB1hlVPzxpoulKWWBzFA9zKfq",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 992922,
+      "sha256": "2e513ab1bedd848a8e9bb10fa6b114213b682414333782903b52dfd2ce0ef6d7",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 1797,
+        "height": 875
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "work-juice-delivery",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-juice-delivery@750.webp",
+        "/images/optimized/work-juice-delivery@1280.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "736cfd039027cfb48839ade9cbbb695f1a5a2e77e4adf1f65daf6b4d7812cd04",
+        "f939d5021badf39a880d841200959140b295e1b441b4a17dcac4cc9b2d867ce4"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1iMarAlckB1hlVPzxpoulKWWBzFA9zKfq to public/images/work-juice-delivery.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-vida-green-market.png",
+      "filename": "work-vida-green-market.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1Yq8IK6rym1zaLR39QQhXPpaLnnywbjHt",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 1071452,
+      "sha256": "f3b43b1a2b61b375d47bfd3281863bcfbe922c1469e27df28f50433da327ac75",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "work-vida-green-market",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-vida-green-market@750.webp",
+        "/images/optimized/work-vida-green-market@1280.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "d99ec4f5bc779049957462390763969b23f0fcd27ab84942bb3ff31f3badb1e6",
+        "ba6bf67528716e0244c7b5096d2808c6ce8236680a1f11bcbd2ed04cca207c60"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1Yq8IK6rym1zaLR39QQhXPpaLnnywbjHt to public/images/work-vida-green-market.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-property-portfolio.png",
+      "filename": "work-property-portfolio.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1VydhtXyGQtUXLjBO1Ba2BJ343ThpejO7",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 1092393,
+      "sha256": "0f42223cad8d8563d60e67b6deef140fb014e5aec53266334ae6d81dd61bef84",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "work-property-portfolio",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-property-portfolio@750.webp",
+        "/images/optimized/work-property-portfolio@1280.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "04868396d8078309b0e462a91f238b3710a5771c4ccb2784768bc8c3925ee16f",
+        "0bc225d26808200ca7fa8d48193af427632298e9996b62e080aba75545c970da"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1VydhtXyGQtUXLjBO1Ba2BJ343ThpejO7 to public/images/work-property-portfolio.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-alchones-players.png",
+      "filename": "work-alchones-players.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1xhdAZHaI8d_TDXIY8aOi-Kn028LiP51_",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 1192761,
+      "sha256": "79d776f4420ea167fc0c370c62629f3c9ae0df2d5e92bdb5f014e67eca7d74d1",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "work-alchones-players",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-alchones-players@750.webp",
+        "/images/optimized/work-alchones-players@1280.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "82020e0aad14c9901dfbcffbb6cd526251762367b44525adb4e6fdb0432d25c1",
+        "856e9f5e2a26cfa59af08b024390af22e311e93df7893521e219f4bd6a961a8e"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1xhdAZHaI8d_TDXIY8aOi-Kn028LiP51_ to public/images/work-alchones-players.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-alchones-dashboard.png",
+      "filename": "work-alchones-dashboard.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1VXgHufJuTrh61V44XQMAgu-EEsn4EZYe",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 1215871,
+      "sha256": "e0c032e39ec197a1e544f692cc29a6341747c2bacc0560fc5581cc43c1cfa63a",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "work-alchones-dashboard",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-alchones-dashboard@750.webp",
+        "/images/optimized/work-alchones-dashboard@1280.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "5c4ad131431b0d77dc27754d87aafc96f082739a90f02f1f669411d0f8a896a0",
+        "06d1b432d9565ec9aa7b8593ea7a521b4c1770e1f80349f6aa04c90e6fcc9d08"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1VXgHufJuTrh61V44XQMAgu-EEsn4EZYe to public/images/work-alchones-dashboard.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-alchones-reports.png",
+      "filename": "work-alchones-reports.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1ICK-0X5CKvIrhF1mMRChMs12dwJHUWQt",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 1234115,
+      "sha256": "e37aa3e17bf56085e1f884d635ee33f8aea05f8a743c57aec4d5f5ed73d91ad7",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "work-alchones-reports",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-alchones-reports@750.webp",
+        "/images/optimized/work-alchones-reports@1280.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "a6654a9e63c7373bfc05c39ebd0f0afe895d60d9478cf2ffd95abb042250464e",
+        "eb6cab532a84aa716133ab0f011bc6648e6d1d5e7ba064d9d2cfd543ccd834b2"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1ICK-0X5CKvIrhF1mMRChMs12dwJHUWQt to public/images/work-alchones-reports.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-alchones-payments.png",
+      "filename": "work-alchones-payments.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1BWZGlg3rWnR8VQdJJqnZnLNSl5ijjaVD",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 1255275,
+      "sha256": "924e547a27cba1ca894bfb003bfcadef54c21994ed747d0ef5be26fdf85f747b",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "work-alchones-payments",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-alchones-payments@750.webp",
+        "/images/optimized/work-alchones-payments@1280.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "ab5d4a55d2ad4f16c5344d0ca57fb140ceaefd217b8329eabcc12a55887a06e3",
+        "3be8ae25719f2d359c0c74e9da562530381634d392a74b304fa1b8e21780baa5"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1BWZGlg3rWnR8VQdJJqnZnLNSl5ijjaVD to public/images/work-alchones-payments.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/work-lending-route.png",
+      "filename": "work-lending-route.png",
+      "assetCategory": "Screenshots",
+      "googleDriveFileId": "1fSGaM5NoXVOQq9saG20wZMf-HPXVA3dT",
+      "googleDriveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+      "originalByteSize": 1501362,
+      "sha256": "454f558b7fdc429138de80f0e2b2083abe71d5c30383a573e011bb39cc9d8e65",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "work-lending-route",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/work-lending-route@750.webp",
+        "/images/optimized/work-lending-route@1280.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "d994fe6278ea68407214beb0fd709e499bfd0deb890620fedfe34a40de29cd2e",
+        "3d49971b739c001830b28af0dfe44f98ed0eb8ff35a96640ea80f8b45d36953a"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1fSGaM5NoXVOQq9saG20wZMf-HPXVA3dT to public/images/work-lending-route.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/hero-illustration.png",
+      "filename": "hero-illustration.png",
+      "assetCategory": "Branding",
+      "googleDriveFileId": "1r_xa9mIvND6NhRAE4roj5PebzDAoZUqZ",
+      "googleDriveParentFolderId": "1ET52ALGLx1YJSNJl3RjMcAGixwyOkBso",
+      "originalByteSize": 2043321,
+      "sha256": "1b398581fdfa167da03857b54777b6b43316c9ff2cee0c1ac86820579cf83ed1",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "hero-illustration",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/hero-illustration@640.webp",
+        "/images/optimized/hero-illustration@960.webp",
+        "/images/optimized/hero-illustration@1280.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "81054db05f51df196ca74846b3ff79ecd06ff2c629aa5eb998aa067f62cdef42",
+        "3f744a30a0c6692cfafab6ad5680b35e0d6a2a6e69111571a04dd20aec1639f2",
+        "a2b0d230c54a3eb662e7192811919a4f53992214cf0e41b27f5362260ecea254"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1r_xa9mIvND6NhRAE4roj5PebzDAoZUqZ to public/images/hero-illustration.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/images/hero-devices.png",
+      "filename": "hero-devices.png",
+      "assetCategory": "Branding",
+      "googleDriveFileId": "1ZIJlWxCTIK7Wixya7N0YmwJmbYu2ke_h",
+      "googleDriveParentFolderId": "1ET52ALGLx1YJSNJl3RjMcAGixwyOkBso",
+      "originalByteSize": 2076677,
+      "sha256": "5847ac38ba53a47d65fe185e019bac1bdd7a3d44420640bebc8aa557350db30e",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "hero-devices",
+      "relatedOptimizedOutputs": [
+        "/images/optimized/hero-devices@640.webp",
+        "/images/optimized/hero-devices@960.webp",
+        "/images/optimized/hero-devices@1280.webp"
+      ],
+      "relatedOptimizedOutputSha256": [
+        "6694c176d67c512fad7478d45b4a79e7467e14577b8e2445ad8793815aad7252",
+        "b7c281ef0bc7d71e6f787caa16881aef0bf9ea214c3dd39508bf86463abc6da4",
+        "d6a210c70ae7457efb614515c40e65f82ff4a5b36a86df4fe4106c49727acc28"
+      ],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-batch-a",
+      "restorationInstructions": "Download Drive file 1ZIJlWxCTIK7Wixya7N0YmwJmbYu2ke_h to public/images/hero-devices.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "public/logos/COREVIA LOGO SVG.png",
+      "filename": "COREVIA LOGO SVG.png",
+      "assetCategory": "Branding",
+      "googleDriveFileId": "1RP-dJOXTw9cvTbMBAwJieW4lO-p41rcv",
+      "googleDriveParentFolderId": "1ET52ALGLx1YJSNJl3RjMcAGixwyOkBso",
+      "originalByteSize": 2090332,
+      "sha256": "5960b0e27082ed94eaa7b1a893bee7ca440acb266886a82377ed8c86560d6c0c",
+      "mimeType": "image/png",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "hasAlpha": true,
+      "relatedSharpJobId": null,
+      "relatedOptimizedOutputs": [],
+      "relatedOptimizedOutputSha256": [],
+      "backupVerifiedAt": "2026-12-03T14:20:00Z",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-brand-archive",
+      "restorationInstructions": "Download Drive file 1RP-dJOXTw9cvTbMBAwJieW4lO-p41rcv to public/logos/COREVIA LOGO SVG.png then run npm run images:optimize",
+      "localDeletionStatus": "removed",
+      "localDeletedAt": "2026-12-03T14:22:00Z"
+    }
+  ]
+}

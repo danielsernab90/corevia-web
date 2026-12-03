@@ -10,7 +10,7 @@
 
 ## Add a new image
 
-1. Place the master under `public/images/...` (never delete masters after processing).
+1. Place the master under `public/images/...` (keep local until a verified external backup is authorized).
 2. Register it:
    - Marketing/insights/brand: add a job to `MANUAL_JOBS` in `scripts/optimize-images.mjs`.
    - Portfolio screenshots: add the file to `lib/portfolio/registry.data.json` (jobs are derived with documented heuristics).
@@ -38,6 +38,8 @@
 - Do **not** regenerate the full library on every Vercel build — run locally/CI when sources change.
 - Every output records `sha256` + `bytes` + dimensions + format. Validation detects same-size corruption.
 - Never regenerate from a lossy derivative when the original master is externally archived and unavailable.
+- Offline masters are listed in `image-external-masters.json` (`archived` + Drive file IDs). Optimize skips intact outputs without contacting Drive.
+- Restore a master from Drive to `externalBackup.restorePath`, verify SHA-256, then re-run optimize if regeneration is required.
 
 ## Verify static delivery
 

@@ -59,6 +59,27 @@ test("insights featured webp is registered as direct", () => {
   assert.ok(featured.outputs[0].sha256);
 });
 
+test("external master catalog marks Batch A jobs archived with Drive IDs", () => {
+  const catalogPath = join(root, "image-external-masters.json");
+  assert.equal(existsSync(catalogPath), true);
+  const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
+  assert.ok((catalog.masters ?? []).length >= 20);
+  const hero = catalog.masters.find((m) => m.jobId === "hero-devices");
+  assert.equal(hero?.archived, true);
+  assert.equal(hero?.externalBackup?.provider, "google-drive");
+  assert.ok(hero?.externalBackup?.driveFileId);
+  assert.equal(hero?.externalBackup?.expectedSha256?.length, 64);
+  assert.equal(existsSync(join(root, hero.externalBackup.restorePath)), false);
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  for (const out of manifest.images["hero-devices"].outputs) {
+    assert.equal(
+      existsSync(join(root, "public", out.path.replace(/^\//, ""))),
+      true
+    );
+    assert.equal(out.sha256.length, 64);
+  }
+});
+
 test("portfolio generate clamps oversized widths to intrinsic (lightbox)", () => {
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   const montana = manifest.images["portfolio-montana-inmobiliaria-image-1-07-40"];

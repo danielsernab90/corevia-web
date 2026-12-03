@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T14:19:35.355670+00:00",
+  "projectFolderId": "1S2gYkSkjP7lb-w8G5A7YTqP6vsbSDZ2z",
+  "originalImageMastersFolderId": "1MypEI8ycBfTYlACJWIxL_UEzNoO5Hu0n",
+  "masters": [
+    {
+      "jobId": "work-cleaningos-clients",
+      "source": "public/images/work-cleaningos-clients.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1oEVHaZvqY5TJ8JbE3mdT9Yw1SBVsUs7v",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "69cd4cd77f5f663263f685181f6bc9575ac712ed979ba9e5ab9f213f250419fe",
+        "expectedBytes": 466462,
+        "restorePath": "public/images/work-cleaningos-clients.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "work-cleaningos-expenses",
+      "source": "public/images/work-cleaningos-expenses.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1pgf3ocdl0yYipUy5JUK0gSH4XV1wE2ZO",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "8521461a7ced85d4d25a0cc67ac464b89c991f153dcdd381495b325b90ea00b5",
+        "expectedBytes": 481322,
+        "restorePath": "public/images/work-cleaningos-expenses.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "work-lending-loans",
+      "source": "public/images/work-lending-loans.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1GnnWmkLINjuHcSrzRSla8fjt7d83S0aD",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "07fcc4df5e061886894dba9102a37fda6d86b884a994d86eded8822d57111b8a",
+        "expectedBytes": 508109,
+        "restorePath": "public/images/work-lending-loans.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "work-cleaningos-agenda",
+      "source": "public/images/work-cleaningos-agenda.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1jaXksh4BO869e5TBylvQLRKLWtdlKbHE",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "0eae375de98a7d10d15da04c11e0c1475f04144fda2c8142b4b5ed5dc047078f",
+        "expectedBytes": 515693,
+        "restorePath": "public/images/work-cleaningos-agenda.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "work-lending-client",
+      "source": "public/images/work-lending-client.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1CLJ2_JBOCnEjbCq17o3NdV3MOZQE3gMt",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "906897e7fef01688f4fc2273f4d116ba13ef7897c76f188ec2d3c49a5c9330a1",
+        "expectedBytes": 529485,
+        "restorePath": "public/images/work-lending-client.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "work-financial-report",
+      "source": "public/images/work-financial-report.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1ppw6_I3Jl54gy3a8lvNa47KcC-5MZsML",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "8f57ecb475ed29b7229ca4613389674e3ad1ed63fec63115edfddd0a65f0464f",
+        "expectedBytes": 533220,
+        "restorePath": "public/images/work-financial-report.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "work-lending-operations",
+      "source": "public/images/work-lending-operations.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1XOYJ7mSJkP_XRWkg5Z9baEF27seBvn9x",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "cb18f36c76d13b05792af976480a3144f59fe5ed896b43cd63ebfda1b850e0c4",
+        "expectedBytes": 579105,
+        "restorePath": "public/images/work-lending-operations.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "work-lending-operations-2",
+      "source": "public/images/work-lending-operations-2.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1v7v8LQlWuqSDFquO1VKdExI7Y3CJDrLE",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "96287c81e75942a22513178b5e7af4ab9fec4e648e35ff147cda5a011faaac72",
+        "expectedBytes": 587233,
+        "restorePath": "public/images/work-lending-operations-2.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "work-lending-register-client",
+      "source": "public/images/work-lending-register-client.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1a3t4CoSCUubqT4m4mlIr3Be4DOxfkF2w",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "c00d13c75c7ebef61c047166e904a0617e488dea32030ea63ad4cf7cfaafca4b",
+        "expectedBytes": 717027,
+        "restorePath": "public/images/work-lending-register-client.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "work-lending-new-loan",
+      "source": "public/images/work-lending-new-loan.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1JFVDn5CKslN2fEytkblAkZ0Ck35Pu752",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "405a5dd6df668df0bd2efa369240f33d7bd49d5231e71bb10b73fad04cfb77bc",
+        "expectedBytes": 725982,
+        "restorePath": "public/images/work-lending-new-loan.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "built-around-business-en",
+      "source": "public/images/home/built-around-business-en-transparent.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1hKLgGU5TjrhPQuNCzPH2SnLZDgkQBwPb",
+        "driveParentFolderId": "1ET52ALGLx1YJSNJl3RjMcAGixwyOkBso",
+        "expectedSha256": "8174cd24e1c60b4462459d5375af5d8a0c9a928dfa418dcfa3a5ca8390299e7b",
+        "expectedBytes": 787432,
+        "restorePath": "public/images/home/built-around-business-en-transparent.png",
+        "category": "Branding"
+      }
+    },
+    {
+      "jobId": "built-around-business-es",
+      "source": "public/images/home/built-around-business-es-transparent.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1JASf2Evh4ZsLyvXRahdrtyyFPIuGxJiv",
+        "driveParentFolderId": "1ET52ALGLx1YJSNJl3RjMcAGixwyOkBso",
+        "expectedSha256": "a872adc7befe3149cc8331a0db1446769a02ccd96a22b7ac9211d4b6ff9946b0",
+        "expectedBytes": 802481,
+        "restorePath": "public/images/home/built-around-business-es-transparent.png",
+        "category": "Branding"
+      }
+    },
+    {
+      "jobId": "work-juice-delivery",
+      "source": "public/images/work-juice-delivery.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1iMarAlckB1hlVPzxpoulKWWBzFA9zKfq",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "2e513ab1bedd848a8e9bb10fa6b114213b682414333782903b52dfd2ce0ef6d7",
+        "expectedBytes": 992922,
+        "restorePath": "public/images/work-juice-delivery.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "work-vida-green-market",
+      "source": "public/images/work-vida-green-market.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1Yq8IK6rym1zaLR39QQhXPpaLnnywbjHt",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "f3b43b1a2b61b375d47bfd3281863bcfbe922c1469e27df28f50433da327ac75",
+        "expectedBytes": 1071452,
+        "restorePath": "public/images/work-vida-green-market.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "work-property-portfolio",
+      "source": "public/images/work-property-portfolio.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1VydhtXyGQtUXLjBO1Ba2BJ343ThpejO7",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "0f42223cad8d8563d60e67b6deef140fb014e5aec53266334ae6d81dd61bef84",
+        "expectedBytes": 1092393,
+        "restorePath": "public/images/work-property-portfolio.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "work-alchones-players",
+      "source": "public/images/work-alchones-players.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1xhdAZHaI8d_TDXIY8aOi-Kn028LiP51_",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "79d776f4420ea167fc0c370c62629f3c9ae0df2d5e92bdb5f014e67eca7d74d1",
+        "expectedBytes": 1192761,
+        "restorePath": "public/images/work-alchones-players.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "work-alchones-dashboard",
+      "source": "public/images/work-alchones-dashboard.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1VXgHufJuTrh61V44XQMAgu-EEsn4EZYe",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "e0c032e39ec197a1e544f692cc29a6341747c2bacc0560fc5581cc43c1cfa63a",
+        "expectedBytes": 1215871,
+        "restorePath": "public/images/work-alchones-dashboard.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "work-alchones-reports",
+      "source": "public/images/work-alchones-reports.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1ICK-0X5CKvIrhF1mMRChMs12dwJHUWQt",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "e37aa3e17bf56085e1f884d635ee33f8aea05f8a743c57aec4d5f5ed73d91ad7",
+        "expectedBytes": 1234115,
+        "restorePath": "public/images/work-alchones-reports.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "work-alchones-payments",
+      "source": "public/images/work-alchones-payments.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1BWZGlg3rWnR8VQdJJqnZnLNSl5ijjaVD",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "924e547a27cba1ca894bfb003bfcadef54c21994ed747d0ef5be26fdf85f747b",
+        "expectedBytes": 1255275,
+        "restorePath": "public/images/work-alchones-payments.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "work-lending-route",
+      "source": "public/images/work-lending-route.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1fSGaM5NoXVOQq9saG20wZMf-HPXVA3dT",
+        "driveParentFolderId": "1kGelyuTSryWgI-myKLJDIu7P6PpKbik8",
+        "expectedSha256": "454f558b7fdc429138de80f0e2b2083abe71d5c30383a573e011bb39cc9d8e65",
+        "expectedBytes": 1501362,
+        "restorePath": "public/images/work-lending-route.png",
+        "category": "Screenshots"
+      }
+    },
+    {
+      "jobId": "hero-illustration",
+      "source": "public/images/hero-illustration.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1r_xa9mIvND6NhRAE4roj5PebzDAoZUqZ",
+        "driveParentFolderId": "1ET52ALGLx1YJSNJl3RjMcAGixwyOkBso",
+        "expectedSha256": "1b398581fdfa167da03857b54777b6b43316c9ff2cee0c1ac86820579cf83ed1",
+        "expectedBytes": 2043321,
+        "restorePath": "public/images/hero-illustration.png",
+        "category": "Branding"
+      }
+    },
+    {
+      "jobId": "hero-devices",
+      "source": "public/images/hero-devices.png",
+      "archived": true,
+      "externalBackup": {
+        "provider": "google-drive",
+        "driveFileId": "1ZIJlWxCTIK7Wixya7N0YmwJmbYu2ke_h",
+        "driveParentFolderId": "1ET52ALGLx1YJSNJl3RjMcAGixwyOkBso",
+        "expectedSha256": "5847ac38ba53a47d65fe185e019bac1bdd7a3d44420640bebc8aa557350db30e",
+        "expectedBytes": 2076677,
+        "restorePath": "public/images/hero-devices.png",
+        "category": "Branding"
+      }
+    }
+  ]
+}

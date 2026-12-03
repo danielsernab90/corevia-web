@@ -29,9 +29,37 @@ import sharp from "sharp";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const MANIFEST_PATH = path.join(ROOT, "image-manifest.json");
+const EXTERNAL_MASTERS_PATH = path.join(ROOT, "image-external-masters.json");
 const OUT_DIR = path.join(ROOT, "public", "images", "optimized");
 const DOCS_PATH = path.join(ROOT, "docs", "IMAGE_OPTIMIZATION.md");
 const REGISTRY_PATH = path.join(ROOT, "lib", "portfolio", "registry.data.json");
+
+async function loadExternalMasterOverlays() {
+  try {
+    const raw = await fs.readFile(EXTERNAL_MASTERS_PATH, "utf8");
+    const data = JSON.parse(raw);
+    const byJobId = new Map();
+    for (const master of data.masters ?? []) {
+      if (!master?.jobId) continue;
+      byJobId.set(master.jobId, master);
+    }
+    return byJobId;
+  } catch {
+    return new Map();
+  }
+}
+
+function applyExternalMasterOverlay(job, overlays) {
+  const overlay = overlays.get(job.id);
+  if (!overlay) return job;
+  return {
+    ...job,
+    archived: Boolean(overlay.archived),
+    externalBackup: overlay.externalBackup
+      ? { ...overlay.externalBackup }
+      : job.externalBackup,
+  };
+}
 
 /** Manual marketing / insights / brand jobs (controlled explicit registry). */
 const MANUAL_JOBS = [
@@ -420,29 +448,42 @@ function sha256(buf) {
   return createHash("sha256").update(buf).digest("hex");
 }
 
-function configHash(job) {
-  return sha256(
-    Buffer.from(
-      JSON.stringify({
-        strategy: job.strategy,
-        source: job.source,
-        widths: job.widths ?? null,
-        quality: job.quality ?? null,
-        preserveAlpha: Boolean(job.preserveAlpha),
-        archived: Boolean(job.archived),
-        externalBackup: job.externalBackup
-          ? {
-              provider: job.externalBackup.provider ?? null,
-              driveFileId: job.externalBackup.driveFileId ?? null,
-              driveParentFolderId: job.externalBackup.driveParentFolderId ?? null,
-              expectedSha256: job.externalBackup.expectedSha256 ?? null,
-              expectedBytes: job.externalBackup.expectedBytes ?? null,
-              restorePath: job.externalBackup.restorePath ?? null,
-            }
-          : null,
-      }),
-    ),
-  );
+function configHash(job, { includeLegacyOfflineMeta = false } = {}) {
+  // Processing-only fields. archived/externalBackup are offline metadata and must
+  // not invalidate existing optimized outputs when masters move to Drive.
+  const payload = {
+    strategy: job.strategy,
+    source: job.source,
+    widths: job.widths ?? null,
+    quality: job.quality ?? null,
+    preserveAlpha: Boolean(job.preserveAlpha),
+  };
+  // Legacy manifests hashed archived/externalBackup into configHash. Accept that
+  // shape only when verifying historical entries during offline migration.
+  if (includeLegacyOfflineMeta) {
+    payload.archived = Boolean(job.archived);
+    payload.externalBackup = job.externalBackup
+      ? {
+          provider: job.externalBackup.provider ?? null,
+          driveFileId: job.externalBackup.driveFileId ?? null,
+          driveParentFolderId: job.externalBackup.driveParentFolderId ?? null,
+          expectedSha256: job.externalBackup.expectedSha256 ?? null,
+          expectedBytes: job.externalBackup.expectedBytes ?? null,
+          restorePath: job.externalBackup.restorePath ?? null,
+        }
+      : null;
+  }
+  return sha256(Buffer.from(JSON.stringify(payload)));
+}
+
+function configHashMatches(prevHash, job) {
+  if (!prevHash) return false;
+  if (prevHash === configHash(job)) return true;
+  // Historical: configHash included archived:false + externalBackup:null
+  if (prevHash === configHash({ ...job, archived: false, externalBackup: null }, { includeLegacyOfflineMeta: true })) {
+    return true;
+  }
+  return false;
 }
 
 function formatFromMeta(meta, fallbackExt) {
@@ -804,7 +845,7 @@ async function processJob(job, manifest) {
 
   if (!sourcePresent) {
     if (job.archived && job.strategy === "generate" && prev) {
-      if (prev.configHash !== cfgHash) {
+      if (!configHashMatches(prev.configHash, job)) {
         throw new Error(
           `Offline archived job "${job.id}" has a config-hash mismatch. ` +
             `Restore the original master from Drive before regenerating ` +
@@ -813,6 +854,12 @@ async function processJob(job, manifest) {
         );
       }
       if (await outputsIntact(prev.outputs)) {
+        // Normalize metadata after external migration without touching pixels.
+        prev.configHash = cfgHash;
+        prev.archived = true;
+        if (job.externalBackup) prev.externalBackup = { ...job.externalBackup };
+        prev.updatedAt = new Date().toISOString();
+        manifest.images[job.id] = prev;
         return {
           id: job.id,
           status: "skipped",
@@ -907,7 +954,7 @@ async function writeDocs() {
 
 ## Add a new image
 
-1. Place the master under \`public/images/...\` (never delete masters after processing).
+1. Place the master under \`public/images/...\` (keep local until a verified external backup is authorized).
 2. Register it:
    - Marketing/insights/brand: add a job to \`MANUAL_JOBS\` in \`scripts/optimize-images.mjs\`.
    - Portfolio screenshots: add the file to \`lib/portfolio/registry.data.json\` (jobs are derived with documented heuristics).
@@ -935,6 +982,8 @@ async function writeDocs() {
 - Do **not** regenerate the full library on every Vercel build — run locally/CI when sources change.
 - Every output records \`sha256\` + \`bytes\` + dimensions + format. Validation detects same-size corruption.
 - Never regenerate from a lossy derivative when the original master is externally archived and unavailable.
+- Offline masters are listed in \`image-external-masters.json\` (\`archived\` + Drive file IDs). Optimize skips intact outputs without contacting Drive.
+- Restore a master from Drive to \`externalBackup.restorePath\`, verify SHA-256, then re-run optimize if regeneration is required.
 
 ## Verify static delivery
 
@@ -1047,7 +1096,10 @@ async function main() {
   const byId = new Map();
   for (const job of portfolioJobs) byId.set(job.id, job);
   for (const job of MANUAL_JOBS) byId.set(job.id, job);
-  const JOBS = [...byId.values()];
+  const overlays = await loadExternalMasterOverlays();
+  const JOBS = [...byId.values()].map((job) =>
+    applyExternalMasterOverlay(job, overlays),
+  );
 
   const duplicateSources = new Map();
   for (const job of JOBS) {

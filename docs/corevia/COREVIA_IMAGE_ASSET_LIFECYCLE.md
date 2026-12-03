@@ -13,6 +13,8 @@ Canonical sequence for valuable masters that leave the repo:
 
 `KEEP → OPTIMIZE → VERIFY → EXTERNAL BACKUP → INDEPENDENT DOWNLOAD → CHECKSUM VALIDATION → LOCAL REMOVAL → PRODUCTION QA`
 
+**Phase 6D/6E (Batch A):** Completed for CoreVia-owned legacy heroes, `work-*` masters, built-around transparent sources, and unreferenced brand archives. Catalog: `image-external-masters.json`. Drive: `CoreVia Software` / `BACKUP_MANIFEST.json`. Results: `COREVIA_SOFTWARE_PHASE6DE_RESULTS.md`. REVIEW assets remain local — `COREVIA_SOFTWARE_PHASE6DE_REVIEW.md`.
+
 ---
 
 ## Classifications
