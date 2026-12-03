@@ -119,10 +119,22 @@ export const CINEMATIC_PLAYBACK_VERIFY_MS = 2500;
 export const CINEMATIC_PLAYBACK_MIN_DELTA_SEC = 0.05;
 
 /**
- * Viewport widths strictly below this use the phone/mobile cinematic asset.
- * Matches Tailwind's `md` (768px): phones → mobile; tablet/iPad/desktop → landscape.
+ * Tailwind `md` (768px). Widths strictly below this are phone / small-mobile.
+ * Tablet and desktop (≥ 768px) keep the landscape cinematic unless phone-landscape
+ * heuristics apply (see `shouldBypassCinematicIntro`).
+ *
+ * Phase 6H: phones bypass the cinematic entirely (no overlay, no media requests).
+ * Desktop/tablet behavior is unchanged.
  */
 export const CINEMATIC_MOBILE_MAX_WIDTH = 768;
+
+/**
+ * Phone-landscape heuristic: short CSS height with a sub-laptop width.
+ * Catches phones rotated to landscape (width often ≥ 768) without treating
+ * iPad / desktop landscape as mobile.
+ */
+export const CINEMATIC_PHONE_LANDSCAPE_MAX_HEIGHT = 500;
+export const CINEMATIC_PHONE_LANDSCAPE_MAX_WIDTH = 1024;
 
 export type CinematicViewportClass = "mobile" | "desktop";
 
@@ -143,8 +155,11 @@ const DESKTOP_INTRO: CinematicMedia = {
   usableEndSec: CINEMATIC_DESKTOP_USABLE_END_SEC,
 };
 
-/** Shared phone portrait intro (used for /en and /es). */
-const MOBILE_INTRO: CinematicMedia = {
+/**
+ * Retained on disk for archive / possible future use. Phase 6H does **not**
+ * preload, mount, or play this asset — mobile bypasses the intro entirely.
+ */
+export const MOBILE_CINEMATIC_ARCHIVE: CinematicMedia = {
   video: "/cinematic/es/intro-mobile.mp4",
   poster: "/cinematic/es/intro-mobile-poster.jpg",
   orientation: "portrait",
@@ -158,20 +173,48 @@ export function getCinematicViewportClass(
 }
 
 /**
- * Resolve the cinematic media for the current viewport only.
- * Language routes share the same assets — never select by locale.
+ * Phase 6H — whether this viewport must skip the cinematic (no player, no
+ * poster/MP4 network requests). Phones in portrait and landscape bypass;
+ * tablets and desktops do not.
+ */
+export function shouldBypassCinematicIntro(
+  width: number,
+  height?: number
+): boolean {
+  if (width < CINEMATIC_MOBILE_MAX_WIDTH) return true;
+  const h =
+    height ??
+    (typeof window !== "undefined" ? window.innerHeight : Number.POSITIVE_INFINITY);
+  if (
+    Number.isFinite(h) &&
+    h > 0 &&
+    h < CINEMATIC_PHONE_LANDSCAPE_MAX_HEIGHT &&
+    width < CINEMATIC_PHONE_LANDSCAPE_MAX_WIDTH
+  ) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Resolve cinematic media by viewport class. Phase 6H: mobile assets remain on
+ * disk for archive only — callers must not mount/play them. Live intro uses
+ * desktop media exclusively after `shouldBypassCinematicIntro` is false.
  */
 export function resolveCinematicMedia(
   viewportClass: CinematicViewportClass
 ): CinematicMedia {
-  return viewportClass === "mobile" ? MOBILE_INTRO : DESKTOP_INTRO;
+  return viewportClass === "mobile" ? MOBILE_CINEMATIC_ARCHIVE : DESKTOP_INTRO;
 }
 
-/** Whether this viewport should attempt a cinematic intro. */
-export function hasCinematicIntro(
-  viewportClass: CinematicViewportClass
-): boolean {
-  return resolveCinematicMedia(viewportClass) != null;
+/** Desktop/tablet playable intro (the only media used after Phase 6H). */
+export function resolvePlayableCinematicMedia(): CinematicMedia {
+  return DESKTOP_INTRO;
+}
+
+/** Whether this viewport size should attempt a cinematic intro. */
+export function hasCinematicIntro(width: number, height?: number): boolean {
+  return !shouldBypassCinematicIntro(width, height);
 }
 
 /** @deprecated Prefer resolveCinematicMedia — kept for narrow call sites. */

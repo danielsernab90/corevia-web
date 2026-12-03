@@ -1,6 +1,6 @@
-# Phase 6H recommendation — Mobile LCP / cinematic performance (NOT implemented)
+# Phase 6H recommendation — Mobile LCP / cinematic performance
 
-**Status:** Proposal only. Requires explicit approval. Do not change cinematic visual design, autoplay, or transitions without authorization.
+**Status:** Primary mobile bypass **implemented** (see `COREVIA_SOFTWARE_PHASE6H_RESULTS.md`). Remaining optional tuning (poster recompress, desktop bitrate) still needs separate approval.
 
 ## Problem statement
 

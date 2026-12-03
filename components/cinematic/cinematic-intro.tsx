@@ -26,10 +26,11 @@ import {
   getCinematicViewportClass,
   hasCinematicIntroBeenSeen,
   markCinematicIntroSeen,
-  resolveCinematicMedia,
+  resolvePlayableCinematicMedia,
   resolveCrossfadeDurationMs,
   resolveCrossfadeStartSec,
   resolveUsableEndSec,
+  shouldBypassCinematicIntro,
   type CinematicMedia,
   type CinematicViewportClass,
 } from "@/lib/cinematic";
@@ -236,6 +237,11 @@ function whenHomepageReady(): Promise<void> {
 function readViewportClass(): CinematicViewportClass {
   if (typeof window === "undefined") return "desktop";
   return getCinematicViewportClass(window.innerWidth);
+}
+
+function readShouldBypassCinematic(): boolean {
+  if (typeof window === "undefined") return false;
+  return shouldBypassCinematicIntro(window.innerWidth, window.innerHeight);
 }
 
 /** Phases where native autoplay may still be starting or running. */
@@ -584,50 +590,98 @@ export function CinematicIntro() {
     // Resolve viewport + mount before paint so the <video> can start loading
     // immediately instead of waiting for a post-paint useEffect tick.
     //
-    // Session / reduced-motion gates run in the same layout pass so returning
-    // visitors never briefly paint the black cinematic overlay.
-    const alreadySeen = hasCinematicIntroBeenSeen();
-    const prefersReduced =
+    // Session / reduced-motion / mobile-bypass gates run in the same layout
+    // pass so phones and returning visitors never paint the black overlay or
+    // request cinematic media.
+    const prefersReducedMotion = () =>
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (alreadySeen || prefersReduced) {
-      setIntroPhase("skipped");
-      setMounted(true);
-      unlockDocumentScroll();
-      return;
-    }
+    const clearMedia = () => {
+      mediaRef.current = null;
+      setMedia(null);
+    };
+
+    const startDesktopIntro = () => {
+      const next = readViewportClass();
+      const resolved = resolvePlayableCinematicMedia();
+      mediaRef.current = resolved;
+      setViewportClass(next);
+      setMedia(resolved);
+      if (phaseRef.current === "skipped" || phaseRef.current === "boot") {
+        setIntroPhase("boot");
+      }
+    };
+
+    const tearDownToSkipped = (persistSeen: boolean) => {
+      if (persistSeen) markCinematicIntroSeen();
+      const video = videoRef.current;
+      if (video) {
+        try {
+          video.pause();
+          video.removeAttribute("src");
+          video.load();
+        } catch {
+          // ignore
+        }
+      }
+      clearMedia();
+      setViewportClass(readViewportClass());
+      skipIntro();
+    };
+
+    const alreadySeen = hasCinematicIntroBeenSeen();
+    const bypassMobile = readShouldBypassCinematic();
 
     setMounted(true);
-    const applyViewport = (next: CinematicViewportClass) => {
-      setViewportClass(next);
-      const resolved = resolveCinematicMedia(next);
-      mediaRef.current = resolved;
-      setMedia((prev) => {
-        if (
-          prev?.video === resolved.video &&
-          prev?.poster === resolved.poster &&
-          prev?.orientation === resolved.orientation
-        ) {
-          return prev;
-        }
-        return resolved;
-      });
-    };
-    applyViewport(readViewportClass());
+
+    if (alreadySeen || prefersReducedMotion() || bypassMobile) {
+      clearMedia();
+      setViewportClass(readViewportClass());
+      setIntroPhase("skipped");
+      unlockDocumentScroll();
+    } else {
+      startDesktopIntro();
+    }
 
     const onResize = () => {
-      const next = readViewportClass();
-      setViewportClass((prev) => (prev === next ? prev : next));
+      const bypass = readShouldBypassCinematic();
+      setViewportClass(readViewportClass());
+
+      if (bypass) {
+        if (
+          phaseRef.current === "autoplay" ||
+          phaseRef.current === "initializing" ||
+          phaseRef.current === "boot" ||
+          (phaseRef.current === "skipped" && mediaRef.current)
+        ) {
+          // Never swap to mobile assets — drop the intro instead.
+          tearDownToSkipped(phaseRef.current !== "skipped");
+        }
+        return;
+      }
+
+      // Phone → desktop/tablet (session not seen, motion OK): start desktop intro.
+      if (
+        phaseRef.current === "skipped" &&
+        !hasCinematicIntroBeenSeen() &&
+        !prefersReducedMotion() &&
+        !mediaRef.current
+      ) {
+        startDesktopIntro();
+      }
     };
+
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
-  }, [setIntroPhase]);
+  }, [setIntroPhase, skipIntro]);
 
-  // Refresh media on rotate only before intro completes — avoid mid-play swaps.
+  // Desktop media is stable; only re-assert before intro completes if cleared.
   useLayoutEffect(() => {
     if (!mounted || viewportClass == null) return;
     if (introCompletedRef.current) return;
+    if (phaseRef.current === "skipped") return;
+    if (readShouldBypassCinematic()) return;
     if (
       phaseRef.current === "autoplay" ||
       phaseRef.current === "cinematic" ||
@@ -635,7 +689,7 @@ export function CinematicIntro() {
     ) {
       return;
     }
-    const resolved = resolveCinematicMedia(viewportClass);
+    const resolved = resolvePlayableCinematicMedia();
     mediaRef.current = resolved;
     setMedia((prev) => {
       if (
@@ -649,9 +703,11 @@ export function CinematicIntro() {
     });
   }, [mounted, viewportClass]);
 
-  // Kick the browser to fetch only the active viewport asset ASAP.
+  // Kick the browser to fetch the desktop asset ASAP (never mobile).
   useLayoutEffect(() => {
     if (!media?.video) return;
+    if (readShouldBypassCinematic()) return;
+    if (phaseRef.current === "skipped") return;
     const href = media.video;
     if (document.querySelector(`link[data-cinematic-preload="${href}"]`)) {
       return;
@@ -661,6 +717,7 @@ export function CinematicIntro() {
     link.as = "video";
     link.href = href;
     link.type = "video/mp4";
+    link.media = `(min-width: ${CINEMATIC_MOBILE_MAX_WIDTH}px)`;
     link.setAttribute("data-cinematic-preload", href);
     document.head.appendChild(link);
     return () => {

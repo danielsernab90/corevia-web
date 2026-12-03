@@ -6,16 +6,23 @@ import {
   CINEMATIC_CROSSFADE_EASING,
   CINEMATIC_CROSSFADE_MS,
   CINEMATIC_DESKTOP_USABLE_END_SEC,
+  CINEMATIC_MOBILE_MAX_WIDTH,
   CINEMATIC_PLAYBACK_RATE,
+  MOBILE_CINEMATIC_ARCHIVE,
+  hasCinematicIntro,
   resolveCinematicMedia,
   resolveCrossfadeDurationMs,
   resolveCrossfadeStartSec,
+  resolvePlayableCinematicMedia,
   resolveUsableEndSec,
+  shouldBypassCinematicIntro,
 } from "../lib/cinematic.ts";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const intro = read("components/cinematic/cinematic-intro.tsx");
 const cinematicLib = read("lib/cinematic.ts");
+const preload = read("components/cinematic/cinematic-preload.tsx");
+const homePage = read("app/[locale]/page.tsx");
 
 test("crossfade is exactly 500 ms with ease-in-out sine", () => {
   assert.equal(CINEMATIC_CROSSFADE_MS, 500);
@@ -96,13 +103,47 @@ test("the media-time sync never fights the running transition", () => {
   assert.match(sync, /fadeStartedRef\.current && phaseRef\.current === "autoplay"/);
 });
 
-test("existing playback, skip and scrub rules are untouched", () => {
-  assert.match(intro, /if \(alreadySeen \|\| prefersReduced\)/);
+test("existing playback, skip and scrub rules remain", () => {
+  assert.match(intro, /alreadySeen/);
+  assert.match(intro, /prefersReducedMotion/);
+  assert.match(intro, /readShouldBypassCinematic|shouldBypassCinematicIntro/);
   assert.match(intro, /markCinematicIntroSeen\(\)/);
   assert.match(intro, /dismissAfterAutoplayFailure/);
   assert.match(intro, /CINEMATIC_INIT_TIMEOUT_MS/);
   assert.match(intro, /handleScrollIntent/);
   assert.match(intro, /enterCinematicMode/);
+});
+
+test("Phase 6H: phones bypass cinematic; desktop/tablet keep it", () => {
+  assert.equal(CINEMATIC_MOBILE_MAX_WIDTH, 768);
+  assert.equal(shouldBypassCinematicIntro(375, 812), true);
+  assert.equal(shouldBypassCinematicIntro(390, 844), true);
+  assert.equal(shouldBypassCinematicIntro(430, 932), true);
+  // Phone landscape: width can exceed md, short height still bypasses.
+  assert.equal(shouldBypassCinematicIntro(844, 390), true);
+  assert.equal(hasCinematicIntro(844, 390), false);
+  // Tablet / desktop keep cinematic.
+  assert.equal(shouldBypassCinematicIntro(768, 1024), false);
+  assert.equal(shouldBypassCinematicIntro(1024, 768), false);
+  assert.equal(shouldBypassCinematicIntro(1440, 900), false);
+  assert.equal(hasCinematicIntro(1440, 900), true);
+  assert.equal(resolvePlayableCinematicMedia().video, "/cinematic/en/intro.mp4");
+  assert.equal(resolvePlayableCinematicMedia().poster, "/cinematic/en/intro-poster.jpg");
+  // Archive mobile paths remain documented but are not the playable intro.
+  assert.equal(MOBILE_CINEMATIC_ARCHIVE.video, "/cinematic/es/intro-mobile.mp4");
+  assert.equal(resolveCinematicMedia("mobile").video, MOBILE_CINEMATIC_ARCHIVE.video);
+});
+
+test("Phase 6H: mobile cinematic preloads are omitted; desktop preloads stay gated", () => {
+  assert.equal(preload.includes("intro-mobile"), false);
+  assert.equal(preload.includes("/cinematic/es/"), false);
+  assert.match(preload, /intro-poster\.jpg/);
+  assert.match(preload, /\/cinematic\/en\/intro\.mp4/);
+  assert.match(preload, /min-width: \$\{CINEMATIC_MOBILE_MAX_WIDTH\}px/);
+  assert.match(intro, /resolvePlayableCinematicMedia/);
+  assert.match(intro, /shouldBypassCinematicIntro/);
+  assert.match(homePage, /CinematicPreload/);
+  assert.match(homePage, /CinematicIntro/);
 });
 
 test("the intro never touches analytics, consent or history", () => {

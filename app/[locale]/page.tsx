@@ -24,9 +24,9 @@ export default async function HomePage({ params }: HomePageProps) {
   setRequestLocale(locale);
 
   /**
-   * Homepage media architecture (Phase 3):
-   * A) Existing cinematic intro remains the initial experience (assets preserved).
-   * B) Future integrated hero video can mount inside HomeHero without removing A.
+   * Homepage media architecture:
+   * A) Desktop/tablet (≥ md / non-phone-landscape): cinematic intro (assets preserved).
+   * B) Phones (Phase 6H): cinematic fully bypassed — no player, poster, or MP4 requests.
    * Do not delete cinematic source assets when evolving the hero.
    */
   return (
