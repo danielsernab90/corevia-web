@@ -10,13 +10,13 @@ export const ORGANIZATION_ID = () => `${siteRoot()}#organization`;
 export const WEBSITE_ID = () => `${siteRoot()}#website`;
 
 const ORGANIZATION_DESCRIPTION = {
-  en: "Custom software, digital platforms, and AI-powered tools built for how businesses actually work.",
-  es: "Software a medida, plataformas digitales y herramientas con IA creadas para cómo trabajan realmente las empresas.",
+  en: "CoreVia Software develops custom software, professional websites, business automation, and AI solutions for companies in Colombia and the United States — based in Medellín, Colombia.",
+  es: "CoreVia Software desarrolla software a la medida, páginas web profesionales, automatización de procesos y soluciones de inteligencia artificial para empresas en Colombia y Estados Unidos — con base en Medellín, Colombia.",
 } as const;
 
 /**
  * Organization + WebSite nodes from verified public brand facts only.
- * No invented addresses, registration IDs, ratings, reviews, or awards.
+ * No invented street addresses, registration IDs, ratings, reviews, or awards.
  * The same Organization @id is used in English and Spanish; only the
  * description and share image follow the page language.
  *
@@ -31,7 +31,7 @@ export function buildSiteNodes(locale: string) {
     "@type": "Organization",
     "@id": ORGANIZATION_ID(),
     name: siteConfig.name,
-    alternateName: "CoreVia Software",
+    alternateName: siteConfig.shortName,
     url: siteRoot(),
     logo: getSiteUrl("/logos/corevia-nav-logo-light.png"),
     image: getSiteUrl(getOgImage(code).url),
@@ -39,6 +39,12 @@ export function buildSiteNodes(locale: string) {
     sameAs: [
       "https://www.instagram.com/corevia_software/",
       "https://www.facebook.com/coreviasoftware/",
+    ],
+    areaServed: [
+      { "@type": "City", name: "Medellín" },
+      { "@type": "AdministrativeArea", name: "Antioquia" },
+      { "@type": "Country", name: "Colombia" },
+      { "@type": "Country", name: "United States" },
     ],
     contactPoint: [
       {
@@ -62,7 +68,7 @@ export function buildSiteNodes(locale: string) {
     "@type": "WebSite",
     "@id": WEBSITE_ID(),
     url: siteRoot(),
-    name: "CoreVia Software",
+    name: siteConfig.name,
     inLanguage: [...siteConfig.locales],
     publisher: { "@id": ORGANIZATION_ID() },
   };

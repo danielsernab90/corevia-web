@@ -34,6 +34,7 @@ export const footerNav = {
     { href: "/about", key: "about" },
     { href: "/work", key: "work" },
     { href: "/contact", key: "contact" },
+    { href: "/book-consultation", key: "consultation" },
   ],
   services: [{ href: "/services", key: "servicesOverview" }],
   resources: [

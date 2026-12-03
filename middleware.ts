@@ -17,7 +17,8 @@ export default function middleware(request: NextRequest) {
   if (pathname === "/") {
     const url = request.nextUrl.clone();
     url.pathname = "/en";
-    return NextResponse.redirect(url);
+    // Permanent: consolidates the bare origin onto the English homepage for crawlers.
+    return NextResponse.redirect(url, 308);
   }
 
   // The Resource Center index uses a localized path (/en/insights, /es/recursos);

@@ -1,9 +1,9 @@
 {
   "Metadata": {
-    "title": "CoreVia — Software a Medida para Tu Negocio",
-    "titleTemplate": "%s | CoreVia",
-    "description": "CoreVia diseña y construye software a medida, plataformas web y herramientas empresariales con IA, adaptadas a cómo opera realmente tu empresa — desde la primera conversación hasta el lanzamiento.",
-    "keywords": "CoreVia, software a medida, IA, automatización, plataformas web, productos digitales, herramientas empresariales"
+    "title": "CoreVia Software | Desarrollo de Software y Diseño Web en Medellín",
+    "titleTemplate": "%s | CoreVia Software",
+    "description": "Desarrollamos software a la medida, páginas web profesionales, automatización de procesos y soluciones de inteligencia artificial para empresas en Colombia y Estados Unidos.",
+    "keywords": "CoreVia Software, CoreVia, desarrollo de software Medellín, diseño de páginas web Medellín, software a la medida Colombia, automatización de procesos, inteligencia artificial para empresas"
   },
   "Common": {
     "brand": "CoreVia",
@@ -47,14 +47,15 @@
     "home": "Inicio",
     "about": "Nosotros",
     "work": "Nuestro Trabajo",
+    "consultation": "Consulta Gratuita",
     "servicesOverview": "Servicios",
-    "serviceArea": "Con base en Colombia, atendemos negocios en Colombia y Estados Unidos.",
+    "serviceArea": "Con base en Medellín, Colombia, atendemos negocios en Colombia y Estados Unidos.",
     "productEngineering": "Ingeniería de producto",
     "designSystems": "Sistemas de diseño",
     "privacy": "Política de privacidad",
     "terms": "Términos",
     "cookiePreferences": "Preferencias de cookies",
-    "copyright": "© {year} CoreVia. Todos los derechos reservados.",
+    "copyright": "© {year} CoreVia Software. Todos los derechos reservados.",
     "whatsappLabel": "WhatsApp (Colombia)",
     "usPhoneLabel": "Estados Unidos",
     "insights": "Recursos"
@@ -412,7 +413,7 @@
   "BookConsultation": {
     "meta": {
       "title": "Consulta Gratuita",
-      "description": "Consulta gratuita de CoreVia — habla de tu negocio y explora cómo el software a medida, la automatización o una plataforma digital pueden ayudarte."
+      "description": "Agenda una consulta gratuita con CoreVia Software — habla de tu negocio y explora cómo el software a medida, la automatización o una plataforma digital pueden ayudarte."
     },
     "hero": {
       "visualLabel": "Ilustración premium de una consulta estratégica con Corevia",
@@ -764,7 +765,7 @@
     },
     "meta": {
       "title": "Servicios",
-      "description": "Software a medida, automatización con IA, dashboards, sitios web premium, integraciones y crecimiento digital de CoreVia — con pasos claros y una consulta gratuita."
+      "description": "Desarrollo de software a la medida, diseño web profesional, automatización de procesos, soluciones de IA e integración de sistemas con CoreVia Software en Medellín — con consulta gratuita."
     },
     "hero": {
       "eyebrow": "Servicios · Lo Que Construye CoreVia",
@@ -1012,7 +1013,7 @@
   "Contact": {
     "meta": {
       "title": "Contacto",
-      "description": "Contacta a CoreVia — habla directamente con el equipo que construye tu software. Con base en Colombia, atendemos negocios en Colombia y Estados Unidos."
+      "description": "Contacta a CoreVia Software — habla directamente con el equipo que construye tu software. Con base en Medellín, Colombia, atendemos negocios en Colombia y Estados Unidos."
     },
     "hero": {
       "eyebrow": "Contactar a CoreVia",
@@ -1029,7 +1030,7 @@
       "items": {
         "location": {
           "label": "Área de servicio",
-          "value": "Con base en Colombia, atendemos negocios en Colombia y EE. UU."
+          "value": "Con base en Medellín, Colombia, atendemos negocios en Colombia y Estados Unidos — incluyendo municipios cercanos como Envigado, Sabaneta, Bello, Itagüí, La Estrella y Rionegro, además de clientes remotos a nivel nacional y en EE. UU."
         },
         "response": {
           "label": "Tiempo de respuesta",
@@ -1182,8 +1183,8 @@
   },
   "About": {
     "meta": {
-      "title": "Sobre CoreVia",
-      "description": "CoreVia es software dirigido por su fundador — misión, historia y cómo construimos plataformas a medida con el mismo equipo con el que hablas desde el primer día."
+      "title": "Sobre CoreVia Software",
+      "description": "CoreVia Software es una empresa de software liderada por su fundador, con base en Medellín, Colombia — misión, historia y cómo construimos plataformas a medida con el mismo equipo con el que hablas desde el primer día."
     },
     "hero": {
       "eyebrow": "Sobre CoreVia",

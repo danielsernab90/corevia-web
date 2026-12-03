@@ -23,7 +23,10 @@ function resolveSiteUrl(): string {
 }
 
 export const siteConfig = {
-  name: "CoreVia",
+  /** Legal / SEO brand name used in Organization schema and metadata authors. */
+  name: "CoreVia Software",
+  /** Compact UI label (nav, copyright short form). */
+  shortName: "CoreVia",
   url: resolveSiteUrl(),
   localeDefault: "en",
   locales: ["en", "es"] as const,

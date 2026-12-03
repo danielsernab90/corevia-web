@@ -1,9 +1,9 @@
 {
   "Metadata": {
-    "title": "CoreVia — Custom Software for Your Business",
-    "titleTemplate": "%s | CoreVia",
-    "description": "CoreVia designs and builds custom software, web platforms, and AI-powered business tools tailored to how your company actually operates — from first conversation through launch.",
-    "keywords": "CoreVia, custom software, AI, automation, web platforms, digital products, business tools"
+    "title": "CoreVia Software | Custom Software Development & Web Design",
+    "titleTemplate": "%s | CoreVia Software",
+    "description": "CoreVia Software develops custom software, professional websites, business automation and AI solutions for businesses in Colombia and the United States.",
+    "keywords": "CoreVia Software, CoreVia, custom software development, web design, business automation, artificial intelligence, Medellín, Colombia, United States"
   },
   "Common": {
     "brand": "CoreVia",
@@ -47,14 +47,15 @@
     "home": "Home",
     "about": "About",
     "work": "Our Work",
+    "consultation": "Free Consultation",
     "servicesOverview": "Services",
-    "serviceArea": "Based in Colombia, serving businesses across Colombia and the US.",
+    "serviceArea": "Based in Medellín, Colombia, serving businesses across Colombia and the United States.",
     "productEngineering": "Product engineering",
     "designSystems": "Design systems",
     "privacy": "Privacy Policy",
     "terms": "Terms",
     "cookiePreferences": "Cookie preferences",
-    "copyright": "© {year} CoreVia. All rights reserved.",
+    "copyright": "© {year} CoreVia Software. All rights reserved.",
     "whatsappLabel": "WhatsApp (Colombia)",
     "usPhoneLabel": "United States",
     "insights": "Insights"
@@ -412,7 +413,7 @@
   "BookConsultation": {
     "meta": {
       "title": "Free Consultation",
-      "description": "Free CoreVia consultation — talk about your business and explore how custom software, automation, or a digital platform could help."
+      "description": "Schedule a free consultation with CoreVia Software — talk about your business and explore custom software, automation, or a digital platform that fits how you work."
     },
     "hero": {
       "visualLabel": "Premium illustration of a Corevia strategy consultation",
@@ -764,7 +765,7 @@
     },
     "meta": {
       "title": "Services",
-      "description": "Custom software, AI automation, dashboards, premium websites, integrations, and digital growth services from CoreVia — with clear next steps and a free consultation."
+      "description": "Custom software development, professional web design, business automation, AI solutions, and systems integrations from CoreVia Software — with a free consultation."
     },
     "hero": {
       "eyebrow": "Services · What CoreVia Builds",
@@ -1012,7 +1013,7 @@
   "Contact": {
     "meta": {
       "title": "Contact",
-      "description": "Contact CoreVia — talk directly with the team building your software. Based in Colombia, serving businesses across Colombia and the US."
+      "description": "Contact CoreVia Software — talk directly with the team building your software. Based in Medellín, Colombia, serving businesses across Colombia and the United States."
     },
     "hero": {
       "eyebrow": "Contact CoreVia",
@@ -1029,7 +1030,7 @@
       "items": {
         "location": {
           "label": "Service area",
-          "value": "Based in Colombia, serving businesses across Colombia and the US."
+          "value": "Based in Medellín, Colombia, serving businesses across Colombia and the United States — including nearby municipalities such as Envigado, Sabaneta, Bello, Itagüí, La Estrella, and Rionegro, plus remote clients nationwide and in the US."
         },
         "response": {
           "label": "Response time",
@@ -1182,8 +1183,8 @@
   },
   "About": {
     "meta": {
-      "title": "About CoreVia",
-      "description": "CoreVia is founder-led software — mission, story, and how we build custom platforms with the same team you talk to from day one."
+      "title": "About CoreVia Software",
+      "description": "CoreVia Software is a founder-led software company based in Medellín, Colombia — mission, story, and how we build custom platforms with the same team you talk to from day one."
     },
     "hero": {
       "eyebrow": "About CoreVia",

@@ -266,6 +266,12 @@ async function checkPages(entries) {
     else {
       if (orgs[0]["@id"] !== ORGANIZATION_ID) fail(`${loc}: Organization @id is ${orgs[0]["@id"]}`);
       if (orgs[0].url !== `${SITE}/`) fail(`${loc}: Organization.url is ${orgs[0].url}`);
+      if (orgs[0].name !== "CoreVia Software") {
+        fail(`${loc}: Organization.name is ${orgs[0].name} (expected CoreVia Software)`);
+      }
+      if (orgs[0].alternateName !== "CoreVia") {
+        fail(`${loc}: Organization.alternateName is ${orgs[0].alternateName}`);
+      }
     }
 
     // Every {"@id": ...} reference must resolve to a node in the same graph.
