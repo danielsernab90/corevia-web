@@ -1,0 +1,21 @@
+---
+description: INACTIVE TEMPLATE — CoreVia infrastructure optimization (do not enable until Phase 6G approval)
+alwaysApply: false
+globs:
+---
+
+# INACTIVE — awaiting Phase 6G approval
+
+This file is an **inactive** copy of the CoreVia infrastructure rule template.
+Do **not** set `alwaysApply: true` and do not treat this as an active project rule
+until explicit Phase 6G approval.
+
+Canonical documentation lives in:
+
+- `docs/corevia/COREVIA_INFRASTRUCTURE_OPTIMIZATION_STANDARD.md`
+- `docs/corevia/COREVIA_IMAGE_ASSET_LIFECYCLE.md`
+- `docs/corevia/COREVIA_GOOGLE_DRIVE_BACKUP_STANDARD.md`
+- `docs/corevia/COREVIA_INFRASTRUCTURE_CURSOR_RULE.mdc`
+
+Active image workflow rule (separate, already approved for day-to-day images):
+`.cursor/rules/image-optimization.mdc`

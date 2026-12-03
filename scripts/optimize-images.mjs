@@ -7,6 +7,12 @@
  * - direct: register an existing public asset as a single static output (no recompress)
  * - preserve: document special-purpose assets that stay outside static delivery migration
  *
+ * Integrity (Phase 6):
+ * - Persist SHA-256 per output (detects same-size binary corruption).
+ * - Validate path + bytes + sha256 (+ dimensions/format for generate).
+ * - Never silently regenerate from a lossy derivative when the master is unavailable.
+ * - Optional archived + externalBackup fields for future offline masters (Drive).
+ *
  * Portfolio screenshots are registered from lib/portfolio/registry.data.json using
  * explicit heuristics (not a blind public/ glob). Marketing/insights jobs are listed
  * manually below.
@@ -424,9 +430,75 @@ function configHash(job) {
         widths: job.widths ?? null,
         quality: job.quality ?? null,
         preserveAlpha: Boolean(job.preserveAlpha),
+        archived: Boolean(job.archived),
+        externalBackup: job.externalBackup
+          ? {
+              provider: job.externalBackup.provider ?? null,
+              driveFileId: job.externalBackup.driveFileId ?? null,
+              driveParentFolderId: job.externalBackup.driveParentFolderId ?? null,
+              expectedSha256: job.externalBackup.expectedSha256 ?? null,
+              expectedBytes: job.externalBackup.expectedBytes ?? null,
+              restorePath: job.externalBackup.restorePath ?? null,
+            }
+          : null,
       }),
     ),
   );
+}
+
+function formatFromMeta(meta, fallbackExt) {
+  const fmt = meta?.format;
+  if (fmt) return fmt;
+  if (fallbackExt) return fallbackExt.replace(/^\./, "").toLowerCase();
+  return "unknown";
+}
+
+function publicUrl(absPath) {
+  const rel = path.relative(path.join(ROOT, "public"), absPath);
+  return `/${rel.split(path.sep).join("/")}`;
+}
+
+async function buildOutputRecord(absPath, buf, meta, { format } = {}) {
+  return {
+    width: meta.width ?? 0,
+    height: meta.height ?? 0,
+    path: publicUrl(absPath),
+    bytes: buf.length,
+    sha256: sha256(buf),
+    format: format ?? formatFromMeta(meta),
+  };
+}
+
+/**
+ * Verify an on-disk output against a manifest record.
+ * Returns null when valid; otherwise a short reason string.
+ */
+async function verifyOutputRecord(out) {
+  if (!out?.path) return "missing path";
+  const abs = path.join(ROOT, "public", out.path.replace(/^\//, ""));
+  if (!(await fileExists(abs))) return `missing file ${out.path}`;
+  const buf = await fs.readFile(abs);
+  if (typeof out.bytes === "number" && buf.length !== out.bytes) {
+    return `size mismatch ${out.path} (disk ${buf.length} vs manifest ${out.bytes})`;
+  }
+  if (out.sha256) {
+    const hash = sha256(buf);
+    if (hash !== out.sha256) {
+      return `sha256 mismatch ${out.path} (same-size corruption or unexpected rewrite)`;
+    }
+  } else {
+    return `missing sha256 for ${out.path}`;
+  }
+  return null;
+}
+
+async function outputsIntact(outputs) {
+  if (!outputs?.length) return false;
+  for (const out of outputs) {
+    const err = await verifyOutputRecord(out);
+    if (err) return false;
+  }
+  return true;
 }
 
 function slugifyId(input) {
@@ -497,11 +569,6 @@ async function ensureDir(dir) {
   await fs.mkdir(dir, { recursive: true });
 }
 
-function publicUrl(absPath) {
-  const rel = path.relative(path.join(ROOT, "public"), absPath);
-  return `/${rel.split(path.sep).join("/")}`;
-}
-
 async function fileExists(file) {
   try {
     await fs.access(file);
@@ -515,20 +582,14 @@ async function processPreserve(job, manifest, sourceBuf, sourceHash, meta) {
   const cfgHash = configHash(job);
   const abs = path.join(ROOT, job.source);
   const prev = manifest.images[job.id];
-  const output = {
-    width: meta.width ?? 0,
-    height: meta.height ?? 0,
-    path: publicUrl(abs),
-    bytes: sourceBuf.length,
-  };
+  const output = await buildOutputRecord(abs, sourceBuf, meta);
 
   const unchanged =
     prev &&
     prev.strategy === "preserve" &&
     prev.sourceHash === sourceHash &&
     prev.configHash === cfgHash &&
-    prev.outputs?.[0]?.path === output.path &&
-    (await fileExists(abs));
+    (await outputsIntact(prev.outputs));
 
   if (unchanged) {
     return {
@@ -575,20 +636,14 @@ async function processDirect(job, manifest, sourceBuf, sourceHash, meta) {
   const cfgHash = configHash(job);
   const abs = path.join(ROOT, job.source);
   const prev = manifest.images[job.id];
-  const output = {
-    width: meta.width ?? 0,
-    height: meta.height ?? 0,
-    path: publicUrl(abs),
-    bytes: sourceBuf.length,
-  };
+  const output = await buildOutputRecord(abs, sourceBuf, meta);
 
   const unchanged =
     prev &&
     prev.strategy === "direct" &&
     prev.sourceHash === sourceHash &&
     prev.configHash === cfgHash &&
-    prev.outputs?.[0]?.path === output.path &&
-    (await fileExists(abs));
+    (await outputsIntact(prev.outputs));
 
   if (unchanged) {
     return {
@@ -651,7 +706,7 @@ async function processGenerate(job, manifest, sourceBuf, sourceHash, meta) {
     prev.sourceHash === sourceHash &&
     prev.configHash === cfgHash &&
     JSON.stringify(prev.widths) === JSON.stringify(effectiveWidths) &&
-    (await Promise.all(expectedFiles.map(fileExists))).every(Boolean);
+    (await outputsIntact(prev.outputs));
 
   if (unchanged) {
     return {
@@ -685,12 +740,9 @@ async function processGenerate(job, manifest, sourceBuf, sourceHash, meta) {
     const outBuf = await pipeline.toBuffer();
     await fs.writeFile(outFile, outBuf);
     const outMeta = await sharp(outBuf).metadata();
-    outputs.push({
-      width: outMeta.width ?? width,
-      height: outMeta.height ?? Math.round((intrinsicH / intrinsicW) * width),
-      path: publicUrl(outFile),
-      bytes: outBuf.length,
-    });
+    outputs.push(
+      await buildOutputRecord(outFile, outBuf, outMeta, { format: "webp" }),
+    );
   }
 
   const keep = new Set(expectedFiles.map((f) => path.basename(f)));
@@ -731,11 +783,62 @@ async function processGenerate(job, manifest, sourceBuf, sourceHash, meta) {
 
 async function processJob(job, manifest) {
   const sourceAbs = path.join(ROOT, job.source);
-  if (!(await fileExists(sourceAbs))) {
+  const sourcePresent = await fileExists(sourceAbs);
+  const prev = manifest.images[job.id];
+  const cfgHash = configHash(job);
+
+  if (!sourcePresent) {
+    if (job.archived && job.strategy === "generate" && prev) {
+      if (prev.configHash !== cfgHash) {
+        throw new Error(
+          `Offline archived job "${job.id}" has a config-hash mismatch. ` +
+            `Restore the original master from Drive before regenerating ` +
+            `(restorePath=${job.externalBackup?.restorePath ?? job.source}). ` +
+            `Never regenerate from a lossy optimized derivative.`,
+        );
+      }
+      if (await outputsIntact(prev.outputs)) {
+        return {
+          id: job.id,
+          status: "skipped",
+          strategy: job.strategy,
+          source: job.source,
+          sourceBytes: prev.sourceBytes ?? 0,
+          outputs: prev.outputs,
+          widths: prev.widths ?? [],
+        };
+      }
+      throw new Error(
+        `Offline archived job "${job.id}" has missing/corrupt outputs ` +
+          `(size or SHA-256 mismatch). Restore the original master from Drive ` +
+          `and re-run optimization. Do not regenerate from lossy derivatives.`,
+      );
+    }
     throw new Error(`Missing source for ${job.id}: ${job.source}`);
   }
+
   const sourceBuf = await fs.readFile(sourceAbs);
   const sourceHash = sha256(sourceBuf);
+
+  if (
+    job.externalBackup?.expectedSha256 &&
+    sourceHash !== job.externalBackup.expectedSha256
+  ) {
+    throw new Error(
+      `Source SHA-256 mismatch for ${job.id}: expected ` +
+        `${job.externalBackup.expectedSha256}, got ${sourceHash}`,
+    );
+  }
+  if (
+    typeof job.externalBackup?.expectedBytes === "number" &&
+    sourceBuf.length !== job.externalBackup.expectedBytes
+  ) {
+    throw new Error(
+      `Source byte-length mismatch for ${job.id}: expected ` +
+        `${job.externalBackup.expectedBytes}, got ${sourceBuf.length}`,
+    );
+  }
+
   const meta = await sharp(sourceBuf).metadata();
 
   if (job.strategy === "direct") {
@@ -764,12 +867,11 @@ async function validateManifest(manifest, jobs) {
       if (!(await fileExists(abs))) {
         errors.push(`Missing preserve source for ${id}: ${entry.source}`);
       }
-      continue;
     }
     for (const out of entry.outputs ?? []) {
-      const abs = path.join(ROOT, "public", out.path.replace(/^\//, ""));
-      if (!(await fileExists(abs))) {
-        errors.push(`Missing output for ${id}: ${out.path}`);
+      const reason = await verifyOutputRecord(out);
+      if (reason) {
+        errors.push(`${id}: ${reason}`);
       }
     }
   }
@@ -815,10 +917,16 @@ async function writeDocs() {
 - Orphan cleanup only deletes \`public/images/optimized/*.webp\` owned by this pipeline.
 - Preview cleanup with \`npm run images:optimize -- --dry-run\`.
 - Do **not** regenerate the full library on every Vercel build — run locally/CI when sources change.
+- Every output records \`sha256\` + \`bytes\` + dimensions + format. Validation detects same-size corruption.
+- Never regenerate from a lossy derivative when the original master is externally archived and unavailable.
 
 ## Verify static delivery
 
 Production HTML for migrated pages should reference \`/images/...\` or \`/images/optimized/...\` directly (or \`unoptimized\` single-file paths), not \`/_next/image?url=...\` for those assets.
+
+## Standards
+
+See \`docs/corevia/\` for the full infrastructure optimization, lifecycle, and Drive backup standards.
 `;
   await fs.writeFile(DOCS_PATH, body, "utf8");
 }
@@ -874,8 +982,29 @@ async function runSelfTest() {
   const hash1 = sha256(buf1);
   const out1 = path.join(OUT_DIR, "selftest-temp@120.webp");
   await ensureDir(OUT_DIR);
-  await sharp(buf1).webp({ quality: 80 }).toFile(out1);
+  const outBuf = await sharp(buf1).webp({ quality: 80 }).toBuffer();
+  await fs.writeFile(out1, outBuf);
   const exists1 = await fileExists(out1);
+  const record = await buildOutputRecord(
+    out1,
+    outBuf,
+    await sharp(outBuf).metadata(),
+    { format: "webp" },
+  );
+
+  // Same-size corruption: flip one byte without changing length.
+  const corrupt = Buffer.from(outBuf);
+  corrupt[Math.min(32, corrupt.length - 1)] ^= 0xff;
+  if (corrupt.length !== outBuf.length) {
+    throw new Error("Self-test setup failed: corruption changed length");
+  }
+  await fs.writeFile(out1, corrupt);
+  const sameSizeReason = await verifyOutputRecord(record);
+  if (!sameSizeReason || !sameSizeReason.includes("sha256 mismatch")) {
+    throw new Error(
+      `Self-test failed: expected sha256 mismatch for same-size corruption, got: ${sameSizeReason}`,
+    );
+  }
 
   await sharp(buf1).tint("#00aeef").png().toFile(tmpSource);
   const buf2 = await fs.readFile(tmpSource);
@@ -888,7 +1017,9 @@ async function runSelfTest() {
   if (!exists1 || hash1 === hash2) {
     throw new Error("Self-test failed: expected hash change and output creation");
   }
-  console.log("Self-test OK: temporary fixture created, modified, and removed.");
+  console.log(
+    "Self-test OK: fixture created, same-size corruption detected via SHA-256, cleaned up.",
+  );
 }
 
 async function main() {
@@ -934,12 +1065,17 @@ async function main() {
   }
 
   if (!dryRun) {
-    manifest.version = 2;
+    manifest.version = 3;
     manifest.generatedAt = new Date().toISOString();
+    manifest.integrity = {
+      outputSha256: true,
+      sameSizeCorruptionDetection: true,
+    };
     manifest.registry = JOBS.map((j) => ({
       id: j.id,
       strategy: j.strategy,
       source: j.source,
+      archived: Boolean(j.archived),
     }));
     await fs.writeFile(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
     await writeDocs();

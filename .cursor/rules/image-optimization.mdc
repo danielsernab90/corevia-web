@@ -16,5 +16,7 @@ When adding or changing website images:
 6. Never delete original masters, social/OG assets, or unrelated files during orphan cleanup. Cleanup only touches `public/images/optimized/*.webp` owned by the pipeline (`--dry-run` first if unsure).
 7. Do not globally disable Next.js image optimization. Do not regenerate the full library on every Vercel build.
 8. Preserve bilingual reuse of shared binaries; keep intentionally localized art, alt text, and OG images.
+9. Manifest outputs must include SHA-256; same-size corruption must fail validation and regenerate only from the verified original (never from a lossy derivative).
+10. External Drive master migration requires explicit later-phase approval — see `docs/corevia/`.
 
-See `docs/IMAGE_OPTIMIZATION.md` for the full workflow.
+See `docs/IMAGE_OPTIMIZATION.md` and `docs/corevia/` for the full workflow.

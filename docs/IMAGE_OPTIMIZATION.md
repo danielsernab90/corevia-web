@@ -35,7 +35,13 @@
 - Orphan cleanup only deletes `public/images/optimized/*.webp` owned by this pipeline.
 - Preview cleanup with `npm run images:optimize -- --dry-run`.
 - Do **not** regenerate the full library on every Vercel build — run locally/CI when sources change.
+- Every output records `sha256` + `bytes` + dimensions + format. Validation detects same-size corruption.
+- Never regenerate from a lossy derivative when the original master is externally archived and unavailable.
 
 ## Verify static delivery
 
 Production HTML for migrated pages should reference `/images/...` or `/images/optimized/...` directly (or `unoptimized` single-file paths), not `/_next/image?url=...` for those assets.
+
+## Standards
+
+See `docs/corevia/` for the full infrastructure optimization, lifecycle, and Drive backup standards.

@@ -1,0 +1,70 @@
+---
+description: CoreVia infrastructure optimization — image lifecycle, Sharp static delivery, private Drive masters, honest storage accounting
+alwaysApply: false
+globs:
+---
+
+# CoreVia Infrastructure Optimization Rule (TEMPLATE)
+
+> **Template only.** Copy into a project’s `.cursor/rules/` when explicitly adopting this standard.
+> Do **not** enable `alwaysApply: true` globally across unrelated repositories without approval.
+> This file in `docs/corevia/` is documentation — it is not an active Cursor rule.
+
+## Goals
+
+Prioritize infrastructure efficiency: smaller public/deploy image payloads, fewer unnecessary runtime image transforms, verified private preservation of valuable originals, and production-safe offline builds.
+
+## Asset lifecycle (mandatory vocabulary)
+
+Classify significant images as exactly one of:
+
+- **KEEP** — required live or not yet safe to externalize
+- **OPTIMIZE** — needs generate/resize/compress pipeline
+- **DIRECT** — already-good asset; serve without extra variants
+- **EXTERNAL BACKUP** — valuable master removable only after verified private Drive backup
+- **DELETE** — proven duplicate or useless derivative after full safety gates
+- **REVIEW** — unresolved dependency, ownership, privacy, or quality concerns
+
+Never delete based only on visual similarity, file size, or a shallow text search.
+
+## Sharp / local optimization
+
+- Use an **explicit JOBS registry** — do not glob arbitrary folders for optimization or deletion.
+- Prefer **direct** when an existing optimized asset is sufficient.
+- **generate** only with widths derived from real CSS × DPR; never upscale.
+- Hash **source content** and **job config**; skip incremental work when outputs remain valid.
+- Preserve transparency for logos/ornaments; respect orientation.
+- Deterministic output names; commit manifest + required outputs.
+- Orphan cleanup only for managed generated outputs of known job IDs.
+- Do **not** globally disable framework image optimization without project-specific measured justification.
+
+## External masters (Google Drive)
+
+- Private CoreVia Drive only (`COREVIA PROJECT ASSETS` / project / `Original Image Masters` / needed categories).
+- Upload originals without conversion; prevent duplicates via parent+filename search and hash compare.
+- **Independent download** + SHA-256 + byte-for-byte + image-open before local removal.
+- Maintain `BACKUP_MANIFEST.json` and lightweight in-repo restoration metadata (no tokens, no base64 images).
+- Production/CI must **never** fetch Drive or require Drive credentials.
+- Offline: skip when outputs intact; **fail closed** if outputs missing or size-corrupt; never silently regenerate from lossy derivatives.
+- Clinical/personal/confidential assets need explicit authorization; public URL ≠ permission.
+
+## Integrity honesty
+
+If generated outputs are validated by **file size only**, state that **same-size corruption is not detected**. Prefer storing per-output content hashes in future implementations. Do not claim hash-level output integrity unless implemented and tested.
+
+## Storage accounting
+
+Report separately: public image bytes, tracked repo image bytes, working-tree assets, generated optimized bytes, Drive backup bytes, deploy payload, historical Git, historical Vercel, runtime transform consumption. Do not double-count. External relocation is not the same as permanent duplicate deletion. Current deletes do not shrink historical Git/Vercel storage by themselves.
+
+## Delivery & QA
+
+- Static `srcSet`/`sizes` (or framework equivalent) for migrated assets; stable width/height.
+- Fresh checkout / offline-master build must succeed without Drive.
+- Test lint, types, production build, browser flows, SEO/OG, a11y, network image paths.
+- Prefer monitoring an existing GitHub-triggered deploy; avoid redundant deployments for the same commit.
+- No Git history rewrites; no unauthorized historical deployment deletions.
+
+## Scope discipline
+
+- Do not modify unrelated CoreVia client repositories.
+- Stop at the authorized phase; await approval before expanding scope.
