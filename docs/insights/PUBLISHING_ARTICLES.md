@@ -24,13 +24,16 @@ canonical/hreflang tags and sitemap entries are all generated from the article d
    * Photograph/illustration, ideally ≥ 1200 px wide, 16:9.
    * `featured.webp` (WebP, quality ≈ 82–86, < 150 KB) and `og.jpg` (JPEG, ≈ 1200×630 or the same
      16:9 image, < 250 KB — social crawlers handle JPEG/PNG more reliably than WebP).
-   * Put both in `public/images/insights/<id>/`. Example conversion (sharp is already installed):
+   * Put both in `public/images/insights/<id>/`. Prefer the CoreVia Sharp workflow in
+     `docs/IMAGE_OPTIMIZATION.md` (`npm run images:optimize`) and register the featured/inline
+     WebP as `direct` jobs; keep `og.jpg` as `preserve`. One-off conversion if needed:
      ```bash
      node -e "const s=require('sharp');(async()=>{await s('source.jpg').webp({quality:84,effort:6}).toFile('featured.webp');await s('source.jpg').jpeg({quality:84,mozjpeg:true}).toFile('og.jpg')})()"
      ```
    * Record the real pixel sizes in `image.width/height` and `image.ogWidth/ogHeight`.
    * Write **localized alt text** (`imageAlt`, 30–160 chars) that describes what the image shows.
      No keyword stuffing; do not repeat the title.
+   * Article UI uses `SiteImage` so lean WebP is served statically (no `/_next/image`).
 3. **Create `content/insights/<id>.ts`** — copy `website-cost-colombia-2026.ts` and edit. Required:
    * `id`, `status` (`"draft"` while writing), `featured`, `category`, `author`,
      `publishedAt` / `updatedAt` (real `YYYY-MM-DD` dates), `image`.

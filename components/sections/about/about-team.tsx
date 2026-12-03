@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SiteImage } from "@/components/shared/site-image";
 import { useTranslations } from "next-intl";
 
 import { Container } from "@/components/layout/container";
@@ -46,7 +46,7 @@ export function AboutTeam() {
               <article className="h-full">
                 <div className="overflow-hidden rounded-2xl bg-card">
                   {member.imageSrc ? (
-                    <Image
+                    <SiteImage
                       src={member.imageSrc}
                       alt={t(`members.${member.nameKey}.imageAlt`)}
                       width={900}

@@ -1,7 +1,7 @@
 "use client";
 
+import { SiteImage } from "@/components/shared/site-image";
 import { motion, useReducedMotion } from "framer-motion";
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
@@ -48,11 +48,12 @@ export function AboutHero() {
           variants={staggerContainer}
         >
           <motion.div variants={staggerItem}>
-            <Image
+            <SiteImage
               src="/logos/corevia-logo-3d-white.png"
               alt={tCommon("logoAlt")}
               width={HERO_LOGO_WIDTH}
               height={HERO_LOGO_HEIGHT}
+              sizes="(max-width: 640px) 55vw, 13.75rem"
               priority
               className="h-auto w-[min(11.5rem,55vw)] object-contain sm:w-[13.75rem]"
             />

@@ -1,7 +1,7 @@
 "use client";
 
+import { SiteImage } from "@/components/shared/site-image";
 import { ExternalLink } from "lucide-react";
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Container } from "@/components/layout/container";
@@ -117,7 +117,7 @@ export function HomeProjectGrid() {
                       isWide && "sm:w-1/2 sm:shrink-0"
                     )}
                   >
-                    <Image
+                    <SiteImage
                       src={cover.src}
                       alt={localizeText(cover.alt, locale)}
                       fill

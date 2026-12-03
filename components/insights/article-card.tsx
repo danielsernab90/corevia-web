@@ -1,6 +1,6 @@
 import { ArrowRight, CalendarDays, Clock3 } from "lucide-react";
-import Image from "next/image";
 
+import { SiteImage } from "@/components/shared/site-image";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -71,7 +71,7 @@ export function FeaturedArticleCard({
   return (
     <article className="group relative grid overflow-hidden rounded-2xl border border-border bg-card shadow-md transition-[box-shadow,border-color] duration-300 hover:border-primary/30 hover:shadow-hover motion-reduce:transition-none lg:grid-cols-[1.05fr_1fr]">
       <div className="relative aspect-[16/9] overflow-hidden bg-muted lg:aspect-auto lg:min-h-[22rem]">
-        <Image
+        <SiteImage
           src={card.image.src}
           alt={card.image.alt}
           width={card.image.width}
@@ -115,7 +115,7 @@ export function ArticleCard({ card }: { card: ArticleCardData }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
-        <Image
+        <SiteImage
           src={card.image.src}
           alt={card.image.alt}
           width={card.image.width}

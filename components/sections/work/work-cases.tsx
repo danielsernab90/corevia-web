@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SiteImage } from "@/components/shared/site-image";
 import { useTranslations } from "next-intl";
 
 import { Container } from "@/components/layout/container";
@@ -118,7 +118,7 @@ export function WorkCases() {
                         />
                       ) : (
                         <div className="overflow-hidden rounded-2xl border border-border bg-card">
-                          <Image
+                          <SiteImage
                             src={workCaseImages[key]}
                             alt={t(`items.${key}.imageAlt`)}
                             width={1672}

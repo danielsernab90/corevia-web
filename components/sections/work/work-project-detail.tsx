@@ -1,7 +1,7 @@
 "use client";
 
+import { SiteImage } from "@/components/shared/site-image";
 import { ExternalLink } from "lucide-react";
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
@@ -185,7 +185,7 @@ export function WorkProjectDetail({
             className="group relative block w-full overflow-hidden rounded-lg bg-[#06121c] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
             aria-label={t("expandImage")}
           >
-            <Image
+            <SiteImage
               src={current.src}
               alt={localizeText(current.alt, locale)}
               width={1600}
@@ -221,7 +221,7 @@ export function WorkProjectDetail({
                       : "border-transparent opacity-70 hover:opacity-90"
                   )}
                 >
-                  <Image
+                  <SiteImage
                     src={shot.src}
                     alt=""
                     width={240}

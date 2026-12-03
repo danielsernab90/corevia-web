@@ -1,7 +1,7 @@
 "use client";
 
+import { SiteImage } from "@/components/shared/site-image";
 import { motion, useReducedMotion } from "framer-motion";
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Container } from "@/components/layout/container";
@@ -77,7 +77,7 @@ export function BuiltAroundBusiness() {
             variants={reduceMotion ? undefined : staggerItem}
             className="w-full min-w-0 bg-transparent"
           >
-            <Image
+            <SiteImage
               src={visualSrc}
               alt={t("imageAlt")}
               width={VISUAL_WIDTH}

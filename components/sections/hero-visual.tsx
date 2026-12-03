@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 
+import { SiteImage } from "@/components/shared/site-image";
 import { cn } from "@/lib/utils";
 
 type HeroVisualProps = {
@@ -34,7 +34,7 @@ export function HeroVisual({ className }: HeroVisualProps) {
           "shadow-[0_0_40px_rgb(22_82_240/0.35),0_0_80px_rgb(22_82_240/0.15)]"
         )}
       >
-        <Image
+        <SiteImage
           src="/images/hero-devices.png"
           alt={t("visualAlt")}
           width={1536}

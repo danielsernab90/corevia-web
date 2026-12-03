@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SiteImage } from "@/components/shared/site-image";
 import type { ComponentPropsWithoutRef } from "react";
 
 import { Link } from "@/i18n/navigation";
@@ -36,11 +36,12 @@ function BrandLockup({
   surface?: LogoProps["surface"];
 }) {
   const lightImg = (
-    <Image
+    <SiteImage
       src="/logos/corevia-nav-logo-light.png"
       alt=""
       width={LOGO_WIDTH}
       height={LOGO_HEIGHT}
+      sizes={`${LOGO_WIDTH}px`}
       priority={priority}
       className={cn(
         "h-full w-auto object-contain",
@@ -51,11 +52,12 @@ function BrandLockup({
   );
 
   const darkImg = (
-    <Image
+    <SiteImage
       src="/logos/corevia-nav-logo-dark.png"
       alt=""
       width={LOGO_WIDTH}
       height={LOGO_HEIGHT}
+      sizes={`${LOGO_WIDTH}px`}
       priority={priority}
       className={cn(
         "h-full w-auto object-contain",

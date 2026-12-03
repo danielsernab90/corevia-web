@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SiteImage } from "@/components/shared/site-image";
 import { useTranslations } from "next-intl";
 
 import { Container } from "@/components/layout/container";
@@ -38,7 +38,7 @@ export function AboutStory() {
         <div className="grid items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 lg:gap-14">
           <FadeUp className="mx-auto w-full max-w-sm md:mx-0 md:max-w-none">
             <div className="overflow-hidden rounded-2xl glow-consultation-visual">
-              <Image
+              <SiteImage
                 src="/images/about-founder.jpg"
                 alt={t("intro.imageAlt")}
                 width={1600}

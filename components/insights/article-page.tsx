@@ -1,8 +1,7 @@
 import { ArrowLeft, CalendarDays, Clock3, UserRound } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import Image from "next/image";
-
 import { ArticleBody } from "@/components/insights/article-body";
+import { SiteImage } from "@/components/shared/site-image";
 import { CategoryChip, ArticleCard } from "@/components/insights/article-card";
 import { ArticleFaq } from "@/components/insights/article-faq";
 import { ArticleToc } from "@/components/insights/article-toc";
@@ -161,7 +160,7 @@ export async function InsightsArticlePage({
 
         <Container size="lg" className="pt-8 md:pt-10">
           <figure className="mx-auto max-w-5xl">
-            <Image
+            <SiteImage
               src={article.image.src}
               alt={content.imageAlt}
               width={article.image.width}

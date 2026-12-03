@@ -1,7 +1,7 @@
 "use client";
 
+import { SiteImage } from "@/components/shared/site-image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -45,7 +45,7 @@ export function WorkCaseCarousel({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.28, ease: motionEasing }}
             >
-              <Image
+              <SiteImage
                 src={images[current]}
                 alt={alts[current] ?? alts[0]}
                 fill

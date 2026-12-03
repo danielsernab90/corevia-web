@@ -1,6 +1,5 @@
-import Image from "next/image";
-
 import { AutomationCalculator } from "@/components/insights/automation-calculator";
+import { SiteImage } from "@/components/shared/site-image";
 import { BusinessReadinessAssessment } from "@/components/insights/business-readiness-assessment";
 import { InlineText } from "@/components/insights/inline-text";
 import type { InsightBlock } from "@/lib/insights/types";
@@ -170,7 +169,7 @@ export function ArticleBody({ blocks }: { blocks: InsightBlock[] }) {
           case "figure":
             return (
               <figure key={index} className="mt-10">
-                <Image
+                <SiteImage
                   src={block.src}
                   alt={block.alt}
                   width={block.width}

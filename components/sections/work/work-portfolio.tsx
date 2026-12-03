@@ -1,7 +1,7 @@
 "use client";
 
+import { SiteImage } from "@/components/shared/site-image";
 import { ExternalLink } from "lucide-react";
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 
@@ -214,7 +214,7 @@ export function WorkPortfolio({
                           : "aspect-[1.9]"
                       )}
                     >
-                      <Image
+                      <SiteImage
                         src={cover.src}
                         alt={localizeText(cover.alt, locale)}
                         fill

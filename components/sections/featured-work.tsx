@@ -1,7 +1,7 @@
 "use client";
 
+import { SiteImage } from "@/components/shared/site-image";
 import { motion, useReducedMotion } from "framer-motion";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import { Container } from "@/components/layout/container";
@@ -36,7 +36,7 @@ function ProjectMediaFrame({
       )}
     >
       <div className="relative aspect-[16/10] w-full">
-        <Image
+        <SiteImage
           src={media.src}
           alt={alt}
           fill
@@ -206,7 +206,7 @@ function ProductScreenshot({
         className
       )}
     >
-      <Image
+      <SiteImage
         src={media.src}
         alt={alt}
         width={width}

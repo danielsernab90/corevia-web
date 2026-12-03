@@ -1,5 +1,6 @@
 "use client";
 
+import { SiteImage } from "@/components/shared/site-image";
 import {
   CalendarClock,
   Map,
@@ -8,8 +9,6 @@ import {
 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
-
 import { coreviaIconProps } from "@/lib/icons";
 import {
   consultationVisualBody,
@@ -79,7 +78,7 @@ export function ConsultationVisual({ className }: ConsultationVisualProps) {
         className="relative min-h-[24rem] w-full overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-surface via-background to-muted sm:aspect-[4/3] sm:min-h-0"
       >
         {/* Illustration backdrop — renders first, full/consistent opacity, no fade */}
-        <Image
+        <SiteImage
           src="/images/hero-illustration.png"
           alt=""
           aria-hidden

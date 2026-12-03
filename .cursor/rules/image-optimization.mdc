@@ -1,0 +1,20 @@
+---
+description: CoreVia static image optimization workflow (Sharp + StaticImage)
+globs: public/images/**/*,scripts/optimize-images.mjs,components/**/*image*,lib/images/**/*,content/insights/**/*,lib/portfolio/**
+alwaysApply: false
+---
+
+# CoreVia image optimization
+
+When adding or changing website images:
+
+1. Prefer existing lean WebP via `direct` jobs. Use `generate` only when resize/compress is justified. Mark OG/favicon/cinematic assets as `preserve`.
+2. Register marketing/insights/brand assets in `MANUAL_JOBS` inside `scripts/optimize-images.mjs`. Portfolio screenshots are derived from `lib/portfolio/registry.data.json` with documented heuristics — do not glob arbitrary folders.
+3. Run `npm run images:optimize` locally. Confirm a second run reports `processed=0` for unchanged jobs.
+4. Render migrated assets with `SiteImage` / `StaticImage` so delivery bypasses `/_next/image`.
+5. Commit masters (if new), `public/images/optimized/*` when generated, and `image-manifest.json`.
+6. Never delete original masters, social/OG assets, or unrelated files during orphan cleanup. Cleanup only touches `public/images/optimized/*.webp` owned by the pipeline (`--dry-run` first if unsure).
+7. Do not globally disable Next.js image optimization. Do not regenerate the full library on every Vercel build.
+8. Preserve bilingual reuse of shared binaries; keep intentionally localized art, alt text, and OG images.
+
+See `docs/IMAGE_OPTIMIZATION.md` for the full workflow.

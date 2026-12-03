@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SiteImage } from "@/components/shared/site-image";
 import {
   useCallback,
   useEffect,
@@ -173,7 +173,7 @@ export function WorkLightbox({
       </button>
 
       <div className="relative max-h-[84vh] w-full max-w-[90vw]">
-        <Image
+        <SiteImage
           src={current.src}
           alt={current.alt}
           width={1920}

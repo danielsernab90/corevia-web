@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SiteImage } from "@/components/shared/site-image";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
@@ -140,7 +140,7 @@ export function HomeFlagship() {
               </span>
             </div>
             <div className="relative mt-1 overflow-hidden rounded-[9px] bg-[#0b1a24]">
-              <Image
+              <SiteImage
                 src={current.src}
                 alt={localizeText(current.alt, locale)}
                 width={1600}
@@ -199,7 +199,7 @@ export function HomeFlagship() {
                       !selected && "border-transparent hover:opacity-90"
                     )}
                   >
-                    <Image
+                    <SiteImage
                       src={shot.src}
                       alt=""
                       width={200}
