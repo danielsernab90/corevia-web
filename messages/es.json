@@ -444,6 +444,9 @@
         "noObligation": "Sin obligación"
       }
     },
+    "booking": {
+      "title": "Agenda tu consulta gratuita."
+    },
     "expect": {
       "title": "Qué Esperar",
       "intro": "Tu sesión estratégica está diseñada para entender tu negocio—no para presionarte a comprar nada.",

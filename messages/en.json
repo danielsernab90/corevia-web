@@ -444,6 +444,9 @@
         "noObligation": "No obligation"
       }
     },
+    "booking": {
+      "title": "Schedule your free consultation."
+    },
     "expect": {
       "title": "What to Expect",
       "intro": "Your strategy session is designed to understand your business—not to pressure you into buying anything.",

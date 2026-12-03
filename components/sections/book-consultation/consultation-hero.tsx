@@ -11,6 +11,7 @@ import { BrandCheckBadge } from "@/components/shared/brand-check-badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { CONSULTATION_BOOKING_SECTION_ID } from "@/lib/booking-scroll";
 import { staggerContainer, staggerItem } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
@@ -85,6 +86,7 @@ export function ConsultationHero() {
               type="button"
               size="cta"
               className="w-full sm:w-auto"
+              aria-controls={CONSULTATION_BOOKING_SECTION_ID}
               onClick={openBooking}
             >
               {t("primaryCta")}
