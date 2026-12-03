@@ -67,16 +67,18 @@ Follow CoreVia docs:
 ## Phase E — Verified external master migration
 - Create only needed Drive category folders under the project.
 - Per file: search → upload or reuse → independent download → SHA/bytes/open → manifest → then local remove.
-- Configure archived + externalBackup for generation sources.
-- Confirm offline optimize skips; fail-closed on missing/size-corrupt outputs.
-- Document integrity gap if output content hashes are not yet implemented.
+- Configure archived + externalBackup (or overlay catalog) for generation sources.
+- Confirm offline optimize skips; fail-closed on missing/size-corrupt/**same-size SHA-mismatch** outputs.
+- Require per-output SHA-256 (CoreVia Software reference). Do not stop at size-only validation.
 
-## Phase F — Comprehensive QA and production verification
-- Lint, types, production build, browser tests, fresh/offline master build.
-- Mobile/tablet/desktop/high-DPR, transparency, layout stability, SEO/OG, a11y.
-- Missing-output and corrupt-output tests; sample Drive restore + regenerate.
+## Phase F — Final validation + storage reconciliation
+- Reconcile exact byte accounting across scopes; Drive RO verify; offline integrity.
+- Lint, types, production build, automated tests as needed for changes made.
 - Commit/push; monitor existing auto-deploy; verify production.
-- Record flaky tests honestly (do not hide); recommend fixes if reproducible.
+
+## Phase G — Permanent project-level Cursor rule
+- Activate repo-local infrastructure rule (`alwaysApply: true`) only with owner approval.
+- Never activate global Cursor rules from a single project migration.
 
 ## Phase G — Monitoring and maintenance
 - New images must enter the lifecycle before merge.

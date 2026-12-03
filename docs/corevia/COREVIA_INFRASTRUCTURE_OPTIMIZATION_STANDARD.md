@@ -1,7 +1,7 @@
 # CoreVia Infrastructure Optimization Standard
 
-**Version:** 1.0  
-**Status:** Extracted from a verified production reference implementation  
+**Version:** 1.1  
+**Status:** Production-proven on CoreVia Software (`corevia-web`) through Phases 6A–6G  
 **Scope:** Reusable CoreVia Software guidance for image asset efficiency, deployment payload reduction, and private external master preservation  
 
 This document is the master standard. Companion documents:
@@ -12,7 +12,10 @@ This document is the master standard. Companion documents:
 | [COREVIA_GOOGLE_DRIVE_BACKUP_STANDARD.md](./COREVIA_GOOGLE_DRIVE_BACKUP_STANDARD.md) | MCP backup, integrity, restoration, privacy |
 | [COREVIA_NEW_PROJECT_CURSOR_PROMPT.md](./COREVIA_NEW_PROJECT_CURSOR_PROMPT.md) | Greenfield Cursor prompt |
 | [COREVIA_EXISTING_PROJECT_CURSOR_PROMPT.md](./COREVIA_EXISTING_PROJECT_CURSOR_PROMPT.md) | Migration Cursor prompt |
-| [COREVIA_INFRASTRUCTURE_CURSOR_RULE.mdc](./COREVIA_INFRASTRUCTURE_CURSOR_RULE.mdc) | Rule template (do not auto-activate globally) |
+| [COREVIA_INFRASTRUCTURE_CURSOR_RULE.mdc](./COREVIA_INFRASTRUCTURE_CURSOR_RULE.mdc) | Rule template (activate **per repository** only with approval) |
+| CoreVia Software active rule | `.cursor/rules/corevia-infrastructure.mdc` (`alwaysApply: true` in this repo only) |
+
+**Dra. Lida reference note:** The Dra. Lida pipeline remains a valid architectural reference for Sharp jobs + static delivery + Drive masters, but it still requires the **improved per-output SHA-256 / same-size corruption** implementation proven on CoreVia Software before claiming hash-level output integrity. Do not modify the Dra. Lida repository from this project.
 
 ---
 
@@ -114,9 +117,11 @@ See also lifecycle + prompts for full procedures.
 | Orientation | Apply embedded orientation (`rotate()`) before resize |
 | Alpha | Preserve for logos/ornaments; set `alphaQuality` appropriately |
 | Filenames | Deterministic: `{id}@{width}.webp` under a managed optimized directory |
-| Offline masters | If `archived` and source missing: validate outputs; skip or fail with restore instructions |
-| Fail closed | Missing/corrupt (size-mismatched) outputs + offline master → error with Drive restore text |
+| Offline masters | Prefer in-repo overlay catalog (e.g. `image-external-masters.json`) merging `archived` + Drive IDs + expected SHA/bytes; validate outputs; skip or fail with restore instructions |
+| Width clamping | Cap GENERATE widths at intrinsic dimensions (lightbox/gallery quality without upscales) |
+| Fail closed | Missing / size-corrupt / **same-size SHA-mismatch** outputs + offline master → error with Drive restore text |
 | Orphan cleanup | Only `{id}@*.webp` for generate jobs currently in the registry |
+| High-res galleries | Keep widths sufficient for cards **and** full-size lightbox; do not replace lightbox sources with tiny thumbs |
 
 ### Integrity capability (honest status)
 
@@ -202,14 +207,15 @@ See [COREVIA_EXISTING_PROJECT_CURSOR_PROMPT.md](./COREVIA_EXISTING_PROJECT_CURSO
 | Phase | Name | Gate |
 |---|---|---|
 | A | Read-only diagnostic | Inventory + baseline metrics + risk class |
-| B | Controlled optimization pilot | Small JOBS set; quality OK |
-| C | Selective static delivery | No broken images; network proof |
+| B | Controlled optimization + integrity (SHA-256) | Small JOBS set; quality OK |
+| C | Site-wide static delivery + width clamp | No broken images; network proof |
 | D | Duplicate / redundant cleanup | Per-asset dependency + integrity checks |
-| E | Verified external master migration | Download SHA gate before each local delete |
-| F | Comprehensive QA + production verify | Tests + visual + SEO |
-| G | Monitoring / maintenance | New assets follow the lifecycle |
+| E | Verified external master migration | Independent download SHA gate before each local delete |
+| F | Final infrastructure validation + storage reconciliation | Offline build; Drive RO verify; honest accounting |
+| G | Permanent **project-level** Cursor rule + standards freeze | Repo-only `alwaysApply`; no global activation |
+| H+ | Optional (e.g. cinematic LCP) | Separate approval; do not bundle with D/E |
 
-Approval checkpoints are required before Phases D and E. Rollback = restore from verified Drive backup + redeploy last known-good commit (no history rewrite).
+Approval checkpoints are required before Phases D and E, REVIEW uploads, and Phase H cinematic changes. Rollback = restore from verified Drive backup + redeploy last known-good commit (no history rewrite).
 
 ---
 

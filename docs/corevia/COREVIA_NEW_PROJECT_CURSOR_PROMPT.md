@@ -38,6 +38,9 @@ Use the CoreVia Infrastructure Optimization Standard and companions:
 - Explicit image JOBS (generate vs direct); no blind globs for optimization/deletion
 - Content + config hashing; incremental processing; no upscaling; preserve alpha where needed
 - Static srcSet/sizes from real CSS; do not globally disable framework image optimization
+- Per-output SHA-256 + same-size corruption detection (CoreVia Software reference — do not stop at size-only checks)
+- Optional offline external masters via overlay catalog; production builds never call Drive
+- Activate a **project-level** infrastructure Cursor rule only with owner approval (never global)
   without measured justification
 - Private Drive under COREVIA PROJECT ASSETS → [PROJECT NAME] → Original Image Masters /
   (create only needed categories) + BACKUP_MANIFEST.json

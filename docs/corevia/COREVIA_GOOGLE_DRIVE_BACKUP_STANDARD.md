@@ -1,7 +1,9 @@
 # CoreVia Google Drive Backup Standard
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Companion:** [COREVIA_INFRASTRUCTURE_OPTIMIZATION_STANDARD.md](./COREVIA_INFRASTRUCTURE_OPTIMIZATION_STANDARD.md)
+
+**CoreVia Software live tree (verified Phase 6E/6F):** project folder `CoreVia Software` (`1S2gYkSkjP7lb-w8G5A7YTqP6vsbSDZ2z`) → `Original Image Masters` (`1MypEI8ycBfTYlACJWIxL_UEzNoO5Hu0n`) with Branding / Portfolio / Insights / Photography / Screenshots / Other; `BACKUP_MANIFEST.json` (`1B8UsNMsplqtFRlHBkegiMBz9cg4vrsOY`). Local snapshot: `docs/corevia/BACKUP_MANIFEST.snapshot.json`. Sharp overlays: `image-external-masters.json`.
 
 ---
 

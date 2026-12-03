@@ -15,6 +15,8 @@ Canonical sequence for valuable masters that leave the repo:
 
 **Phase 6D/6E (Batch A):** Completed for CoreVia-owned legacy heroes, `work-*` masters, built-around transparent sources, and unreferenced brand archives. Catalog: `image-external-masters.json`. Drive: `CoreVia Software` / `BACKUP_MANIFEST.json`. Results: `COREVIA_SOFTWARE_PHASE6DE_RESULTS.md`. REVIEW assets remain local — `COREVIA_SOFTWARE_PHASE6DE_REVIEW.md`.
 
+**Phase 6F/6G:** Storage reconciled; Drive RO verified; permanent project rule `.cursor/rules/corevia-infrastructure.mdc` activated. Results: `COREVIA_SOFTWARE_PHASE6FG_RESULTS.md`. Cinematic mobile LCP deferred to Phase 6H recommendation only.
+
 ---
 
 ## Classifications

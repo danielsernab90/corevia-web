@@ -6,9 +6,13 @@ globs:
 
 # CoreVia Infrastructure Optimization Rule (TEMPLATE)
 
-> **Template only.** Copy into a project’s `.cursor/rules/` when explicitly adopting this standard.
-> Do **not** enable `alwaysApply: true` globally across unrelated repositories without approval.
+> **Template only.** Copy into a **single** project’s `.cursor/rules/` when that project explicitly adopts this standard.
+> Do **not** enable `alwaysApply: true` in global Cursor settings or across unrelated repositories without approval.
 > This file in `docs/corevia/` is documentation — it is not an active Cursor rule.
+>
+> **CoreVia Software:** activated as `.cursor/rules/corevia-infrastructure.mdc` in Phase 6G.
+>
+> When adapting for other clients, require per-output SHA-256 + same-size corruption detection (CoreVia Software reference), not size-only validation.
 
 ## Goals
 

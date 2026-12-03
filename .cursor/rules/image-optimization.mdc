@@ -13,10 +13,10 @@ When adding or changing website images:
 3. Run `npm run images:optimize` locally. Confirm a second run reports `processed=0` for unchanged jobs.
 4. Render migrated assets with `SiteImage` / `StaticImage` so delivery bypasses `/_next/image`.
 5. Commit masters (if new), `public/images/optimized/*` when generated, and `image-manifest.json`.
-6. Never delete original masters, social/OG assets, or unrelated files during orphan cleanup. Cleanup only touches `public/images/optimized/*.webp` owned by the pipeline (`--dry-run` first if unsure).
+6. Orphan cleanup only touches `public/images/optimized/*.webp` owned by the pipeline (`--dry-run` first if unsure). Never delete social/OG/cinematic assets or unrelated files during cleanup.
 7. Do not globally disable Next.js image optimization. Do not regenerate the full library on every Vercel build.
 8. Preserve bilingual reuse of shared binaries; keep intentionally localized art, alt text, and OG images.
 9. Manifest outputs must include SHA-256; same-size corruption must fail validation and regenerate only from the verified original (never from a lossy derivative).
-10. External Drive master migration requires explicit later-phase approval — see `docs/corevia/`.
+10. Original master deletion / Drive upload requires verified backup gates and explicit authorization — see permanent rule `.cursor/rules/corevia-infrastructure.mdc` and `docs/corevia/`. Offline masters use `image-external-masters.json` (no Drive at build/runtime).
 
 See `docs/IMAGE_OPTIMIZATION.md` and `docs/corevia/` for the full workflow.

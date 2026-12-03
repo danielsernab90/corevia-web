@@ -1,42 +1,89 @@
-# CoreVia Software — Phase 6D/6E REVIEW inventory (not migrated)
+# CoreVia Software — REVIEW inventory (post–6F classification)
 
-**Status:** Retained locally. Do **not** upload to Drive or delete without explicit owner authorization.
+**Status:** Retained locally. Do **not** upload, delete, or relocate without explicit owner authorization.  
+Public website display does **not** authorize external master retention.
 
-Public website display does **not** by itself authorize external master retention.
+Optimized WebP under `public/images/optimized/` for active portfolio/team jobs **must** remain for production.
 
-## Active portfolio masters (97 screenshots + covers)
+---
 
-All files under `public/images/portfolio/**` that remain in the working tree (~23.4 MiB). Includes:
+## 1. Client authorization required (+ privacy review)
 
-- Odontología Miguel Maya (clinical branding / UI) — **HIGH REVIEW**
-- Montaña Inmobiliaria, ATH Fitness, AS Maderas, Glamping El Paraíso, Crèmebrûlée — client/concept brand UIs
-- Summit & Stone, CGS, Cotinga, Dixie, Perritos Gourmet, La Gallinita — demo products with business-like CRM / ops screens
+Active portfolio **original** masters (registry screenshots/covers). Production depends on **optimized** variants; masters remain GENERATE sources.
 
-Optimized WebP variants under `public/images/optimized/` for these projects **must** stay for production delivery.
+| Project folder | Files | Bytes | Notes |
+|---|---:|---:|---|
+| `public/images/portfolio/odontologia-miguel-maya/` | 7 | 1,802,885 | **HIGH** — clinical/dental branding & UI |
+| `public/images/portfolio/montana-inmobiliaria/` | 8 | 2,804,481 | Property/contact UI |
+| `public/images/portfolio/ath-fitness/` | 3 | 297,443 | Client gym brand |
+| `public/images/portfolio/as-maderas/` | 7 | 1,930,867 | Client carpentry brand |
+| `public/images/portfolio/glamping-el-paraiso/` | 4 | 1,804,160 | Hospitality brand |
+| `public/images/portfolio/cremebrulee/` | 5 | 1,970,538 | Artisan pastry brand |
+| **Subtotal (client/concept brands)** | **34** | **10,610,374** | |
 
-## Team / likeness
+**Proposed action (pending approval only):** verified Drive backup under `Portfolio/` / `Screenshots/` → offline Sharp overlays → local master removal. Keep all optimized outputs.
 
-| Path | Notes |
-|---|---|
-| `public/images/team/johana-arcila.png` | Personal likeness — consent/ownership |
-| `public/images/team/sofia-villa.jpg` | Personal likeness — consent/ownership |
+---
 
-## Branding / SEO / print (kept local by design)
+## 2. Privacy review required (demo / business-like UI)
 
-| Path | Reason |
-|---|---|
-| `public/logos/corevia-logo-3d-white.png` | Active About/branding (exact-dup twin of nav dark — keep both roles) |
-| `public/logos/corevia-nav-logo-dark.png` | Active nav |
-| `public/logos/corevia-og-1200x630.png` | REVIEW vs social PRESERVE set |
-| `public/icon-512.png` | Possible PWA / icon source |
-| `public/qr/corevia-business-card.svg` | Offline/print QR |
-| `public/images/social/*` | PRESERVE OG assets |
-| Cinematic under `public/cinematic/` | Video/poster — out of 6E image-master scope |
+CoreVia demonstration products with fictional but business-like CRM/ops screens:
 
-## Exact binary duplicate retained (not deleted)
+| Project folder | Files | Bytes |
+|---|---:|---:|
+| `public/images/portfolio/summit-and-stone/` | 16 | 3,500,438 |
+| `public/images/portfolio/cotinga-hotel-spa/` | 14 | 3,309,180 |
+| `public/images/portfolio/la-gallinita/` | 12 | 2,319,615 |
+| `public/images/portfolio/dixie-remodeling/` | 10 | 2,118,068 |
+| `public/images/portfolio/perritos-gourmet/` | 8 | 1,433,691 |
+| `public/images/portfolio/cgs-operations-hub/` | 3 | 133,750 |
+| **Subtotal** | **63** | **12,814,742** |
 
-`public/logos/corevia-logo-3d-white.png` ≡ `public/logos/corevia-nav-logo-dark.png` (120,344 B each). Independently required branding roles — do not collapse without redesign.
+**Proposed action:** owner policy decision on long-term Drive retention of demo UI masters; then same verified backup lifecycle if approved.
 
-## Authorization gate for later phases
+**Portfolio masters total:** 97 files · **23,425,116 B** (~22.34 MiB).
 
-Await explicit approval before migrating any REVIEW asset to Google Drive or removing it from the repository.
+---
+
+## 3. Privacy review required (likeness)
+
+| Path | Bytes | Dependency |
+|---|---:|---|
+| `public/images/team/johana-arcila.png` | 640,241 | About team — GENERATE → optimized |
+| `public/images/team/sofia-villa.jpg` | 112,457 | About team — GENERATE → optimized |
+
+Consent/ownership for external archive required.
+
+---
+
+## 4. Preserve permanently / active production dependency (branding & SEO)
+
+| Path | Bytes | Class |
+|---|---:|---|
+| `public/logos/corevia-logo-3d-white.png` | 120,344 | Active About/branding; exact-dup twin of nav dark — **keep both roles** |
+| `public/logos/corevia-nav-logo-dark.png` | 120,344 | Active nav (DIRECT/GENERATE pipeline) |
+| `public/logos/corevia-nav-logo-light.png` | (active) | Active nav |
+| `public/images/social/*` | PRESERVE set | OG/social — keep |
+| `public/cinematic/**` | 13,845,031 | Video/poster — out of image-master 6E; Phase **6H** performance only |
+
+---
+
+## 5. Further technical investigation required
+
+| Path | Bytes | Notes |
+|---|---:|---|
+| `public/logos/corevia-og-1200x630.png` | 90,919 | Overlap vs `public/images/social/*` PRESERVE — confirm which is canonical |
+| `public/icon-512.png` | 196,159 | Possible PWA/icon source vs app `icon.png` / `apple-icon` |
+| `public/qr/corevia-business-card.svg` | 3,163 | Offline/print QR — likely keep; confirm distribution use |
+
+---
+
+## 6. Clearly eligible pending approval (lowest sensitivity among REVIEW)
+
+None remain in the “unreferenced leftover” class after 6D/6E Batch A. Next eligible tranche is **owner-approved** CoreVia demo portfolio masters (section 2) and/or brand investigation items (section 5) after explicit decisions — still **not** automatic.
+
+---
+
+## Authorization gate
+
+Await explicit approval before any Drive upload or local master removal for assets listed here.

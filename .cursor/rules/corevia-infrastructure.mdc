@@ -1,0 +1,75 @@
+---
+description: CoreVia Software permanent infrastructure standards — assets, Sharp/static delivery, Drive masters, storage honesty, QA, deploy discipline
+alwaysApply: true
+---
+
+# CoreVia Software — infrastructure optimization (permanent)
+
+Repository-scoped rule for `danielsernab90/corevia-web` only. Do **not** copy to global Cursor settings or other client repos without explicit approval.
+
+Canonical docs: `docs/corevia/`, `docs/IMAGE_OPTIMIZATION.md`. Companion image workflow: `.cursor/rules/image-optimization.mdc`. Deploy discipline: `.cursor/rules/deployment-workflow.mdc`.
+
+## A. Asset onboarding
+
+Before integrating a new image:
+
+1. Inspect dimensions, format, byte size, and existing compression.
+2. Determine ownership and confidentiality (client UI, clinical, likeness, licensed third-party).
+3. Search for exact duplicates (SHA-256) and existing Sharp jobs.
+4. Identify real CSS display size × DPR (no invented widths).
+5. Choose one strategy: **DIRECT**, **GENERATE**, **PRESERVE**, **DELETE**, **EXTERNAL BACKUP**, or **REVIEW**.
+
+Public display does **not** authorize external master retention.
+
+## B. Local image optimization
+
+- Use `scripts/optimize-images.mjs` + explicit JOBS (portfolio jobs from `lib/portfolio/registry.data.json`).
+- Prefer lean existing WebP via **direct** when near display size.
+- Generate responsive widths only when transfer savings justify storage; clamp to intrinsic; never upscale.
+- Avoid repeated lossy recompression; preserve alpha, orientation, aspect ratio, and screenshot text readability.
+- Do not multiply variants “just in case.”
+
+## C. Static image delivery
+
+- Prefer `SiteImage` / `StaticImage` so migrated assets bypass `/_next/image`.
+- Use native `srcSet` / `sizes` with stable width/height.
+- Keep justified runtime optimizer exceptions for unmigrated paths only.
+- Do **not** globally disable Next.js image optimization.
+- Prevent unnecessary `/_next/image` requests for pipeline-managed assets.
+
+## D. Integrity
+
+- Record source SHA-256, processing config hash, output bytes, and per-output SHA-256 in `image-manifest.json`.
+- Detect missing outputs, size-corrupt outputs, and **same-size** binary corruption.
+- Preserve incremental skips when content + config + outputs remain valid.
+- Never regenerate from an inferior/lossy derivative without explicit authorization.
+- Offline external masters: `image-external-masters.json` — skip intact outputs; fail closed if regeneration is required and the master is absent. Restoration instructions must name Drive file ID + restore path. **Never** contact Google Drive during production builds or runtime.
+
+## E. Original asset management
+
+- Keep valuable originals local until verified private backup **and** deletion authorization exist.
+- Authorized Drive: account `coreviasoftware1@gmail.com`, root `COREVIA PROJECT ASSETS` (`1i0u1WUhhl5CcSrJky3eoj_zw0ayU2rmA`), project `CoreVia Software`, `Original Image Masters/{categories}`, `BACKUP_MANIFEST.json`.
+- Verify backups with independent download + SHA-256 + byte-for-byte + image open + private permissions. Upload acknowledgment alone is insufficient.
+- Do not upload REVIEW / unresolved ownership or privacy assets.
+- Do not make Drive files public or introduce Drive as a runtime/build dependency.
+
+## F. Storage efficiency
+
+- Do not retain unnecessary duplicates; do not relocate junk into another repo folder to claim cleanup.
+- Do not generate unused derivatives.
+- Account storage honestly: public images, logos, cinematic, optimized, working-tree, tracked Git, Drive, deploy payload, historical Git, historical Vercel — separately. External relocation ≠ permanent deletion savings. Current deletes do not shrink historical Git/Vercel by themselves.
+- No Git history rewrites; no historical deployment deletion without explicit owner approval of exact IDs.
+
+## G. Quality assurance
+
+When changing images, delivery, or asset lifecycle: lint, typecheck, production build, automated tests, portfolio validation, Sharp self-test / incremental optimize as relevant; verify EN/ES, galleries/lightboxes, SEO/OG, analytics/Meta Pixel (no false business conversions), and production network paths (prefer static optimized over `/_next/image`).
+
+## H. Deployment discipline
+
+After approved implementation: QA → review → commit → push to `main`. Prefer the GitHub → Vercel automatic production deploy. If a deployment for the same commit is queued, building, or Ready, do **not** run a second production deploy. Monitor Ready, verify https://corevia-software.com/, report commit SHA, deployment ID, and URL. Preserve portfolio demos and existing production behavior.
+
+## I. Authorization boundaries
+
+This rule does **not** authorize: original deletion, Drive uploads, client-data retention policy changes, public sharing, historical deployment deletion, Git history rewriting, billing/DNS changes, or work outside this repository. Require explicit owner approval for those actions.
+
+**STOP** at the authorized phase. Phase 6H (cinematic/mobile LCP) and REVIEW migrations need separate approval.
