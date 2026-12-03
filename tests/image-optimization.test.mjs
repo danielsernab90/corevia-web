@@ -59,6 +59,24 @@ test("insights featured webp is registered as direct", () => {
   assert.ok(featured.outputs[0].sha256);
 });
 
+test("portfolio generate clamps oversized widths to intrinsic (lightbox)", () => {
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  const montana = manifest.images["portfolio-montana-inmobiliaria-image-1-07-40"];
+  assert.equal(montana?.strategy, "generate");
+  assert.equal(montana?.intrinsicWidth, 1024);
+  assert.deepEqual(montana?.widths, [720, 1024]);
+  const outWidths = (montana?.outputs ?? []).map((o) => o.width).sort((a, b) => a - b);
+  assert.deepEqual(outWidths, [720, 1024]);
+  assert.ok(
+    existsSync(
+      join(
+        root,
+        "public/images/optimized/portfolio-montana-inmobiliaria-image-1-07-40@1024.webp"
+      )
+    )
+  );
+});
+
 test("same-size binary corruption is detected by optimize self-test", () => {
   const result = spawnSync(
     process.execPath,

@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "generatedAt": "2026-12-03T11:53:45.182Z",
+  "generatedAt": "2026-12-03T14:04:05.811Z",
   "images": {
     "portfolio-summit-and-stone-image-3-00-30": {
       "id": "portfolio-summit-and-stone-image-3-00-30",
@@ -39,55 +39,73 @@
     },
     "portfolio-summit-and-stone-image-3-00-38": {
       "id": "portfolio-summit-and-stone-image-3-00-38",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.00.38.jpg",
       "sourceHash": "1f34d5832b92fa33b494a7ce2f88cc08819c7c1096a829f45c800101017bbdbe",
-      "configHash": "860c7db0f1d42451d1e1003bb140b5b49148c7e5ce889b07ad7319944d1aa651",
+      "configHash": "98d0a3eeedba5833c41520e09b63c4861d7d8c58cc5a613a1b35c3f393aecebc",
       "sourceBytes": 233155,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/summit-and-stone/image-3.00.38.jpg",
-          "bytes": 233155,
-          "sha256": "1f34d5832b92fa33b494a7ce2f88cc08819c7c1096a829f45c800101017bbdbe",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-00-38@720.webp",
+          "bytes": 25692,
+          "sha256": "baec3f71f0462c3123c72e3f5d3653851917dd007acef8c29d359cf8c546281c",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-00-38@1280.webp",
+          "bytes": 50300,
+          "sha256": "6c3d23c80a4ab8ce2fb9d35f882c4a59eb688c3dec41cd20e11342e817241ac2",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.628Z"
+      "updatedAt": "2026-12-03T14:01:54.994Z"
     },
     "portfolio-summit-and-stone-image-3-00-45": {
       "id": "portfolio-summit-and-stone-image-3-00-45",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.00.45.jpg",
       "sourceHash": "da0c6dd872a94f2944bf50d92430bd6251e0fb8b2d74cb4e9da5fa026a7f9df6",
-      "configHash": "7715042e684f1af06d4d1b78c213ce6b3cec4e8abccd0da70c24ebf7a7405168",
+      "configHash": "2c1b04e2645c997468bb37e19174a502b563c33ff4d40ccae2e1a679f3387640",
       "sourceBytes": 261086,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/summit-and-stone/image-3.00.45.jpg",
-          "bytes": 261086,
-          "sha256": "da0c6dd872a94f2944bf50d92430bd6251e0fb8b2d74cb4e9da5fa026a7f9df6",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-00-45@720.webp",
+          "bytes": 26464,
+          "sha256": "6fdaaf9b1cc247721684eee15f3459dfb7cc016279dd077aea29c3e4eda8c041",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-00-45@1280.webp",
+          "bytes": 57112,
+          "sha256": "62a48e91e37d13de290585ed6e8e944eb6bdd23111f69d11632331a21a30ba53",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.630Z"
+      "updatedAt": "2026-12-03T14:01:55.097Z"
     },
     "portfolio-summit-and-stone-image-3-00-49": {
       "id": "portfolio-summit-and-stone-image-3-00-49",
@@ -126,315 +144,423 @@
     },
     "portfolio-summit-and-stone-image-3-00-57": {
       "id": "portfolio-summit-and-stone-image-3-00-57",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.00.57.jpg",
       "sourceHash": "09900aa574ea3641ee8c890894edf58cafe28faaeffdc645b4f1e7142b313b53",
-      "configHash": "0632ddb841269fd46c923407cea72c5ab203ce3b74d3fe2dc426d7b3846ab542",
+      "configHash": "17bbd613a70e950a998e88dcbc7dc570d65c26ab7143254453121a48c471fa72",
       "sourceBytes": 163744,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/summit-and-stone/image-3.00.57.jpg",
-          "bytes": 163744,
-          "sha256": "09900aa574ea3641ee8c890894edf58cafe28faaeffdc645b4f1e7142b313b53",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-00-57@720.webp",
+          "bytes": 14110,
+          "sha256": "b53e96299e30da31ca2330f83bd7de335d50f081fd7bd6454f850a44b5d718cd",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-00-57@1280.webp",
+          "bytes": 31162,
+          "sha256": "e9f6d79af1504e9ad6895dc6cb91b07af8142d2712a4c0d480a275670d9d57e7",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.744Z"
+      "updatedAt": "2026-12-03T14:01:55.183Z"
     },
     "portfolio-summit-and-stone-image-3-01-02": {
       "id": "portfolio-summit-and-stone-image-3-01-02",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.01.02.jpg",
       "sourceHash": "418c53344517260acd505745a2a6d4a1e4a57a24368793dc139443bad7f5c1c9",
-      "configHash": "4af3183af971e62d3e3cd5e952a8c7fcf49bceaee16e8d02e0ae3342c0d88181",
+      "configHash": "2c3194ae20d6dafac63f7912c3281ca74bfa4bde748fb5c6516af6e7e421cde3",
       "sourceBytes": 176713,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/summit-and-stone/image-3.01.02.jpg",
-          "bytes": 176713,
-          "sha256": "418c53344517260acd505745a2a6d4a1e4a57a24368793dc139443bad7f5c1c9",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-01-02@720.webp",
+          "bytes": 17406,
+          "sha256": "0d2d609139f292a8d65131cc8ab55186b51496c407b9eb4e5bb5e06be8da5bb3",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-01-02@1280.webp",
+          "bytes": 34064,
+          "sha256": "f895a6cd977009af70bcc7711b4f45f546d6c03af992c2a2e4e8db4f5c2720e7",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.744Z"
+      "updatedAt": "2026-12-03T14:01:55.271Z"
     },
     "portfolio-summit-and-stone-image-3-01-14": {
       "id": "portfolio-summit-and-stone-image-3-01-14",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.01.14.jpg",
       "sourceHash": "422d3585594cea95ccf2b4aeef633530b80791012f09faf2c75fab4df19e63ee",
-      "configHash": "5a83b09f2d8207f60957c28e6a8f704ce64e24f3e6c0c3d7a6471326e92f6257",
+      "configHash": "097b69a27ec7c6f75e25f16891800d6192a9dc11495643357f00c1ed6d25e3dd",
       "sourceBytes": 100535,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/summit-and-stone/image-3.01.14.jpg",
-          "bytes": 100535,
-          "sha256": "422d3585594cea95ccf2b4aeef633530b80791012f09faf2c75fab4df19e63ee",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-01-14@720.webp",
+          "bytes": 7732,
+          "sha256": "9cec4e8001538c5d15f68ddd9ef14f29c43a1f7120f380ef04618e867fa3853a",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-01-14@1280.webp",
+          "bytes": 15976,
+          "sha256": "54ae6e375fbaa1590c2d2bd0963b03bdd2ccd7ee621e94323a04be73bd244a29",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.745Z"
+      "updatedAt": "2026-12-03T14:01:55.346Z"
     },
     "portfolio-summit-and-stone-image-3-01-58": {
       "id": "portfolio-summit-and-stone-image-3-01-58",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.01.58.jpg",
       "sourceHash": "2c3d2fd80688de11036c87855387e101a9cc74ea0970960a5bd41264b5f61cfe",
-      "configHash": "6422f098a5db4396dd0f8e72299b02698b50756c5e51cda4c47fa585051ae7aa",
+      "configHash": "860587b1ac06ffaf1b6e2e65a05365942b1f04f495d2c626a00b72f01e7b3449",
       "sourceBytes": 110783,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/summit-and-stone/image-3.01.58.jpg",
-          "bytes": 110783,
-          "sha256": "2c3d2fd80688de11036c87855387e101a9cc74ea0970960a5bd41264b5f61cfe",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-01-58@720.webp",
+          "bytes": 7602,
+          "sha256": "314b64197f24036ee1e58267bf04a91889c8df4cfc94c72a06f611d8559fef87",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-01-58@1280.webp",
+          "bytes": 15958,
+          "sha256": "4a7d636c0389a9adb51d98e8fb6df2dd9725efa4213b6bba05cbc2ea8b3e53c4",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.746Z"
+      "updatedAt": "2026-12-03T14:01:55.424Z"
     },
     "portfolio-summit-and-stone-image-3-02-07": {
       "id": "portfolio-summit-and-stone-image-3-02-07",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.07.jpg",
       "sourceHash": "79bced5bb65f84114a2c2ace2070c8ccb1efdb7719afff34312712f86730f9e3",
-      "configHash": "3014e1f5b1183b420c3e3cc159455de789ab3b513c2befea83e2d96da9b35e1e",
+      "configHash": "0bf035c9d6ee59adeae6fcd1e63ae000e3c7b3c3591e36dc1ef884697d98c25b",
       "sourceBytes": 190741,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/summit-and-stone/image-3.02.07.jpg",
-          "bytes": 190741,
-          "sha256": "79bced5bb65f84114a2c2ace2070c8ccb1efdb7719afff34312712f86730f9e3",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-02-07@720.webp",
+          "bytes": 17294,
+          "sha256": "83592166694cd2062f9eefd63b2dc2d94f269a532968db8b62804f84074db83d",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-02-07@1280.webp",
+          "bytes": 35460,
+          "sha256": "26ee45e6658692a61cdce163516e68e4cdd24a32dc0267fa2d72b6d7190a7285",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.747Z"
+      "updatedAt": "2026-12-03T14:01:55.514Z"
     },
     "portfolio-summit-and-stone-image-3-02-13": {
       "id": "portfolio-summit-and-stone-image-3-02-13",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.13.jpg",
       "sourceHash": "b919ec7e351c9068c04d5affbaeb331551779d77a0e6e2a534447d5d0c7287b4",
-      "configHash": "f866319325f3dd7086d04c50e134488bb972dd3c82da2733764389b2624346b6",
+      "configHash": "901209ca302296dca3721220872ee31527bbb9bb4ddd5b3f6816f08574a54ea2",
       "sourceBytes": 252740,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/summit-and-stone/image-3.02.13.jpg",
-          "bytes": 252740,
-          "sha256": "b919ec7e351c9068c04d5affbaeb331551779d77a0e6e2a534447d5d0c7287b4",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-02-13@720.webp",
+          "bytes": 24798,
+          "sha256": "34fd49e4039e4196e7df38f0944a1cd830aed28a3dba352584c978ff7e260e29",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-02-13@1280.webp",
+          "bytes": 52454,
+          "sha256": "acf1dd3f3d1d4dad723bcaa376f3e1dd772ded4f0804cb7d8d8a1bd94c9ce67b",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.748Z"
+      "updatedAt": "2026-12-03T14:01:55.615Z"
     },
     "portfolio-summit-and-stone-image-3-02-21": {
       "id": "portfolio-summit-and-stone-image-3-02-21",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.21.jpg",
       "sourceHash": "dd3a877c9e7cf70e595559fbcb56c51ee47d9616d6dbd622688db43c6bd37c09",
-      "configHash": "314a1e1af92588c6182065981011413557e2e6cd4adb44b7ec1991d41cfaedd0",
+      "configHash": "c4df7d3bf133b12704930ab8d8d5f51fc582fd23f05b49d292b5178cefc53f00",
       "sourceBytes": 244912,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/summit-and-stone/image-3.02.21.jpg",
-          "bytes": 244912,
-          "sha256": "dd3a877c9e7cf70e595559fbcb56c51ee47d9616d6dbd622688db43c6bd37c09",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-02-21@720.webp",
+          "bytes": 23902,
+          "sha256": "4debfa8210de89a3cb2f6f2d22de007f2d5c00b5a9c779e58f1a441f253407d0",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-02-21@1280.webp",
+          "bytes": 49538,
+          "sha256": "54252f6458ab1918cfadaf8879b199aff2f3656c574def3660ac4a4ff67861e7",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.749Z"
+      "updatedAt": "2026-12-03T14:01:55.712Z"
     },
     "portfolio-summit-and-stone-image-3-02-27": {
       "id": "portfolio-summit-and-stone-image-3-02-27",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.27.jpg",
       "sourceHash": "e32fbb43abd2386ab29e326f2923e9546a477802da7036dfde617c8905c8de47",
-      "configHash": "1cf54113f6a42e02ebde958a0b37be3baea8627ada8f6835453d6d9907820ccf",
+      "configHash": "f0ff0201acce6cfe0736232b173020e5971892ce991ee69ea774cee1659f0eb2",
       "sourceBytes": 258472,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/summit-and-stone/image-3.02.27.jpg",
-          "bytes": 258472,
-          "sha256": "e32fbb43abd2386ab29e326f2923e9546a477802da7036dfde617c8905c8de47",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-02-27@720.webp",
+          "bytes": 26366,
+          "sha256": "7bc00d5d5519b5710f6c96f7bf42722ba12760a71c1c5bafc25f614ca61c1643",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-02-27@1280.webp",
+          "bytes": 55256,
+          "sha256": "817e2ce518cd7d2e7286f50f57766591fa7f8507731d3cf1056343659ba65074",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.750Z"
+      "updatedAt": "2026-12-03T14:01:55.813Z"
     },
     "portfolio-summit-and-stone-image-3-02-34": {
       "id": "portfolio-summit-and-stone-image-3-02-34",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.34.jpg",
       "sourceHash": "a79276f4e5c15aa1a251a7434582c33d047376cb981d02024efbeaa7b7580088",
-      "configHash": "aac327ebf01324313cce6914426539fe2d6b5fdb51a33af07f4af50bb9006f7c",
+      "configHash": "83fd1f3c242109a00ef15d900dd3adf7f3e7ff49819b2b5b6bb5dcd232eeac8d",
       "sourceBytes": 175219,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/summit-and-stone/image-3.02.34.jpg",
-          "bytes": 175219,
-          "sha256": "a79276f4e5c15aa1a251a7434582c33d047376cb981d02024efbeaa7b7580088",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-02-34@720.webp",
+          "bytes": 15214,
+          "sha256": "9c38f7bab4b36d2eccfd2defb6f1738204e8ee503463eae4db4028e391486d37",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-02-34@1280.webp",
+          "bytes": 32046,
+          "sha256": "16e7d0052d97c99d3e91231f2cc11e4c173aef2fc216166f57d0262474a712b6",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.751Z"
+      "updatedAt": "2026-12-03T14:01:55.900Z"
     },
     "portfolio-summit-and-stone-image-3-02-42": {
       "id": "portfolio-summit-and-stone-image-3-02-42",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.42.jpg",
       "sourceHash": "07b018d40a002b431e149337f9724622840f547ae994bd59afb19fee57c423f4",
-      "configHash": "6ceb8a022d463144d70b76b4ee85c627df9adc59c144befa7b683f8c0c4334a5",
+      "configHash": "024f4e44a0be55737d5e465a87d0c94fb04d117511fc622cdbff3cb458578660",
       "sourceBytes": 224010,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/summit-and-stone/image-3.02.42.jpg",
-          "bytes": 224010,
-          "sha256": "07b018d40a002b431e149337f9724622840f547ae994bd59afb19fee57c423f4",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-02-42@720.webp",
+          "bytes": 21198,
+          "sha256": "1d8e5e80f92bd1fa713c39faf83bea9b9a5467af1e71ce5157c687ef7119fd09",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-02-42@1280.webp",
+          "bytes": 44068,
+          "sha256": "a068b27b0ad19b229f14930f087e1b39a404eaf2275a726cddd5a46e974c1688",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.752Z"
+      "updatedAt": "2026-12-03T14:01:55.997Z"
     },
     "portfolio-summit-and-stone-image-3-02-53": {
       "id": "portfolio-summit-and-stone-image-3-02-53",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.53.jpg",
       "sourceHash": "1bc5a8122ab904127b61ae850fd75f8d6b1fe9cc1dce624ace853ee282185e05",
-      "configHash": "62f24ef20bacf3e730136c53aaa3ea0af8f8bad0d80a1b16fe831e5800021350",
+      "configHash": "b5ea10a646e2cd2036e1143c6aa8ec48dc73430673b5b5c294a59cde5e1a4d91",
       "sourceBytes": 170386,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/summit-and-stone/image-3.02.53.jpg",
-          "bytes": 170386,
-          "sha256": "1bc5a8122ab904127b61ae850fd75f8d6b1fe9cc1dce624ace853ee282185e05",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-02-53@720.webp",
+          "bytes": 14486,
+          "sha256": "9f7c7a1e3ec6d8459d40f0242c84dfc1fdac5a1be321707f0848b98261703aab",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-02-53@1280.webp",
+          "bytes": 29096,
+          "sha256": "9ed90169ebc4f8e7feb1f17e91b391c0fb50aa8079ae5b082ddc43f90f12f3aa",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.753Z"
+      "updatedAt": "2026-12-03T14:01:56.083Z"
     },
     "portfolio-summit-and-stone-image-3-03-09": {
       "id": "portfolio-summit-and-stone-image-3-03-09",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.03.09.jpg",
       "sourceHash": "0ef865f222a4bb55ae29b030d8a81d2e9a9dd95d8aa2f0b78a4a7d5d623f54fe",
-      "configHash": "eb0cbfc5b22da44b49c575fcffb38d4be0a36eb4c4672d45e155e08e1939f894",
+      "configHash": "c3a0be518376c7ce017c2bbdcb7e9fc4321c5bcd925e9a2c4030f24f4b124bb7",
       "sourceBytes": 258230,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/summit-and-stone/image-3.03.09.jpg",
-          "bytes": 258230,
-          "sha256": "0ef865f222a4bb55ae29b030d8a81d2e9a9dd95d8aa2f0b78a4a7d5d623f54fe",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-03-09@720.webp",
+          "bytes": 25394,
+          "sha256": "f16bfd4afc88fc02bbf85a176b850a1b7d29afb7ce887c55d913aecea61069d4",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-summit-and-stone-image-3-03-09@1280.webp",
+          "bytes": 55252,
+          "sha256": "febe253b745adc81dcfdff28d9bae8ad61d13cf1e87b62b940af6e70a1f1023d",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.753Z"
+      "updatedAt": "2026-12-03T14:01:56.182Z"
     },
     "portfolio-cgs-operations-hub-cgs-operations-project-management": {
       "id": "portfolio-cgs-operations-hub-cgs-operations-project-management",
@@ -551,107 +677,143 @@
     },
     "portfolio-cotinga-hotel-spa-image-2-46-36": {
       "id": "portfolio-cotinga-hotel-spa-image-2-46-36",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.46.36.jpg",
       "sourceHash": "dedb3c6ad4bd3c8150ba97a93d4269d7aa564abdf74ee45f12f1272a07cc3411",
-      "configHash": "8681e43916d954762925260a3f92b4d005b7c30751b0421260fb050e1b1cbf10",
+      "configHash": "d36ae44b7de8bd4aafaf011d8914369caff399b5adb8236ddd6739b22dcf3551",
       "sourceBytes": 197382,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/cotinga-hotel-spa/image-2.46.36.jpg",
-          "bytes": 197382,
-          "sha256": "dedb3c6ad4bd3c8150ba97a93d4269d7aa564abdf74ee45f12f1272a07cc3411",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-46-36@720.webp",
+          "bytes": 19026,
+          "sha256": "73240414b352f7c5f87bcdcdd60e80114a05ad7f15006a3789987e800d69d843",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-46-36@1280.webp",
+          "bytes": 37724,
+          "sha256": "de300c69ff330b851d1e603c10ed8edddbddfdd35126c886fc686a827130967e",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.875Z"
+      "updatedAt": "2026-12-03T14:01:56.279Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-46-46": {
       "id": "portfolio-cotinga-hotel-spa-image-2-46-46",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.46.46.jpg",
       "sourceHash": "132328f7f2236cf5e1b46a39e5dd9a2994c77be245be73a21ca07f4d7dd38af6",
-      "configHash": "741ca9413fb0afccbda7f94ffa08e58598c4264fc551e460d51908a193cfb252",
+      "configHash": "3953dcb71531d8d22490a6bc0f5042a96df5d12049312920aca8107ff2b93588",
       "sourceBytes": 247297,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/cotinga-hotel-spa/image-2.46.46.jpg",
-          "bytes": 247297,
-          "sha256": "132328f7f2236cf5e1b46a39e5dd9a2994c77be245be73a21ca07f4d7dd38af6",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-46-46@720.webp",
+          "bytes": 25662,
+          "sha256": "0d303484eb7b62c5c409c8d41e3f59a01af899f17a242d60d2e2f0686d8a9ab5",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-46-46@1280.webp",
+          "bytes": 51982,
+          "sha256": "85c2c6825d14ef247a7169ae68d7da917bc7bf50fb7d4833b2c8a6c621709ae3",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.876Z"
+      "updatedAt": "2026-12-03T14:01:56.382Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-46-53": {
       "id": "portfolio-cotinga-hotel-spa-image-2-46-53",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.46.53.jpg",
       "sourceHash": "dbef656997647e726ad48c80c14efc906ec77decd72e80a36edc5151cfec7a66",
-      "configHash": "e96a0486f316cda8887c3b2a204e82535a1f7662b20ffcd3cdbcb74ba12f4221",
+      "configHash": "db6621df31f77f19f13724ebcb263300f1ca8d741f63ec80c8b8363f72d19c7b",
       "sourceBytes": 199188,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/cotinga-hotel-spa/image-2.46.53.jpg",
-          "bytes": 199188,
-          "sha256": "dbef656997647e726ad48c80c14efc906ec77decd72e80a36edc5151cfec7a66",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-46-53@720.webp",
+          "bytes": 20594,
+          "sha256": "d4c6a2afd7618b78f931baa10cfdeca633f9d1ba9e2b8e3920818f25db8139b1",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-46-53@1280.webp",
+          "bytes": 40108,
+          "sha256": "fbcee41a8955be4547c6f78b3d6a06393e560bce58d4a733abba99a2bf3cc14a",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.877Z"
+      "updatedAt": "2026-12-03T14:01:56.473Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-47-05": {
       "id": "portfolio-cotinga-hotel-spa-image-2-47-05",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.47.05.jpg",
       "sourceHash": "c4ebcf8d965df2ee675a0c02bb5ee784ecce0364261a69cb7044209a1ddc991f",
-      "configHash": "42e0a7b6bea161413688100fb0b74acebf328031f8b4553ef747ff32da199457",
+      "configHash": "953921356b1a4397f28b217920dc137c835cfeeaec909cc0572048277f0c7ef5",
       "sourceBytes": 191776,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/cotinga-hotel-spa/image-2.47.05.jpg",
-          "bytes": 191776,
-          "sha256": "c4ebcf8d965df2ee675a0c02bb5ee784ecce0364261a69cb7044209a1ddc991f",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-47-05@720.webp",
+          "bytes": 18696,
+          "sha256": "ede68e985a7b85f2bf0b2fc6c3f742ed0860c587c6942d3c343fad852a76edd0",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-47-05@1280.webp",
+          "bytes": 36158,
+          "sha256": "337934754374b489a5c00bbcf8bdf98a7a250370453c8647282fef92363ce97d",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.878Z"
+      "updatedAt": "2026-12-03T14:01:56.574Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-47-11": {
       "id": "portfolio-cotinga-hotel-spa-image-2-47-11",
@@ -690,81 +852,108 @@
     },
     "portfolio-cotinga-hotel-spa-image-2-47-20": {
       "id": "portfolio-cotinga-hotel-spa-image-2-47-20",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.47.20.jpg",
       "sourceHash": "bb5588ccd02a8e6865eea3cb2b417f3d28f14dad4dd2ef5c65c80945bea7bebc",
-      "configHash": "31975820ebb5d593d48fab35c2712e53838fc98653ccc1b7fd9b497ebf346f60",
+      "configHash": "d08cffefc2a1fdf2abe597a0b44eca30313ee13821864fcd79899e14e536e497",
       "sourceBytes": 139508,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/cotinga-hotel-spa/image-2.47.20.jpg",
-          "bytes": 139508,
-          "sha256": "bb5588ccd02a8e6865eea3cb2b417f3d28f14dad4dd2ef5c65c80945bea7bebc",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-47-20@720.webp",
+          "bytes": 10854,
+          "sha256": "90b6a48fda16ec3615b56ebffbbd597a0c5c5b132c09661ec06b83f206d10a12",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-47-20@1280.webp",
+          "bytes": 23776,
+          "sha256": "a9b7e846c6b13a6e04eaa7924c5a5989c90d93565c9ee1b9c6cd7682b6808b80",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.994Z"
+      "updatedAt": "2026-12-03T14:01:56.658Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-47-35": {
       "id": "portfolio-cotinga-hotel-spa-image-2-47-35",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.47.35.jpg",
       "sourceHash": "5ff9f5ac1fb94476fd8963532979dc3de50756dc5ac79b10829098d5444f5f5a",
-      "configHash": "08aaf1d9c4d2ec142e4d9cccbc20c31c7853ca2f765ced45378452ff6291dd94",
+      "configHash": "1bb5ef97f6f28945f209711df286dce6c6e1478ecb8258c4a6ff851e7c9f8237",
       "sourceBytes": 225251,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/cotinga-hotel-spa/image-2.47.35.jpg",
-          "bytes": 225251,
-          "sha256": "5ff9f5ac1fb94476fd8963532979dc3de50756dc5ac79b10829098d5444f5f5a",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-47-35@720.webp",
+          "bytes": 22788,
+          "sha256": "6cc85eddc5a00f23cc0cb3a5ce127e1b8cee2bfedfef2bb346da6856f7e740d2",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-47-35@1280.webp",
+          "bytes": 47126,
+          "sha256": "7c0f0defeb5c029b80d141fc23d7863dd0e63d78ee795cee10502d6d9f43a4dc",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.995Z"
+      "updatedAt": "2026-12-03T14:01:56.761Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-47-43": {
       "id": "portfolio-cotinga-hotel-spa-image-2-47-43",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.47.43.jpg",
       "sourceHash": "62d9d650c5e675bf83ffb8edf382045b25253f970cc6f5cb295246309ab929e9",
-      "configHash": "8650344149073bfb6b1db3c22db7f938288a7990f358ae6e529923d93cdb991f",
+      "configHash": "b52d8eda599a5a388a3d1a1ce8cc4c48971290dd96f46d8f9935eec1a6ead7bc",
       "sourceBytes": 283243,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/cotinga-hotel-spa/image-2.47.43.jpg",
-          "bytes": 283243,
-          "sha256": "62d9d650c5e675bf83ffb8edf382045b25253f970cc6f5cb295246309ab929e9",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-47-43@720.webp",
+          "bytes": 33166,
+          "sha256": "04465b43cdd8c9534220ef9039188ce9fb2e663f9b15217158b749a1189b7c16",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-47-43@1280.webp",
+          "bytes": 65662,
+          "sha256": "0250ed6181303b7299cb1abee25597c3c606756d6fa1c79f270fa6aa7b697299",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:31.996Z"
+      "updatedAt": "2026-12-03T14:01:56.878Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-47-54": {
       "id": "portfolio-cotinga-hotel-spa-image-2-47-54",
@@ -803,315 +992,423 @@
     },
     "portfolio-cotinga-hotel-spa-image-2-50-52": {
       "id": "portfolio-cotinga-hotel-spa-image-2-50-52",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.50.52.jpg",
       "sourceHash": "35400489f0405cf376b5a3a499c32d936e396b2e5a4e4e840cfa4aeedc6bed5f",
-      "configHash": "76993a8464dd62b765ff3d692fcd52c0a55debd39ecb05fda93643385c64abc2",
+      "configHash": "435bc6838fa807dc1fa36a2f65356de6d1c8c34c969064e670707a2bf0ccea1f",
       "sourceBytes": 253958,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/cotinga-hotel-spa/image-2.50.52.jpg",
-          "bytes": 253958,
-          "sha256": "35400489f0405cf376b5a3a499c32d936e396b2e5a4e4e840cfa4aeedc6bed5f",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-50-52@720.webp",
+          "bytes": 25216,
+          "sha256": "6d8f33593b10c7045eb0a5bf0095cfbc1b3907906ff4b32b4fc9ca299002d4d2",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-50-52@1280.webp",
+          "bytes": 53508,
+          "sha256": "7d6ed66612959bf7d1ecd04635127e2cd78837b2ab802fb586ee764200d4419d",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.106Z"
+      "updatedAt": "2026-12-03T14:01:56.984Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-50-59": {
       "id": "portfolio-cotinga-hotel-spa-image-2-50-59",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.50.59.jpg",
       "sourceHash": "e7077dbdddc8162a0c2bad8a036f76fceb22ab1604df69cb4f1aaa5414eee18e",
-      "configHash": "33b82327717ecfeee53ec872b7621f937886c2cbfc0a1e6fae6584db7de65745",
+      "configHash": "c821af498a073491f45ee5a022cc86d27705645ae96976ca50fcb3c5ada9aada",
       "sourceBytes": 208188,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/cotinga-hotel-spa/image-2.50.59.jpg",
-          "bytes": 208188,
-          "sha256": "e7077dbdddc8162a0c2bad8a036f76fceb22ab1604df69cb4f1aaa5414eee18e",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-50-59@720.webp",
+          "bytes": 16982,
+          "sha256": "c3a734e8b29f425c2b9a4354ca70d7708b3d2212d6b01e969f32b29a204ef6d4",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-50-59@1280.webp",
+          "bytes": 37992,
+          "sha256": "f4445e0934395ab28957e3b9cbdb3cd7409aab9bfb7af13bbd220f48cad1a11b",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.107Z"
+      "updatedAt": "2026-12-03T14:01:57.077Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-51-07": {
       "id": "portfolio-cotinga-hotel-spa-image-2-51-07",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.51.07.jpg",
       "sourceHash": "b1fd244256326b0c6107822ea8918b1e0bd675f38a49836f76fcc9e9834ece4c",
-      "configHash": "7c90e358da491d4f415ac5829a1a0e9c749d5ff603b75c4bb98cfe3ac164e998",
+      "configHash": "57e975a71934b86733393ee25daf2a67e84cdfc81e34fb43e47b1d98f600dd57",
       "sourceBytes": 204217,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/cotinga-hotel-spa/image-2.51.07.jpg",
-          "bytes": 204217,
-          "sha256": "b1fd244256326b0c6107822ea8918b1e0bd675f38a49836f76fcc9e9834ece4c",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-51-07@720.webp",
+          "bytes": 17976,
+          "sha256": "17c564293ae4481f7b97a3195e170f292612ded539b87f2472f7237e84a2a6f7",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-51-07@1280.webp",
+          "bytes": 38434,
+          "sha256": "efb842c2d24213524897f3d5c44a6576ba22cf6c048a3685f6aa25ff963730b2",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.108Z"
+      "updatedAt": "2026-12-03T14:01:57.168Z"
     },
     "portfolio-cotinga-hotel-spa-image-2-51-16": {
       "id": "portfolio-cotinga-hotel-spa-image-2-51-16",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.51.16.jpg",
       "sourceHash": "9d0d43cf6371bc3f5c1a41854570beae8a0502f48512cb944e1374c1644708a5",
-      "configHash": "f8df374613e74ef30ea82338203851944ef16aca5339fe2a0d3fd64556fd8274",
+      "configHash": "396d7c9a616f8911e31162feb67efa172ba4ca66a5e0fe09872d5ce72c2a688b",
       "sourceBytes": 224642,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/cotinga-hotel-spa/image-2.51.16.jpg",
-          "bytes": 224642,
-          "sha256": "9d0d43cf6371bc3f5c1a41854570beae8a0502f48512cb944e1374c1644708a5",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-51-16@720.webp",
+          "bytes": 19580,
+          "sha256": "672828d23890dc0f06917463b5db1db5b926f22bbffea4cf9b76a7f67f480ed4",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-cotinga-hotel-spa-image-2-51-16@1280.webp",
+          "bytes": 43966,
+          "sha256": "0e34fac1631be021e536a2ce6c7e112b0788bc30bd04c1245f2dd9e9d5bd7a9f",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.109Z"
+      "updatedAt": "2026-12-03T14:01:57.263Z"
     },
     "portfolio-perritos-gourmet-image-3-19-52": {
       "id": "portfolio-perritos-gourmet-image-3-19-52",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.19.52.jpg",
       "sourceHash": "9c2cd6144c89bb832e215d6dcfb201504a15c85aebc4a2c6c6d04d80e29f57fa",
-      "configHash": "5554df3094118a1bd51393041ffee985d1e17675bdca1a3bd3d4997299da6dfd",
+      "configHash": "b7295460d91f98ad92e275593e04b2dcda781ffc1924c3394d70eb2064b0b1b2",
       "sourceBytes": 225535,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/perritos-gourmet/image-3.19.52.jpg",
-          "bytes": 225535,
-          "sha256": "9c2cd6144c89bb832e215d6dcfb201504a15c85aebc4a2c6c6d04d80e29f57fa",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-perritos-gourmet-image-3-19-52@720.webp",
+          "bytes": 24286,
+          "sha256": "48562234e0e51d35221c196ceb9d6aec5d08d8bf0c127037a8d3cf6b6dfbcc88",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-perritos-gourmet-image-3-19-52@1280.webp",
+          "bytes": 48144,
+          "sha256": "b4abfe80c482e16aebfd3f60f4f06ad08789cd0ac6349dcdd274fa7b57988aff",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.110Z"
+      "updatedAt": "2026-12-03T14:01:57.361Z"
     },
     "portfolio-perritos-gourmet-image-3-19-59": {
       "id": "portfolio-perritos-gourmet-image-3-19-59",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.19.59.jpg",
       "sourceHash": "19d4f64d4f4b79ad8e26c48747f1dae307ab542775a3ebdf0a5fe76b823f411a",
-      "configHash": "b9671819aa7a3aa5149c4cbf56405df00f10d6483eda622e084e5927e9765c74",
+      "configHash": "661ed976984056e9e9df680ec038f729ff9687017409dc045e0977d7416bf14b",
       "sourceBytes": 221970,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/perritos-gourmet/image-3.19.59.jpg",
-          "bytes": 221970,
-          "sha256": "19d4f64d4f4b79ad8e26c48747f1dae307ab542775a3ebdf0a5fe76b823f411a",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-perritos-gourmet-image-3-19-59@720.webp",
+          "bytes": 21202,
+          "sha256": "4dbd75a744391a5c42d88a4cd7ddf7a2bb532ca13c9a30815b54ea8bdc104acf",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-perritos-gourmet-image-3-19-59@1280.webp",
+          "bytes": 46276,
+          "sha256": "9b261ccb0e025e9e1443d4b73c25798ee952c6db0629a61e1c799fc368a91d80",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.111Z"
+      "updatedAt": "2026-12-03T14:01:57.459Z"
     },
     "portfolio-perritos-gourmet-image-3-20-10": {
       "id": "portfolio-perritos-gourmet-image-3-20-10",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.20.10.jpg",
       "sourceHash": "284005e52ae11ceef988887c7c0ac0452d3879ba3bb644ed67ff248e7bb60baf",
-      "configHash": "b3a7a93d0b5eca73fe293a25e713356d7da483616ebf136959a036da1f825790",
+      "configHash": "df0df065932fa434eff679139380c482b4945f04d917ea557c9dcf5ab955da93",
       "sourceBytes": 149700,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/perritos-gourmet/image-3.20.10.jpg",
-          "bytes": 149700,
-          "sha256": "284005e52ae11ceef988887c7c0ac0452d3879ba3bb644ed67ff248e7bb60baf",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-perritos-gourmet-image-3-20-10@720.webp",
+          "bytes": 13226,
+          "sha256": "de28b8f927d08a229044614361f48474d52bbee7e3dea6a1f15ec04c8ee6fdfd",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-perritos-gourmet-image-3-20-10@1280.webp",
+          "bytes": 27476,
+          "sha256": "f9dc3e1b393253e064f4f1d962ca0b48c8b77446e18578b61aa0864468a4c0fc",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.111Z"
+      "updatedAt": "2026-12-03T14:01:57.547Z"
     },
     "portfolio-perritos-gourmet-image-3-20-28": {
       "id": "portfolio-perritos-gourmet-image-3-20-28",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.20.28.jpg",
       "sourceHash": "0d75935e3190e4569fb3d38245a66d6dd46b52aca4e47a3ed43192ecb3cc6f60",
-      "configHash": "241a741dfca0fcfeb8e9b64d8884842f15c248bb802f47b971a9574daefceaa4",
+      "configHash": "ae28925d78932f365e5033fed43c2fa404813222694b5dfd7f5c5e152e8e1fef",
       "sourceBytes": 162846,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/perritos-gourmet/image-3.20.28.jpg",
-          "bytes": 162846,
-          "sha256": "0d75935e3190e4569fb3d38245a66d6dd46b52aca4e47a3ed43192ecb3cc6f60",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-perritos-gourmet-image-3-20-28@720.webp",
+          "bytes": 12778,
+          "sha256": "503b7ee8aa2e4d9f7bfa6e97947fa8fd4486927c0272fcdc7d5a0f6cd3acbf7f",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-perritos-gourmet-image-3-20-28@1280.webp",
+          "bytes": 28820,
+          "sha256": "6a61e1bdbcc225cf9d05696da8a9ce5cb7d938d80957362a981f1211e6206d78",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.112Z"
+      "updatedAt": "2026-12-03T14:01:57.639Z"
     },
     "portfolio-perritos-gourmet-image-3-20-41": {
       "id": "portfolio-perritos-gourmet-image-3-20-41",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.20.41.jpg",
       "sourceHash": "a652698afc8037b80d42c4420f1072dd977cf2099b1dfeee4ee78b68ddeea1c0",
-      "configHash": "b892d07d955b4a88ef1547759776b9daf29173ef45d2aa4acf7f1d6b5b88b743",
+      "configHash": "be630beb42381e8e796c29f03a3ea0da80730149993ecff067bc4ab1359ac700",
       "sourceBytes": 154394,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/perritos-gourmet/image-3.20.41.jpg",
-          "bytes": 154394,
-          "sha256": "a652698afc8037b80d42c4420f1072dd977cf2099b1dfeee4ee78b68ddeea1c0",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-perritos-gourmet-image-3-20-41@720.webp",
+          "bytes": 11912,
+          "sha256": "437dc44f16c779278a27e6551c1835b1ad5308549dc3139dfa14423023375078",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-perritos-gourmet-image-3-20-41@1280.webp",
+          "bytes": 25174,
+          "sha256": "8e7c37e183cc4c364e2c58e62567781becd76054288912b1536c362e8b918612",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.113Z"
+      "updatedAt": "2026-12-03T14:01:57.730Z"
     },
     "portfolio-perritos-gourmet-image-3-20-56": {
       "id": "portfolio-perritos-gourmet-image-3-20-56",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.20.56.jpg",
       "sourceHash": "755099a4febf3e810fa9fcbb15f28ed33d0de10e96ffe587bc3dda18991d49a6",
-      "configHash": "411edba4417c18d9830a03cde95359fdc5e71d0502780b23f9ec627baf3cb323",
+      "configHash": "d62386458a377cd2e545116192efa3de684d1e9e021e3ca11f8e5a47bec5ad3a",
       "sourceBytes": 179699,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/perritos-gourmet/image-3.20.56.jpg",
-          "bytes": 179699,
-          "sha256": "755099a4febf3e810fa9fcbb15f28ed33d0de10e96ffe587bc3dda18991d49a6",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-perritos-gourmet-image-3-20-56@720.webp",
+          "bytes": 14434,
+          "sha256": "b30c4bc66006ec8f941e4e25c12a6eec0f68585f4b0772c768aa053e83bc77bd",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-perritos-gourmet-image-3-20-56@1280.webp",
+          "bytes": 30506,
+          "sha256": "202c99ce7b3354eaf81e7d667eab8a8e07d40951fc23a6d4f224dc1c3e18145f",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.114Z"
+      "updatedAt": "2026-12-03T14:01:57.819Z"
     },
     "portfolio-perritos-gourmet-image-3-21-11": {
       "id": "portfolio-perritos-gourmet-image-3-21-11",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.21.11.jpg",
       "sourceHash": "7e979670f2d0123f93d3f263fdd580512300f11ce45f0c5ab17c30edccc947ee",
-      "configHash": "6a47ab6648b34f61b41e97613d75c6b83e11ea03651eb9ea0523d12f3ae01b4d",
+      "configHash": "48f94bc71133d842a487c7a6df74f87b30125b2c14cba4b72a406f8beb320b4b",
       "sourceBytes": 170759,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/perritos-gourmet/image-3.21.11.jpg",
-          "bytes": 170759,
-          "sha256": "7e979670f2d0123f93d3f263fdd580512300f11ce45f0c5ab17c30edccc947ee",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-perritos-gourmet-image-3-21-11@720.webp",
+          "bytes": 13196,
+          "sha256": "69f7414f38a24f1982ec2f238aa3b6cd4f472260488507d4a7e9201cc94ebdb7",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-perritos-gourmet-image-3-21-11@1280.webp",
+          "bytes": 27634,
+          "sha256": "97ee06e535ea17e19e3c58fb16257052d4ea2a123f0600863e63dc9e6698df8d",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.115Z"
+      "updatedAt": "2026-12-03T14:01:57.903Z"
     },
     "portfolio-perritos-gourmet-image-3-21-16": {
       "id": "portfolio-perritos-gourmet-image-3-21-16",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.21.16.jpg",
       "sourceHash": "7f8e4a1127087835bf747b5eea6ead11a70e59b70184d519dbf4f2dc2eb596f0",
-      "configHash": "6bd4913945e2e9a00bb5dabf94b18fceab007597862220508887c0b8b3eeddfc",
+      "configHash": "91277895a7203a90385604e9a4c49420beae4f106b9fbd472807a86aeb1311cb",
       "sourceBytes": 168788,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/perritos-gourmet/image-3.21.16.jpg",
-          "bytes": 168788,
-          "sha256": "7f8e4a1127087835bf747b5eea6ead11a70e59b70184d519dbf4f2dc2eb596f0",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-perritos-gourmet-image-3-21-16@720.webp",
+          "bytes": 14910,
+          "sha256": "9d4c7bb7a7d1b3f4ce4744f03508abd9245bd624d1e9160c2be2de3907a1cedb",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-perritos-gourmet-image-3-21-16@1280.webp",
+          "bytes": 30928,
+          "sha256": "ceae19851d4c2ed31f2377d17abce32658946db40186d55f9e5864f98a326e94",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.116Z"
+      "updatedAt": "2026-12-03T14:01:57.989Z"
     },
     "portfolio-dixie-remodeling-image-1-56-26": {
       "id": "portfolio-dixie-remodeling-image-1-56-26",
@@ -1150,185 +1447,248 @@
     },
     "portfolio-dixie-remodeling-image-1-56-41": {
       "id": "portfolio-dixie-remodeling-image-1-56-41",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.56.41.jpg",
       "sourceHash": "2e2bee657baf95d09a0ff054730fe4f4209c99551ddb7db3dc9fc64f7cf357f6",
-      "configHash": "adb3472f0e8b83dc2672cbca1c3bd75639d67eddac2d1f72656303a38a843eac",
+      "configHash": "2475df094eccd9b6ad98bf216920ada588f7b47b2abdb7bbd76ab9df83462784",
       "sourceBytes": 232659,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/dixie-remodeling/image-1.56.41.jpg",
-          "bytes": 232659,
-          "sha256": "2e2bee657baf95d09a0ff054730fe4f4209c99551ddb7db3dc9fc64f7cf357f6",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-dixie-remodeling-image-1-56-41@720.webp",
+          "bytes": 23192,
+          "sha256": "a86eb2ff79721c9b2ce01d563de7c1f6f4867d69a31574c45c3b080c23e9eff3",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-dixie-remodeling-image-1-56-41@1280.webp",
+          "bytes": 49244,
+          "sha256": "fe567742e23e0f35dbc9168dfa1b58017567bc2dbaa7fb8bae0b02633ef5d0fe",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.245Z"
+      "updatedAt": "2026-12-03T14:01:58.094Z"
     },
     "portfolio-dixie-remodeling-image-1-56-48": {
       "id": "portfolio-dixie-remodeling-image-1-56-48",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.56.48.jpg",
       "sourceHash": "fedb4a4f45882d5826ad6ec129deb75483f31edc29cc6956f82420fd3a2e88a4",
-      "configHash": "a20665fe33c5d019f5a4aa8c1e3f03a509cd4f5882a4c747632e3c52073a86f9",
+      "configHash": "fd74a6b20526e236fb5273944a6f540fe210a06462b0e45654a1affea51a1fb9",
       "sourceBytes": 251350,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/dixie-remodeling/image-1.56.48.jpg",
-          "bytes": 251350,
-          "sha256": "fedb4a4f45882d5826ad6ec129deb75483f31edc29cc6956f82420fd3a2e88a4",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-dixie-remodeling-image-1-56-48@720.webp",
+          "bytes": 24460,
+          "sha256": "1d64e35866db63ad0868877aec681410764c0912da3e36a89d6fac744e605b45",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-dixie-remodeling-image-1-56-48@1280.webp",
+          "bytes": 52260,
+          "sha256": "edc00ad51455c9614a0da60bb8189e7ec38f82b916ad087f1efcf75b08dcc5ab",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.246Z"
+      "updatedAt": "2026-12-03T14:01:58.199Z"
     },
     "portfolio-dixie-remodeling-image-1-57-05": {
       "id": "portfolio-dixie-remodeling-image-1-57-05",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.05.jpg",
       "sourceHash": "a6f81d5b17dbfeeafcfd0737c8c8835ad1f115c3b73061b581d35d77759f9af5",
-      "configHash": "5a4a349e43700274cadbb4d8534ae58970fb8c5ca8fa4559e3627436bc325e97",
+      "configHash": "42da952b57031a4535eeab3623144380d5e4d80893d30b0f5352e2ca615cf4c8",
       "sourceBytes": 138018,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/dixie-remodeling/image-1.57.05.jpg",
-          "bytes": 138018,
-          "sha256": "a6f81d5b17dbfeeafcfd0737c8c8835ad1f115c3b73061b581d35d77759f9af5",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-dixie-remodeling-image-1-57-05@720.webp",
+          "bytes": 12192,
+          "sha256": "a974f2e55458f2f662cd75da1c8cb7a9a1faa753abea2ad032df2dd661dce865",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-dixie-remodeling-image-1-57-05@1280.webp",
+          "bytes": 26502,
+          "sha256": "08058ed928c6b49406b68e357203d867bb100d25371bd262ba6c58cb54ad9786",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.246Z"
+      "updatedAt": "2026-12-03T14:01:58.285Z"
     },
     "portfolio-dixie-remodeling-image-1-57-15": {
       "id": "portfolio-dixie-remodeling-image-1-57-15",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.15.jpg",
       "sourceHash": "30501809ec3d7572f84b3e27149a7e3c9125073ca8c5b034a9b8d0718b89e884",
-      "configHash": "d2c531629046e18aa6a2426027f8c20ffc66cd182f6caf7a690ebec8fb82e694",
+      "configHash": "5f67f52c6d7bd60c7a0942bd9c486bf613238ff8ac5c68e7d803f3f6632ed583",
       "sourceBytes": 139454,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/dixie-remodeling/image-1.57.15.jpg",
-          "bytes": 139454,
-          "sha256": "30501809ec3d7572f84b3e27149a7e3c9125073ca8c5b034a9b8d0718b89e884",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-dixie-remodeling-image-1-57-15@720.webp",
+          "bytes": 13384,
+          "sha256": "5aaae229dd808006ad7dc66fe4f5de8015f5a719774d4ab6b05c04ad25536040",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-dixie-remodeling-image-1-57-15@1280.webp",
+          "bytes": 26610,
+          "sha256": "98aaf4f467d91ec1b1e0421f9ab1b15d8c5f2bf68a63662b1f569dd8a88a1e38",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.247Z"
+      "updatedAt": "2026-12-03T14:01:58.369Z"
     },
     "portfolio-dixie-remodeling-image-1-57-22": {
       "id": "portfolio-dixie-remodeling-image-1-57-22",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.22.jpg",
       "sourceHash": "2e173c75e1014897fd7c112cfe3ecc54c1153b38f2ef172773a1a8e1655249ad",
-      "configHash": "29723664a922f517586b1f26798c12bc4f3b311701582ecc028701d60e8ba444",
+      "configHash": "c7bd3b5fedd89937db17cc5f9011c8bce2ecc6dc1b3b8c44c8156a95932e5dd9",
       "sourceBytes": 236252,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/dixie-remodeling/image-1.57.22.jpg",
-          "bytes": 236252,
-          "sha256": "2e173c75e1014897fd7c112cfe3ecc54c1153b38f2ef172773a1a8e1655249ad",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-dixie-remodeling-image-1-57-22@720.webp",
+          "bytes": 24192,
+          "sha256": "8d4d19e8e81483883a583dd4ad5d21e46d2b418d3da37d6c977a08e10d170cf8",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-dixie-remodeling-image-1-57-22@1280.webp",
+          "bytes": 51500,
+          "sha256": "f88490a4f28ed6525c76e795f7235fb892e43cb55d990c5c7eb9cb8c7dfff9e8",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.248Z"
+      "updatedAt": "2026-12-03T14:01:58.468Z"
     },
     "portfolio-dixie-remodeling-image-1-57-30": {
       "id": "portfolio-dixie-remodeling-image-1-57-30",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.30.jpg",
       "sourceHash": "65078d1848550b563012a054e32f65611c302ec9cd4679de5a90454a7a34b1d1",
-      "configHash": "a451135a0c79c5707bc11a76100b4af9066c7289cf72d5ec5410b7d4fa32caba",
+      "configHash": "80c51d06c1cf7d7a9c737e367cb721056fbd50e3e9eb605ed40471a238fdbedb",
       "sourceBytes": 162077,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/dixie-remodeling/image-1.57.30.jpg",
-          "bytes": 162077,
-          "sha256": "65078d1848550b563012a054e32f65611c302ec9cd4679de5a90454a7a34b1d1",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-dixie-remodeling-image-1-57-30@720.webp",
+          "bytes": 15516,
+          "sha256": "c57ef5de22641bb444c3a84526268a9263d70e86f14920ed77dcaf1768827259",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-dixie-remodeling-image-1-57-30@1280.webp",
+          "bytes": 32278,
+          "sha256": "ac3955987f718bd06c51f9cd2850b862ac9a0407e7832ca15c2e405464a9c064",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.249Z"
+      "updatedAt": "2026-12-03T14:01:58.557Z"
     },
     "portfolio-dixie-remodeling-image-1-57-37": {
       "id": "portfolio-dixie-remodeling-image-1-57-37",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.37.jpg",
       "sourceHash": "a848a3bb42ca4ec0a371f8089b8fec47aadaf0be499b4f6851f93270add936a3",
-      "configHash": "d64674d43c655a2a771a2bb863b59e7a1f117f74aa9d074a437cbbe3e85848af",
+      "configHash": "932c90fcc2d0c0be1da2fac08b73dc3ccd39d1a7291344e8e6c63b24021e673b",
       "sourceBytes": 165894,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/dixie-remodeling/image-1.57.37.jpg",
-          "bytes": 165894,
-          "sha256": "a848a3bb42ca4ec0a371f8089b8fec47aadaf0be499b4f6851f93270add936a3",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-dixie-remodeling-image-1-57-37@720.webp",
+          "bytes": 14592,
+          "sha256": "73c1b37ffb1732c9b676edb36cb526fb8189e4d86455bdb4e5025b500d438024",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-dixie-remodeling-image-1-57-37@1280.webp",
+          "bytes": 31044,
+          "sha256": "a7e720534217d5a6e8617afd5984d31c713862a5c58d06d31311f0f92a5a2e37",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.250Z"
+      "updatedAt": "2026-12-03T14:01:58.649Z"
     },
     "portfolio-dixie-remodeling-image-1-57-46": {
       "id": "portfolio-dixie-remodeling-image-1-57-46",
@@ -1367,341 +1727,458 @@
     },
     "portfolio-dixie-remodeling-image-1-57-59": {
       "id": "portfolio-dixie-remodeling-image-1-57-59",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.59.jpg",
       "sourceHash": "4fd7f1037aac960c5819a908a7d03bf1d8f58fb9844d4840d2ce3664c78a9648",
-      "configHash": "c7690af12cbfb63a0b90daf0a050973cf673bc8b411c0d066a5552c8a26b426d",
+      "configHash": "6a8d5642d11bacc0c7cd11a1a1e8a851528b6c2930eac2f6accd38fa8ac11bbd",
       "sourceBytes": 137233,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/dixie-remodeling/image-1.57.59.jpg",
-          "bytes": 137233,
-          "sha256": "4fd7f1037aac960c5819a908a7d03bf1d8f58fb9844d4840d2ce3664c78a9648",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-dixie-remodeling-image-1-57-59@720.webp",
+          "bytes": 11984,
+          "sha256": "bb4e2dc8e2d74c840c2436d500db514f95cf4a4c7d337ac826b43490feda8e6a",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-dixie-remodeling-image-1-57-59@1280.webp",
+          "bytes": 25438,
+          "sha256": "14aa056ac29639e66534b867e1f32af492049d0e89d4465828fe013b4ced27d0",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.367Z"
+      "updatedAt": "2026-12-03T14:01:58.732Z"
     },
     "portfolio-la-gallinita-image-3-44-04": {
       "id": "portfolio-la-gallinita-image-3-44-04",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.04.jpg",
       "sourceHash": "a2bcce8bd93d2f3166e6dc4de10ca8f25a01d35b02cb5d33c9b803edba5307a5",
-      "configHash": "e19cdc4c041e7c01ac72bfa15e06dca9f85a3ca552d9701c4a8a2696346c18d6",
+      "configHash": "e5935b1e167338974da25660dc8b00f1fe317441948e9c61b6c5aa3a14b2217a",
       "sourceBytes": 233920,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/la-gallinita/image-3.44.04.jpg",
-          "bytes": 233920,
-          "sha256": "a2bcce8bd93d2f3166e6dc4de10ca8f25a01d35b02cb5d33c9b803edba5307a5",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-44-04@720.webp",
+          "bytes": 24608,
+          "sha256": "6764647d2aece2785efe7cb3d32ae86036b81ad74aa3e0b8b289aa717130ac2e",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-44-04@1280.webp",
+          "bytes": 50398,
+          "sha256": "86ade6caceb6ced75e34984a0528f1e30499d02e7052e9faa2da0e74ac5b3a94",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.368Z"
+      "updatedAt": "2026-12-03T14:01:58.829Z"
     },
     "portfolio-la-gallinita-image-3-44-11": {
       "id": "portfolio-la-gallinita-image-3-44-11",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.11.jpg",
       "sourceHash": "4aa2c46337a8b3d1cdceed081ee56588d6aed089675611c456f3d5e12c17e058",
-      "configHash": "6a9d6f45e7bea38148ef950aa65f48b3408754b541977a7d048a77c8d8c94796",
+      "configHash": "4a3e16aa1f1923de7391b34a6f805cc41a0464f2fbd1e5a9e733f2341f010197",
       "sourceBytes": 278438,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/la-gallinita/image-3.44.11.jpg",
-          "bytes": 278438,
-          "sha256": "4aa2c46337a8b3d1cdceed081ee56588d6aed089675611c456f3d5e12c17e058",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-44-11@720.webp",
+          "bytes": 30742,
+          "sha256": "d9dd10fbe852c9a203dec5aecf5a3ddaa4eca8cfe1aedaca0c0c2b28ec7158bd",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-44-11@1280.webp",
+          "bytes": 61066,
+          "sha256": "892de68f5040fb48a88b077348e499882ff506499c786ff5c69c08435c30362e",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.369Z"
+      "updatedAt": "2026-12-03T14:01:58.934Z"
     },
     "portfolio-la-gallinita-image-3-44-18": {
       "id": "portfolio-la-gallinita-image-3-44-18",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.18.jpg",
       "sourceHash": "7887ea83d0f40825c036a921e2790c988b8981cc04a6c772a34da503aa6792e0",
-      "configHash": "77e5c9507c8671199d8f9f9343ff579f388e6a93b7d6468411e5e2416f0b9bc9",
+      "configHash": "4cfb39050c60f75c42d5125e5f2be326bd1bf0db04b0da840ae27af3f52d910e",
       "sourceBytes": 199631,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/la-gallinita/image-3.44.18.jpg",
-          "bytes": 199631,
-          "sha256": "7887ea83d0f40825c036a921e2790c988b8981cc04a6c772a34da503aa6792e0",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-44-18@720.webp",
+          "bytes": 20004,
+          "sha256": "37905b397920d255d4dca193c650f9afae215e646785b6f06457e9d97dddda9e",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-44-18@1280.webp",
+          "bytes": 38712,
+          "sha256": "4370b137d02ad2d21b85bccd4bddfa1c767008bfd07383442539e0a7c79e6f49",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.370Z"
+      "updatedAt": "2026-12-03T14:01:59.023Z"
     },
     "portfolio-la-gallinita-image-3-44-54": {
       "id": "portfolio-la-gallinita-image-3-44-54",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.54.jpg",
       "sourceHash": "4cfa8c14bd068c6912673413fb03229815a8d788f10a22ee79ef6b45dbfebc89",
-      "configHash": "a6e880cd9ac3b44b49e57f3310af207ad547b34ade3d5344a8c32bfcf8278daa",
+      "configHash": "a5abc5a307bd0a288a5adf92ef51710e56f6e786cf6fba5233950167fbfe34d3",
       "sourceBytes": 152224,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/la-gallinita/image-3.44.54.jpg",
-          "bytes": 152224,
-          "sha256": "4cfa8c14bd068c6912673413fb03229815a8d788f10a22ee79ef6b45dbfebc89",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-44-54@720.webp",
+          "bytes": 14194,
+          "sha256": "1fe62f6afc71a660d36fa1bd5e7c8f678febd7bc3b55d6af11a6bcb9a93fcf15",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-44-54@1280.webp",
+          "bytes": 30790,
+          "sha256": "b217164c58ccbea34aa68aff025cf748bf453278d9afde6bb5c3410bd20fbbca",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.371Z"
+      "updatedAt": "2026-12-03T14:01:59.107Z"
     },
     "portfolio-la-gallinita-image-3-44-40": {
       "id": "portfolio-la-gallinita-image-3-44-40",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.40.jpg",
       "sourceHash": "cfeaafd7ff93275d5785df33e2b77e5c1657f5c1abc74156ebd93131b332726a",
-      "configHash": "9c143f83272985dcdec0f5a5b92cbb769b3cbc5badae50c1d67f4624b7f4d3d5",
+      "configHash": "81f4b8b7c2a156e160cc344af539230dc27b9ebfcf20b6bf874683634d2e90b9",
       "sourceBytes": 195364,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/la-gallinita/image-3.44.40.jpg",
-          "bytes": 195364,
-          "sha256": "cfeaafd7ff93275d5785df33e2b77e5c1657f5c1abc74156ebd93131b332726a",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-44-40@720.webp",
+          "bytes": 19212,
+          "sha256": "0387948451be409c467be6cca2fe1bc35f43dacaa9418344dfc59d6d175db0e6",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-44-40@1280.webp",
+          "bytes": 38172,
+          "sha256": "64f70415a9532d06e41f16bf11d6067a8c44f6850073a1bc5cccff531abb9978",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.372Z"
+      "updatedAt": "2026-12-03T14:01:59.197Z"
     },
     "portfolio-la-gallinita-image-3-44-47": {
       "id": "portfolio-la-gallinita-image-3-44-47",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.47.jpg",
       "sourceHash": "788f3b1f3e363da53cd5f05093ac22130a6324a55cf85a5afb60baac0bf9457d",
-      "configHash": "f4d06f99b2aee5aefc0c7eb17ebb4f0f19d355d0140654006f9e6f85b6876eb5",
+      "configHash": "dbdff60f14d8c7d7dd641484026d4ae1b3fe59b2085262133890d8d328d0dcce",
       "sourceBytes": 274000,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/la-gallinita/image-3.44.47.jpg",
-          "bytes": 274000,
-          "sha256": "788f3b1f3e363da53cd5f05093ac22130a6324a55cf85a5afb60baac0bf9457d",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-44-47@720.webp",
+          "bytes": 30538,
+          "sha256": "46f68358d4feefe31b665f39538e310cae5ad06c0b065687d2c4631be551f359",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-44-47@1280.webp",
+          "bytes": 60106,
+          "sha256": "69b1b2fb7e200903a90836704879166df37250e22066572c192c4f5beece49c6",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.373Z"
+      "updatedAt": "2026-12-03T14:01:59.302Z"
     },
     "portfolio-la-gallinita-image-3-45-16": {
       "id": "portfolio-la-gallinita-image-3-45-16",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.16.jpg",
       "sourceHash": "c552405e210ade29ca9465b358dbea38eafe7b00bf8d36d0a556d544e3aed3ea",
-      "configHash": "abe1408f296d61a83e6d01702ecd3c9d3efa9e397f3616170a04aa4e3cb0076c",
+      "configHash": "0382cbe1ae2694e720fcba1faea026162c5ce2fabd4eb259b4373e2f7d506bbc",
       "sourceBytes": 120754,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/la-gallinita/image-3.45.16.jpg",
-          "bytes": 120754,
-          "sha256": "c552405e210ade29ca9465b358dbea38eafe7b00bf8d36d0a556d544e3aed3ea",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-45-16@720.webp",
+          "bytes": 11482,
+          "sha256": "2b2cf552d4e2a81c4f25ab9eeb5e3521a151a4c56bbda66e57d6849f0c8c348f",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-45-16@1280.webp",
+          "bytes": 23822,
+          "sha256": "da2c6d72928ffb171a22fd88f5998d1c9aadc5f900f012ac9d7c97226ab094e7",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.374Z"
+      "updatedAt": "2026-12-03T14:01:59.382Z"
     },
     "portfolio-la-gallinita-image-3-45-22": {
       "id": "portfolio-la-gallinita-image-3-45-22",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.22.jpg",
       "sourceHash": "e2844a05fd8444c715f9b74808ea373c483d90f72a2b72972272a3b368a9d128",
-      "configHash": "7e23f757a62357ddaa25eef32531a7613de6368ec9967b6c4b28967bd6fc6e2c",
+      "configHash": "b727693b2c4cf5d6e5b3c79b82f60d08d2950fbbf72e23e71208794f648c9bb6",
       "sourceBytes": 169172,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/la-gallinita/image-3.45.22.jpg",
-          "bytes": 169172,
-          "sha256": "e2844a05fd8444c715f9b74808ea373c483d90f72a2b72972272a3b368a9d128",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-45-22@720.webp",
+          "bytes": 16176,
+          "sha256": "e59261ac32ae37b3652111d451b72a4fa866d992b2be5b0852aaa3d0467995a8",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-45-22@1280.webp",
+          "bytes": 34128,
+          "sha256": "08c7bac3e29e7513f57d0ee1457be9ebaf0a93326f0690a0994b5690294f20a5",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.375Z"
+      "updatedAt": "2026-12-03T14:01:59.469Z"
     },
     "portfolio-la-gallinita-image-3-45-31": {
       "id": "portfolio-la-gallinita-image-3-45-31",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.31.jpg",
       "sourceHash": "637cefbfa1254a4807e22fa078c5f188edbed615c93897430aab97f915307db5",
-      "configHash": "f994da240293433f5232e93f301d1a26e9f7305b5755108498ecc41fac001b97",
+      "configHash": "73b9a8c096b9af15f7d997f7b4df5b0da515f9df7d5b06cea34d582093faa5af",
       "sourceBytes": 157662,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/la-gallinita/image-3.45.31.jpg",
-          "bytes": 157662,
-          "sha256": "637cefbfa1254a4807e22fa078c5f188edbed615c93897430aab97f915307db5",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-45-31@720.webp",
+          "bytes": 13728,
+          "sha256": "f0c84fba1e492ba9d91fc54ce3df5cee62cdc06db75dfe9bafd2354314773d5d",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-45-31@1280.webp",
+          "bytes": 28934,
+          "sha256": "b31d60c8f8c49f22837ed95a42a5f7d0a2bc4b83502b18b2ede4675c90c9b3d3",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.376Z"
+      "updatedAt": "2026-12-03T14:01:59.554Z"
     },
     "portfolio-la-gallinita-image-3-45-39": {
       "id": "portfolio-la-gallinita-image-3-45-39",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.39.jpg",
       "sourceHash": "a4f04a7a4cda8dd1ff491900d12aa93af7c9ecf9e3e0db693617b42d63a16b1c",
-      "configHash": "260fcbe14f803c4ec281857a6bfcb998f426e690162ade8401b01d507aad6b12",
+      "configHash": "94dfbed2d13a35886c5a51bf020174dd8f06be5032569ceec1b3f89a0ba27b47",
       "sourceBytes": 189569,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/la-gallinita/image-3.45.39.jpg",
-          "bytes": 189569,
-          "sha256": "a4f04a7a4cda8dd1ff491900d12aa93af7c9ecf9e3e0db693617b42d63a16b1c",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-45-39@720.webp",
+          "bytes": 18662,
+          "sha256": "a8f330d518040d4a048db28b506cee8ca725e70268f1e4255c0829cc2dde625d",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-45-39@1280.webp",
+          "bytes": 36900,
+          "sha256": "a42df54ee0754443c3b3d20db2ca742f1c7f3616fca3dec6327a1ac17ae1bde9",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.376Z"
+      "updatedAt": "2026-12-03T14:01:59.643Z"
     },
     "portfolio-la-gallinita-image-3-45-46": {
       "id": "portfolio-la-gallinita-image-3-45-46",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.46.jpg",
       "sourceHash": "9c86ffff76c215745a416b17cbc5e4f212e1fa2286172b535a4b66958ae27f86",
-      "configHash": "25bd78223e09a2918c6e783924330d1416e74c3b9dbc559ecb8c1565f287ca6f",
+      "configHash": "139bafb5fc46c4c31855033eae1b5d7f2df0c34d48d0c3a82d9b8563f4961176",
       "sourceBytes": 159085,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/la-gallinita/image-3.45.46.jpg",
-          "bytes": 159085,
-          "sha256": "9c86ffff76c215745a416b17cbc5e4f212e1fa2286172b535a4b66958ae27f86",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-45-46@720.webp",
+          "bytes": 14372,
+          "sha256": "41360132edb02b9900dd8ac42f8b3b0fdb8c6e5762e92840009c1b4506aa27e5",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-45-46@1280.webp",
+          "bytes": 29872,
+          "sha256": "b22208066744fc4f75d17138925636b572a8ee148ebd80937bcf25cc7c5dc79c",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.377Z"
+      "updatedAt": "2026-12-03T14:01:59.731Z"
     },
     "portfolio-la-gallinita-image-3-45-57": {
       "id": "portfolio-la-gallinita-image-3-45-57",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.57.jpg",
       "sourceHash": "719bc3bdbf78b94020e5705fd311e33644d4feaeb4eb0143765851a5d756536a",
-      "configHash": "886a73a0a50e580447ac7c9396b60d39be0570dcef75733f20c5afc90a77c7a7",
+      "configHash": "d1609a7324e08495f8c6f7cfb20527c58dc0555c43dda7cbc7597bc015a450b5",
       "sourceBytes": 189796,
       "intrinsicWidth": 1920,
       "intrinsicHeight": 971,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
-        1920
+        720,
+        1280
       ],
       "outputs": [
         {
-          "width": 1920,
-          "height": 971,
-          "path": "/images/portfolio/la-gallinita/image-3.45.57.jpg",
-          "bytes": 189796,
-          "sha256": "719bc3bdbf78b94020e5705fd311e33644d4feaeb4eb0143765851a5d756536a",
-          "format": "jpeg"
+          "width": 720,
+          "height": 364,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-45-57@720.webp",
+          "bytes": 18190,
+          "sha256": "79c8c0cfb6a898e536cd4f9fcbfe5f118ed51b15457fc9732c3ae182c86a8561",
+          "format": "webp"
+        },
+        {
+          "width": 1280,
+          "height": 647,
+          "path": "/images/optimized/portfolio-la-gallinita-image-3-45-57@1280.webp",
+          "bytes": 39218,
+          "sha256": "3184cd07041b2ce020b618b00aa5c5e4148047d2a730d78bbc91e5dfc135e7e4",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.378Z"
+      "updatedAt": "2026-12-03T14:01:59.822Z"
     },
     "portfolio-montana-inmobiliaria-image-1-07-40": {
       "id": "portfolio-montana-inmobiliaria-image-1-07-40",
@@ -1715,7 +2192,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -1725,9 +2203,17 @@
           "bytes": 23160,
           "sha256": "51effc03d2d3f3c4c75cd0ead71c7a27d79f5af1ebce588ecafb363a274f062f",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 518,
+          "path": "/images/optimized/portfolio-montana-inmobiliaria-image-1-07-40@1024.webp",
+          "bytes": 35022,
+          "sha256": "0df7b16d046c64de29ea2629e11e06cc8d0ce6d6a161a39ab28768bf05b18dc1",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.421Z"
+      "updatedAt": "2026-12-03T14:00:22.441Z"
     },
     "portfolio-montana-inmobiliaria-image-1-07-55": {
       "id": "portfolio-montana-inmobiliaria-image-1-07-55",
@@ -1741,7 +2227,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -1751,9 +2238,17 @@
           "bytes": 26326,
           "sha256": "a581fff77c1a292130d0474947b24681cfa3de536d4c655f70babf93813407fd",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 518,
+          "path": "/images/optimized/portfolio-montana-inmobiliaria-image-1-07-55@1024.webp",
+          "bytes": 41772,
+          "sha256": "ea9f6e18ed9f2ec2d0a63ba40efa629c92935e637f237557a99401a4e2c6be8b",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.459Z"
+      "updatedAt": "2026-12-03T14:00:22.533Z"
     },
     "portfolio-montana-inmobiliaria-image-1-08-03": {
       "id": "portfolio-montana-inmobiliaria-image-1-08-03",
@@ -1767,7 +2262,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -1777,9 +2273,17 @@
           "bytes": 33040,
           "sha256": "c087ce554b101bd2d527f217ab2b2eb7c602de59dc3d2a86e4ca65ca6d461064",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 518,
+          "path": "/images/optimized/portfolio-montana-inmobiliaria-image-1-08-03@1024.webp",
+          "bytes": 51990,
+          "sha256": "09d1fad082eca0d4ab3103c8ddc56ed33e84144786ac0a8199f907ae19da3890",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.502Z"
+      "updatedAt": "2026-12-03T14:00:22.634Z"
     },
     "portfolio-montana-inmobiliaria-image-1-08-10": {
       "id": "portfolio-montana-inmobiliaria-image-1-08-10",
@@ -1793,7 +2297,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -1803,9 +2308,17 @@
           "bytes": 14236,
           "sha256": "e7b0d6ea28c909fd49be197322c2773a50043899e01d097c1d30bbd62b4af579",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 518,
+          "path": "/images/optimized/portfolio-montana-inmobiliaria-image-1-08-10@1024.webp",
+          "bytes": 22990,
+          "sha256": "23ec850eb691b5b80e58aa7ec70e1aa5b4f603b7800141a630a93835ff405987",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.532Z"
+      "updatedAt": "2026-12-03T14:00:22.702Z"
     },
     "portfolio-montana-inmobiliaria-image-1-08-17": {
       "id": "portfolio-montana-inmobiliaria-image-1-08-17",
@@ -1819,7 +2332,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -1829,9 +2343,17 @@
           "bytes": 16468,
           "sha256": "ffe5adcdde06141f6562424ae0c76b376f81f88322e09f2f1b00b00d4fa8d6d7",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 518,
+          "path": "/images/optimized/portfolio-montana-inmobiliaria-image-1-08-17@1024.webp",
+          "bytes": 26630,
+          "sha256": "bfd2bb0bc4b2031efb5fe5b739d600952e6efe08931fef8f7e1b64bc5398f9a3",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.569Z"
+      "updatedAt": "2026-12-03T14:00:22.791Z"
     },
     "portfolio-montana-inmobiliaria-image-1-08-30": {
       "id": "portfolio-montana-inmobiliaria-image-1-08-30",
@@ -1845,7 +2367,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -1855,9 +2378,17 @@
           "bytes": 14152,
           "sha256": "425e440a6286cea4a062e4c6b82e71cafb380b666b06f59113de8c81379d89a9",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 518,
+          "path": "/images/optimized/portfolio-montana-inmobiliaria-image-1-08-30@1024.webp",
+          "bytes": 22174,
+          "sha256": "df98d8024e3fdfd3fe81ebb92e19b51b67149ed31edf7271202c2509e417e829",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.598Z"
+      "updatedAt": "2026-12-03T14:00:22.860Z"
     },
     "portfolio-montana-inmobiliaria-image-1-08-58": {
       "id": "portfolio-montana-inmobiliaria-image-1-08-58",
@@ -1871,7 +2402,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -1881,9 +2413,17 @@
           "bytes": 25678,
           "sha256": "b1dc1d3278f5e0e6ef98be74c95aad10717e90d7d34617bb3798e981a1c927a6",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 518,
+          "path": "/images/optimized/portfolio-montana-inmobiliaria-image-1-08-58@1024.webp",
+          "bytes": 42380,
+          "sha256": "e96d226b81a13c24a5ac902eef918ddd574e14a6a090c295f181ce4cbe0792ae",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.634Z"
+      "updatedAt": "2026-12-03T14:00:22.949Z"
     },
     "portfolio-montana-inmobiliaria-image-1-09-05": {
       "id": "portfolio-montana-inmobiliaria-image-1-09-05",
@@ -1897,7 +2437,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -1907,9 +2448,17 @@
           "bytes": 11176,
           "sha256": "e03830309df978b50468a248b282c9aa345fdc38e0684d96d941f80944565bb5",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 518,
+          "path": "/images/optimized/portfolio-montana-inmobiliaria-image-1-09-05@1024.webp",
+          "bytes": 19138,
+          "sha256": "c7dc715971261fca3e4612962e4acb0ec62b570badb1d0506886f0d4777d0fa5",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.664Z"
+      "updatedAt": "2026-12-03T14:00:23.018Z"
     },
     "portfolio-odontologia-miguel-maya-image-1-17-44": {
       "id": "portfolio-odontologia-miguel-maya-image-1-17-44",
@@ -1923,7 +2472,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -1933,9 +2483,17 @@
           "bytes": 23832,
           "sha256": "c48702bb45ea494d60331cdee3a1f560d6e882f0003b14461fe418e6b22c59b9",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 518,
+          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-17-44@1024.webp",
+          "bytes": 36550,
+          "sha256": "b1568a85e56e09133b3c3ffc7b46c3824ff557def7f7d74450d0599acaf5d6f0",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.702Z"
+      "updatedAt": "2026-12-03T14:00:23.108Z"
     },
     "portfolio-odontologia-miguel-maya-image-1-17-55": {
       "id": "portfolio-odontologia-miguel-maya-image-1-17-55",
@@ -1949,7 +2507,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -1959,9 +2518,17 @@
           "bytes": 14220,
           "sha256": "ffeab23f275c9d2e7a82fe2375da94ad5b79bf106ebe1dc18cc452674f5eb1ee",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 518,
+          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-17-55@1024.webp",
+          "bytes": 21970,
+          "sha256": "2198de1cc90a74aae2fd66415f5006a037f6bd71bbd92c12855ae04ee650c8b2",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.732Z"
+      "updatedAt": "2026-12-03T14:00:23.177Z"
     },
     "portfolio-odontologia-miguel-maya-image-1-18-01": {
       "id": "portfolio-odontologia-miguel-maya-image-1-18-01",
@@ -1975,7 +2542,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -1985,9 +2553,17 @@
           "bytes": 25804,
           "sha256": "9dfe6747bf7418808a9dc0577abbdad20da0c4294c47282aa8b0c53eb234bafb",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 518,
+          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-18-01@1024.webp",
+          "bytes": 40476,
+          "sha256": "cb1605fde8f7232e04db23c6f98abbe0c5763723918ddb4444adb87cb07644e9",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.770Z"
+      "updatedAt": "2026-12-03T14:00:23.267Z"
     },
     "portfolio-odontologia-miguel-maya-image-1-18-08": {
       "id": "portfolio-odontologia-miguel-maya-image-1-18-08",
@@ -2001,7 +2577,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2011,9 +2588,17 @@
           "bytes": 18180,
           "sha256": "9438c45902be2aeb4a9cb59f314722b8c502a8e53a0d9f799ad3704e56272fe5",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 518,
+          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-18-08@1024.webp",
+          "bytes": 27916,
+          "sha256": "30e28623234bc6b6d68783ab5c708d3f53d73916822d44e8b169ca48a2dd536f",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.803Z"
+      "updatedAt": "2026-12-03T14:00:23.345Z"
     },
     "portfolio-odontologia-miguel-maya-image-1-18-14": {
       "id": "portfolio-odontologia-miguel-maya-image-1-18-14",
@@ -2027,7 +2612,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2037,9 +2623,17 @@
           "bytes": 16392,
           "sha256": "6a29ea78f1cd8fa452b732bc56416cf5e6533ba325d9c35d9e1ae710bc73209d",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 518,
+          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-18-14@1024.webp",
+          "bytes": 27348,
+          "sha256": "5840ec087ec81909777016e017380db9dadda6ba1c0fe30fd4c478317be7bb58",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.833Z"
+      "updatedAt": "2026-12-03T14:00:23.416Z"
     },
     "portfolio-odontologia-miguel-maya-image-1-18-21": {
       "id": "portfolio-odontologia-miguel-maya-image-1-18-21",
@@ -2053,7 +2647,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2063,9 +2658,17 @@
           "bytes": 18136,
           "sha256": "ef7d07287682892c16fc60496f072d8d85ee76dfa612478d69103b648d802789",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 518,
+          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-18-21@1024.webp",
+          "bytes": 29376,
+          "sha256": "d0e4dfc7e5a42d43e6aa7f8b997d8d6104bc2426130baec49fc24b81f5690f53",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.865Z"
+      "updatedAt": "2026-12-03T14:00:23.487Z"
     },
     "portfolio-odontologia-miguel-maya-image-1-18-28": {
       "id": "portfolio-odontologia-miguel-maya-image-1-18-28",
@@ -2079,7 +2682,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2089,9 +2693,17 @@
           "bytes": 28832,
           "sha256": "3bb2ab9fbc49df377dc4f1268b2d22a6e44620ce65c47a5e329c54ffe24af64c",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 518,
+          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-18-28@1024.webp",
+          "bytes": 51222,
+          "sha256": "f5019f4cd909e5cf7a89e8fc888f9423590c1570f60ae2b8c311e55ff069a869",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.901Z"
+      "updatedAt": "2026-12-03T14:00:23.576Z"
     },
     "portfolio-as-maderas-as-maderas-homepage-hero": {
       "id": "portfolio-as-maderas-as-maderas-homepage-hero",
@@ -2105,7 +2717,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2115,9 +2728,17 @@
           "bytes": 21026,
           "sha256": "a7f3b73f8fcb76de9f7704126d171c12ac960dc7c7d31989791c35aa68aad997",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 533,
+          "path": "/images/optimized/portfolio-as-maderas-as-maderas-homepage-hero@1024.webp",
+          "bytes": 33832,
+          "sha256": "b059ab67b995bf889d94192303f5fda5b8a1fe7f5da6d1f616336d194601faec",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.945Z"
+      "updatedAt": "2026-12-03T14:00:23.671Z"
     },
     "portfolio-as-maderas-as-maderas-about-custom-furniture": {
       "id": "portfolio-as-maderas-as-maderas-about-custom-furniture",
@@ -2131,7 +2752,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2141,9 +2763,17 @@
           "bytes": 24110,
           "sha256": "beec2cf53214fff1c1d994a93e5c72913fe2463b0980cc69dd95db32ba957459",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 533,
+          "path": "/images/optimized/portfolio-as-maderas-as-maderas-about-custom-furniture@1024.webp",
+          "bytes": 39598,
+          "sha256": "a58710b4c6d9911e21b5d30c1925df8f2eb7962e267e9f4cb6fb553c4a9ed890",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:32.987Z"
+      "updatedAt": "2026-12-03T14:00:23.762Z"
     },
     "portfolio-as-maderas-as-maderas-services": {
       "id": "portfolio-as-maderas-as-maderas-services",
@@ -2157,7 +2787,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2167,9 +2798,17 @@
           "bytes": 26354,
           "sha256": "9011d6a1dbf334550862ec6cb8a7445a36551df7ded319a46b4d1f1c26496a9b",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 533,
+          "path": "/images/optimized/portfolio-as-maderas-as-maderas-services@1024.webp",
+          "bytes": 43962,
+          "sha256": "bd49e930db1b82b916487bd1266fd364ca685b4b71175d86adf36b33110a5483",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.030Z"
+      "updatedAt": "2026-12-03T14:00:23.857Z"
     },
     "portfolio-as-maderas-as-maderas-project-gallery-filters": {
       "id": "portfolio-as-maderas-as-maderas-project-gallery-filters",
@@ -2183,7 +2822,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2193,9 +2833,17 @@
           "bytes": 26246,
           "sha256": "e2771ca08cea6e736e5ebcb5d0d39be4aeac666f5491c9ea5fb1b64ada20ebe3",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 533,
+          "path": "/images/optimized/portfolio-as-maderas-as-maderas-project-gallery-filters@1024.webp",
+          "bytes": 42716,
+          "sha256": "e38ed3e7a18ef48585522f1d3f35632a633dce514649114a0c54f3e6b568d54f",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.073Z"
+      "updatedAt": "2026-12-03T14:00:23.950Z"
     },
     "portfolio-as-maderas-as-maderas-project-process": {
       "id": "portfolio-as-maderas-as-maderas-project-process",
@@ -2209,7 +2857,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2219,9 +2868,17 @@
           "bytes": 17746,
           "sha256": "4b6f71f4eaaba09b6db86a982700e11a1a438310a9df9607a4ab5084c30f8b94",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 533,
+          "path": "/images/optimized/portfolio-as-maderas-as-maderas-project-process@1024.webp",
+          "bytes": 30688,
+          "sha256": "b3d60c3dc168830545c9952e32bba401c7aef5eb0a2ab81ce41e255f90e0a72d",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.105Z"
+      "updatedAt": "2026-12-03T14:00:24.022Z"
     },
     "portfolio-as-maderas-as-maderas-service-area-workshop": {
       "id": "portfolio-as-maderas-as-maderas-service-area-workshop",
@@ -2235,7 +2892,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2245,9 +2903,17 @@
           "bytes": 26862,
           "sha256": "39e1490ee2ec63af36cd52b3dbd4c1f58459f94f09208cd1231a606e7b76758a",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 533,
+          "path": "/images/optimized/portfolio-as-maderas-as-maderas-service-area-workshop@1024.webp",
+          "bytes": 45810,
+          "sha256": "4e14b6993cd5a811055acd20c1f13181640b378f68d915e9c21080a2cb17a159",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.147Z"
+      "updatedAt": "2026-12-03T14:00:24.112Z"
     },
     "portfolio-as-maderas-as-maderas-whatsapp-quotation-form": {
       "id": "portfolio-as-maderas-as-maderas-whatsapp-quotation-form",
@@ -2261,7 +2927,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2271,9 +2938,17 @@
           "bytes": 18122,
           "sha256": "02957db32184d28f437038707e859d629f2ff3417773caad55427b375e3f8b7a",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 533,
+          "path": "/images/optimized/portfolio-as-maderas-as-maderas-whatsapp-quotation-form@1024.webp",
+          "bytes": 30182,
+          "sha256": "5748329fe0a338d7920356bb3e7c472f1034c3aed96a28e675f32dc8988dabc1",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.181Z"
+      "updatedAt": "2026-12-03T14:00:24.184Z"
     },
     "portfolio-glamping-el-paraiso-glamping-el-paraiso-homepage": {
       "id": "portfolio-glamping-el-paraiso-glamping-el-paraiso-homepage",
@@ -2287,7 +2962,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2297,9 +2973,17 @@
           "bytes": 45964,
           "sha256": "52f49db04edc5b6d885f4ee9982a9f6df9f7266824e4178fa7fbf668a6dd3ac5",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 529,
+          "path": "/images/optimized/portfolio-glamping-el-paraiso-glamping-el-paraiso-homepage@1024.webp",
+          "bytes": 73054,
+          "sha256": "dd945addeff47fd4db81e8e2109a7cc3a735538501e62308562cd4a92927c292",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.236Z"
+      "updatedAt": "2026-12-03T14:00:24.303Z"
     },
     "portfolio-glamping-el-paraiso-glamping-el-paraiso-discover-caramanta": {
       "id": "portfolio-glamping-el-paraiso-glamping-el-paraiso-discover-caramanta",
@@ -2313,7 +2997,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2323,9 +3008,17 @@
           "bytes": 28050,
           "sha256": "2018533b2a34dc2246b845a05a06ac0be804f989cce32a58f846e6ca102ad741",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 529,
+          "path": "/images/optimized/portfolio-glamping-el-paraiso-glamping-el-paraiso-discover-caramanta@1024.webp",
+          "bytes": 50704,
+          "sha256": "eb30643486a5d1f29200d05297ef77ee51ca504564b1028b54dcb393f03f9324",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.278Z"
+      "updatedAt": "2026-12-03T14:00:24.394Z"
     },
     "portfolio-glamping-el-paraiso-glamping-el-paraiso-gallery": {
       "id": "portfolio-glamping-el-paraiso-glamping-el-paraiso-gallery",
@@ -2339,7 +3032,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2349,9 +3043,17 @@
           "bytes": 36048,
           "sha256": "74a3337ee1310a4a46e213c7986caed334066313d3972b815dcfca634903fa18",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 529,
+          "path": "/images/optimized/portfolio-glamping-el-paraiso-glamping-el-paraiso-gallery@1024.webp",
+          "bytes": 66396,
+          "sha256": "085165d0eca184bcbcdf9026a982c7e24b66cc03050c6d6b0ab92fa62a6705f0",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.323Z"
+      "updatedAt": "2026-12-03T14:00:24.489Z"
     },
     "portfolio-glamping-el-paraiso-glamping-el-paraiso-contact-footer": {
       "id": "portfolio-glamping-el-paraiso-glamping-el-paraiso-contact-footer",
@@ -2365,7 +3067,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2375,9 +3078,17 @@
           "bytes": 14726,
           "sha256": "e4320fb6675677eabadb1c010138e731fe90173bb707a6fdb8bba1a01b2e5d85",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 529,
+          "path": "/images/optimized/portfolio-glamping-el-paraiso-glamping-el-paraiso-contact-footer@1024.webp",
+          "bytes": 25704,
+          "sha256": "9ee775fd0242865d0344882e536c87f8466524843b4824ef1c91095ae4837775",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.357Z"
+      "updatedAt": "2026-12-03T14:00:24.559Z"
     },
     "portfolio-cremebrulee-cremebrulee-homepage-hero": {
       "id": "portfolio-cremebrulee-cremebrulee-homepage-hero",
@@ -2391,7 +3102,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2401,9 +3113,17 @@
           "bytes": 26126,
           "sha256": "e6e4b07116a3ecc90514c06d12e782b54a90fc6be94b8177228b0f96d9abcf62",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 529,
+          "path": "/images/optimized/portfolio-cremebrulee-cremebrulee-homepage-hero@1024.webp",
+          "bytes": 41022,
+          "sha256": "684df6f75e679c6599b65e3138655cf882e606b86c11b7f19594d923a8cd4d70",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.402Z"
+      "updatedAt": "2026-12-03T14:00:24.657Z"
     },
     "portfolio-cremebrulee-cremebrulee-product-creations": {
       "id": "portfolio-cremebrulee-cremebrulee-product-creations",
@@ -2417,7 +3137,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2427,9 +3148,17 @@
           "bytes": 40590,
           "sha256": "d3f5b4e39505b92a6c3f621060886c3fc20e4e651951a3355548dd2054eaf47f",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 529,
+          "path": "/images/optimized/portfolio-cremebrulee-cremebrulee-product-creations@1024.webp",
+          "bytes": 67224,
+          "sha256": "0986e3810a08846e7d7ccb437944a170785ed36ec90378292d27944122a18e42",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.450Z"
+      "updatedAt": "2026-12-03T14:00:24.760Z"
     },
     "portfolio-cremebrulee-cremebrulee-founder-yessica-pino": {
       "id": "portfolio-cremebrulee-cremebrulee-founder-yessica-pino",
@@ -2443,7 +3172,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2453,9 +3183,17 @@
           "bytes": 23002,
           "sha256": "72db2893e9b401c95387dfaf39830b9a0cd43a41d685d0226dd28c054d8becb7",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 529,
+          "path": "/images/optimized/portfolio-cremebrulee-cremebrulee-founder-yessica-pino@1024.webp",
+          "bytes": 39610,
+          "sha256": "114e5789757bb08f765d27452ec2c41df89bab9924cc5a46b48e51f26fc59f11",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.490Z"
+      "updatedAt": "2026-12-03T14:00:24.846Z"
     },
     "portfolio-cremebrulee-cremebrulee-workshops-collections": {
       "id": "portfolio-cremebrulee-cremebrulee-workshops-collections",
@@ -2469,7 +3207,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2479,9 +3218,17 @@
           "bytes": 27916,
           "sha256": "00f79fb9fad91c2193991fa3bd29e9c41e3578645d6dbc7692e6c73e31feb5aa",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 529,
+          "path": "/images/optimized/portfolio-cremebrulee-cremebrulee-workshops-collections@1024.webp",
+          "bytes": 48882,
+          "sha256": "7943017aaaf3135808afec40b53f33adc2ce94b649e4d2525e1b4b29a35b5047",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.531Z"
+      "updatedAt": "2026-12-03T14:00:24.934Z"
     },
     "portfolio-cremebrulee-cremebrulee-instagram-footer": {
       "id": "portfolio-cremebrulee-cremebrulee-instagram-footer",
@@ -2495,7 +3242,8 @@
       "quality": 84,
       "preserveAlpha": true,
       "widths": [
-        720
+        720,
+        1024
       ],
       "outputs": [
         {
@@ -2505,87 +3253,122 @@
           "bytes": 22882,
           "sha256": "e767acce251e3cac491be1de41b831e3876994f19b1ae5eb1888c101ebe14aab",
           "format": "webp"
+        },
+        {
+          "width": 1024,
+          "height": 529,
+          "path": "/images/optimized/portfolio-cremebrulee-cremebrulee-instagram-footer@1024.webp",
+          "bytes": 40442,
+          "sha256": "d8da635ce2cb3724cae328f9f9b6fcb6c8eaf1c996e65dfaecc7f4851a3deacf",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.568Z"
+      "updatedAt": "2026-12-03T14:00:25.015Z"
     },
     "portfolio-ath-fitness-ath-fitness-homepage-hero": {
       "id": "portfolio-ath-fitness-ath-fitness-homepage-hero",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/ath-fitness/ath-fitness-homepage-hero.jpg",
       "sourceHash": "dd5a12269f9a84380f005b1ce8c1250725370626f36513af8453b97155988160",
-      "configHash": "25577ddd7a01fd97b7ffb74b7d98ae2983179aed0dc7be908c23647fa7aec27a",
+      "configHash": "71cfdc4796e2b3b64660242c7db39a2e45b061ccd58f3540dbf95609eb26a288",
       "sourceBytes": 100391,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
+        720,
         1024
       ],
       "outputs": [
         {
+          "width": 720,
+          "height": 372,
+          "path": "/images/optimized/portfolio-ath-fitness-ath-fitness-homepage-hero@720.webp",
+          "bytes": 32036,
+          "sha256": "4a160d056f68e72ed739ac7246714ca43f386f694b371101b0860d7e0ee3e3ab",
+          "format": "webp"
+        },
+        {
           "width": 1024,
           "height": 529,
-          "path": "/images/portfolio/ath-fitness/ath-fitness-homepage-hero.jpg",
-          "bytes": 100391,
-          "sha256": "dd5a12269f9a84380f005b1ce8c1250725370626f36513af8453b97155988160",
-          "format": "jpeg"
+          "path": "/images/optimized/portfolio-ath-fitness-ath-fitness-homepage-hero@1024.webp",
+          "bytes": 50506,
+          "sha256": "146d5ffb64869475a7c3651ca2d460f5f4ffb171e0e15d97b81cec63a166d08e",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.569Z"
+      "updatedAt": "2026-12-03T14:01:59.964Z"
     },
     "portfolio-ath-fitness-ath-fitness-community-gallery": {
       "id": "portfolio-ath-fitness-ath-fitness-community-gallery",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/ath-fitness/ath-fitness-community-gallery.jpg",
       "sourceHash": "afa8ed5ffbcf1fb6ac95f911a2b47260548284ae2ee6b951137ed1c379502ba5",
-      "configHash": "15f3103a5c750a53cabf6f2afddda9f4580fa79dc36bab53400979ac4f1222c3",
+      "configHash": "ad3ed515fb5347c462e923068fd376f7fa9d1512f0be1a85748323e61bfcf4d5",
       "sourceBytes": 116479,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
+        720,
         1024
       ],
       "outputs": [
         {
+          "width": 720,
+          "height": 372,
+          "path": "/images/optimized/portfolio-ath-fitness-ath-fitness-community-gallery@720.webp",
+          "bytes": 38394,
+          "sha256": "6827512daa85ae277383c077eebfe9275ec8efaa3b9679c5f539b2524261cefb",
+          "format": "webp"
+        },
+        {
           "width": 1024,
           "height": 529,
-          "path": "/images/portfolio/ath-fitness/ath-fitness-community-gallery.jpg",
-          "bytes": 116479,
-          "sha256": "afa8ed5ffbcf1fb6ac95f911a2b47260548284ae2ee6b951137ed1c379502ba5",
-          "format": "jpeg"
+          "path": "/images/optimized/portfolio-ath-fitness-ath-fitness-community-gallery@1024.webp",
+          "bytes": 70432,
+          "sha256": "3369767345d6be043ffe5b4176bda9721a5b4ca9cc59074515741cf8f254da56",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.570Z"
+      "updatedAt": "2026-12-03T14:02:00.057Z"
     },
     "portfolio-ath-fitness-ath-fitness-location-contact": {
       "id": "portfolio-ath-fitness-ath-fitness-location-contact",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/ath-fitness/ath-fitness-location-contact.jpg",
       "sourceHash": "3f065685b890d76a671ab2b7e3e2821822016881e4480278be9e97fd16b5d486",
-      "configHash": "86a532855b0bb51c2aac0c5c19a7ed2a9800ae77115805ea6df3caa947f15ea5",
+      "configHash": "c532b84f755c0e8a5f3b86230efbeeff1e78e3a3745eecd57b387bd408c8e055",
       "sourceBytes": 80573,
       "intrinsicWidth": 1024,
       "intrinsicHeight": 529,
-      "quality": null,
+      "quality": 84,
       "preserveAlpha": false,
       "widths": [
+        720,
         1024
       ],
       "outputs": [
         {
+          "width": 720,
+          "height": 372,
+          "path": "/images/optimized/portfolio-ath-fitness-ath-fitness-location-contact@720.webp",
+          "bytes": 25058,
+          "sha256": "024e2e16d8dc754cb22ce9a7cdefda503b8f52cef53fd6ccfaecef67587098eb",
+          "format": "webp"
+        },
+        {
           "width": 1024,
           "height": 529,
-          "path": "/images/portfolio/ath-fitness/ath-fitness-location-contact.jpg",
-          "bytes": 80573,
-          "sha256": "3f065685b890d76a671ab2b7e3e2821822016881e4480278be9e97fd16b5d486",
-          "format": "jpeg"
+          "path": "/images/optimized/portfolio-ath-fitness-ath-fitness-location-contact@1024.webp",
+          "bytes": 42982,
+          "sha256": "c2aa3b0a09e7ef8c356fa48bf677d172c8625bbca84b567e1b2d653ecca17617",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:33.570Z"
+      "updatedAt": "2026-12-03T14:02:00.137Z"
     },
     "insights-website-cost-featured": {
       "id": "insights-website-cost-featured",
@@ -3095,7 +3878,8 @@
       "quality": 82,
       "preserveAlpha": false,
       "widths": [
-        420
+        420,
+        681
       ],
       "outputs": [
         {
@@ -3105,9 +3889,17 @@
           "bytes": 20218,
           "sha256": "8e1c9fdd259fda36464f6b91efc7844fc04a2d65285dcf7ed6014bb6b463d0ea",
           "format": "webp"
+        },
+        {
+          "width": 681,
+          "height": 1024,
+          "path": "/images/optimized/team-johana-arcila@681.webp",
+          "bytes": 48202,
+          "sha256": "46d58395792871ef98bef30a2b1ee0788aa52efecb40f923a01ddb07b9585fab",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:35.112Z"
+      "updatedAt": "2026-12-03T14:00:25.157Z"
     },
     "team-sofia-villa": {
       "id": "team-sofia-villa",
@@ -3121,7 +3913,8 @@
       "quality": 82,
       "preserveAlpha": false,
       "widths": [
-        420
+        420,
+        819
       ],
       "outputs": [
         {
@@ -3131,9 +3924,17 @@
           "bytes": 12686,
           "sha256": "5108306a17a784df11395408e3a0f0b76bc3f5502b79a791fcc881f18b92dc89",
           "format": "webp"
+        },
+        {
+          "width": 819,
+          "height": 1024,
+          "path": "/images/optimized/team-sofia-villa@819.webp",
+          "bytes": 41054,
+          "sha256": "30921ea15cb3b9466e8b9bbd08744553177814ffaddcb5e86969e1b92a2d3b68",
+          "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T11:53:35.153Z"
+      "updatedAt": "2026-12-03T14:00:25.266Z"
     },
     "about-founder": {
       "id": "about-founder",
@@ -4251,13 +5052,13 @@
     },
     {
       "id": "portfolio-summit-and-stone-image-3-00-38",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.00.38.jpg",
       "archived": false
     },
     {
       "id": "portfolio-summit-and-stone-image-3-00-45",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.00.45.jpg",
       "archived": false
     },
@@ -4269,73 +5070,73 @@
     },
     {
       "id": "portfolio-summit-and-stone-image-3-00-57",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.00.57.jpg",
       "archived": false
     },
     {
       "id": "portfolio-summit-and-stone-image-3-01-02",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.01.02.jpg",
       "archived": false
     },
     {
       "id": "portfolio-summit-and-stone-image-3-01-14",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.01.14.jpg",
       "archived": false
     },
     {
       "id": "portfolio-summit-and-stone-image-3-01-58",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.01.58.jpg",
       "archived": false
     },
     {
       "id": "portfolio-summit-and-stone-image-3-02-07",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.07.jpg",
       "archived": false
     },
     {
       "id": "portfolio-summit-and-stone-image-3-02-13",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.13.jpg",
       "archived": false
     },
     {
       "id": "portfolio-summit-and-stone-image-3-02-21",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.21.jpg",
       "archived": false
     },
     {
       "id": "portfolio-summit-and-stone-image-3-02-27",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.27.jpg",
       "archived": false
     },
     {
       "id": "portfolio-summit-and-stone-image-3-02-34",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.34.jpg",
       "archived": false
     },
     {
       "id": "portfolio-summit-and-stone-image-3-02-42",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.42.jpg",
       "archived": false
     },
     {
       "id": "portfolio-summit-and-stone-image-3-02-53",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.02.53.jpg",
       "archived": false
     },
     {
       "id": "portfolio-summit-and-stone-image-3-03-09",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/summit-and-stone/image-3.03.09.jpg",
       "archived": false
     },
@@ -4365,25 +5166,25 @@
     },
     {
       "id": "portfolio-cotinga-hotel-spa-image-2-46-36",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.46.36.jpg",
       "archived": false
     },
     {
       "id": "portfolio-cotinga-hotel-spa-image-2-46-46",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.46.46.jpg",
       "archived": false
     },
     {
       "id": "portfolio-cotinga-hotel-spa-image-2-46-53",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.46.53.jpg",
       "archived": false
     },
     {
       "id": "portfolio-cotinga-hotel-spa-image-2-47-05",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.47.05.jpg",
       "archived": false
     },
@@ -4395,19 +5196,19 @@
     },
     {
       "id": "portfolio-cotinga-hotel-spa-image-2-47-20",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.47.20.jpg",
       "archived": false
     },
     {
       "id": "portfolio-cotinga-hotel-spa-image-2-47-35",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.47.35.jpg",
       "archived": false
     },
     {
       "id": "portfolio-cotinga-hotel-spa-image-2-47-43",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.47.43.jpg",
       "archived": false
     },
@@ -4419,73 +5220,73 @@
     },
     {
       "id": "portfolio-cotinga-hotel-spa-image-2-50-52",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.50.52.jpg",
       "archived": false
     },
     {
       "id": "portfolio-cotinga-hotel-spa-image-2-50-59",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.50.59.jpg",
       "archived": false
     },
     {
       "id": "portfolio-cotinga-hotel-spa-image-2-51-07",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.51.07.jpg",
       "archived": false
     },
     {
       "id": "portfolio-cotinga-hotel-spa-image-2-51-16",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/cotinga-hotel-spa/image-2.51.16.jpg",
       "archived": false
     },
     {
       "id": "portfolio-perritos-gourmet-image-3-19-52",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.19.52.jpg",
       "archived": false
     },
     {
       "id": "portfolio-perritos-gourmet-image-3-19-59",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.19.59.jpg",
       "archived": false
     },
     {
       "id": "portfolio-perritos-gourmet-image-3-20-10",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.20.10.jpg",
       "archived": false
     },
     {
       "id": "portfolio-perritos-gourmet-image-3-20-28",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.20.28.jpg",
       "archived": false
     },
     {
       "id": "portfolio-perritos-gourmet-image-3-20-41",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.20.41.jpg",
       "archived": false
     },
     {
       "id": "portfolio-perritos-gourmet-image-3-20-56",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.20.56.jpg",
       "archived": false
     },
     {
       "id": "portfolio-perritos-gourmet-image-3-21-11",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.21.11.jpg",
       "archived": false
     },
     {
       "id": "portfolio-perritos-gourmet-image-3-21-16",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/perritos-gourmet/image-3.21.16.jpg",
       "archived": false
     },
@@ -4497,43 +5298,43 @@
     },
     {
       "id": "portfolio-dixie-remodeling-image-1-56-41",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.56.41.jpg",
       "archived": false
     },
     {
       "id": "portfolio-dixie-remodeling-image-1-56-48",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.56.48.jpg",
       "archived": false
     },
     {
       "id": "portfolio-dixie-remodeling-image-1-57-05",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.05.jpg",
       "archived": false
     },
     {
       "id": "portfolio-dixie-remodeling-image-1-57-15",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.15.jpg",
       "archived": false
     },
     {
       "id": "portfolio-dixie-remodeling-image-1-57-22",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.22.jpg",
       "archived": false
     },
     {
       "id": "portfolio-dixie-remodeling-image-1-57-30",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.30.jpg",
       "archived": false
     },
     {
       "id": "portfolio-dixie-remodeling-image-1-57-37",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.37.jpg",
       "archived": false
     },
@@ -4545,79 +5346,79 @@
     },
     {
       "id": "portfolio-dixie-remodeling-image-1-57-59",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/dixie-remodeling/image-1.57.59.jpg",
       "archived": false
     },
     {
       "id": "portfolio-la-gallinita-image-3-44-04",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.04.jpg",
       "archived": false
     },
     {
       "id": "portfolio-la-gallinita-image-3-44-11",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.11.jpg",
       "archived": false
     },
     {
       "id": "portfolio-la-gallinita-image-3-44-18",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.18.jpg",
       "archived": false
     },
     {
       "id": "portfolio-la-gallinita-image-3-44-54",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.54.jpg",
       "archived": false
     },
     {
       "id": "portfolio-la-gallinita-image-3-44-40",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.40.jpg",
       "archived": false
     },
     {
       "id": "portfolio-la-gallinita-image-3-44-47",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.44.47.jpg",
       "archived": false
     },
     {
       "id": "portfolio-la-gallinita-image-3-45-16",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.16.jpg",
       "archived": false
     },
     {
       "id": "portfolio-la-gallinita-image-3-45-22",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.22.jpg",
       "archived": false
     },
     {
       "id": "portfolio-la-gallinita-image-3-45-31",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.31.jpg",
       "archived": false
     },
     {
       "id": "portfolio-la-gallinita-image-3-45-39",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.39.jpg",
       "archived": false
     },
     {
       "id": "portfolio-la-gallinita-image-3-45-46",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.46.jpg",
       "archived": false
     },
     {
       "id": "portfolio-la-gallinita-image-3-45-57",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/la-gallinita/image-3.45.57.jpg",
       "archived": false
     },
@@ -4809,19 +5610,19 @@
     },
     {
       "id": "portfolio-ath-fitness-ath-fitness-homepage-hero",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/ath-fitness/ath-fitness-homepage-hero.jpg",
       "archived": false
     },
     {
       "id": "portfolio-ath-fitness-ath-fitness-community-gallery",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/ath-fitness/ath-fitness-community-gallery.jpg",
       "archived": false
     },
     {
       "id": "portfolio-ath-fitness-ath-fitness-location-contact",
-      "strategy": "direct",
+      "strategy": "generate",
       "source": "public/images/portfolio/ath-fitness/ath-fitness-location-contact.jpg",
       "archived": false
     },

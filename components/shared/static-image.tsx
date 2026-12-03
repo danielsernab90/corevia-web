@@ -42,7 +42,10 @@ export function StaticImage({
   }
 
   const sorted = [...variants].sort((a, b) => a.width - b.width);
-  const fallback = sorted[sorted.length - 1];
+  // Prefer the smallest as `src` so pre-srcSet / legacy paths do not pull the
+  // largest master. Browsers still select from srcSet using `sizes` + DPR.
+  const fallback = sorted[0];
+  const layout = sorted[sorted.length - 1];
   const srcSet = sorted.map((v) => `${v.path} ${v.width}w`).join(", ");
 
   return (
@@ -51,8 +54,8 @@ export function StaticImage({
       src={fallback.path}
       srcSet={srcSet}
       sizes={sizes}
-      width={fallback.width}
-      height={fallback.height}
+      width={layout.width}
+      height={layout.height}
       alt={alt}
       className={className}
       style={style}

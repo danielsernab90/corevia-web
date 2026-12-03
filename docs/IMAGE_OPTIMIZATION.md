@@ -21,9 +21,10 @@
 
 ## Portfolio heuristics
 
-- Existing `.webp` → `direct`
-- `.jpg` under 280 KB → `direct`
-- Larger JPG/PNG → `generate` widths `[720, 1280]` (card + lightbox), quality 84
+- Existing `.webp` → `direct` (already lean display assets)
+- `.jpg` / `.png` screenshots → `generate` widths `[720, 1280]` (card + lightbox), quality 84
+- Requested widths larger than the source clamp to intrinsic (no upscale), e.g. 1024px masters → `[720, 1024]`
+- Mid-size JPGs are not kept as `direct` when also used as tiny thumbs (flagship/gallery strips)
 
 ## Rules
 

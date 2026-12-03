@@ -5,7 +5,7 @@ Selected assets (≤5) for integrity + static-delivery measurement. Strategies c
 | # | Asset | Strategy | Rationale |
 |---|---|---|---|
 | 1 | `public/images/portfolio/cgs-operations-hub/cgs-operations-project-management.webp` | **DIRECT** | Lean WebP (~51 KB); no recompress |
-| 2 | `public/images/portfolio/ath-fitness/ath-fitness-homepage-hero.jpg` | **DIRECT** | JPG under 280 KB (~98 KB); card/cover |
+| 2 | `public/images/portfolio/ath-fitness/ath-fitness-homepage-hero.jpg` | **GENERATE** (Phase 6C) | Was DIRECT in 6B; 6C moved portfolio JPGs to GENERATE `[720, 1024]` so thumbs/cards use srcSet instead of full masters |
 | 3 | `public/images/insights/website-cost-colombia-2026/featured.webp` | **DIRECT** | Insights featured WebP (~76 KB) |
 | 4 | `public/images/portfolio/summit-and-stone/image-3.00.30.jpg` | **GENERATE** | Cover/thumb + lightbox needs; variants `@720`/`@1280` |
 | 5 | `public/logos/corevia-nav-logo-light.png` | **GENERATE** | Branding mark with alpha; small DPR widths `@111`/`@222` (materially different from screenshots) |

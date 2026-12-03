@@ -415,7 +415,6 @@ const MANUAL_JOBS = [
   },
 ];
 
-const DIRECT_JPG_MAX_BYTES = 280 * 1024;
 
 function sha256(buf) {
   return createHash("sha256").update(buf).digest("hex");
@@ -530,17 +529,19 @@ async function buildPortfolioJobs() {
       const id = slugifyId(`portfolio-${slug}-${stem}`);
       const ext = path.extname(publicPath).toLowerCase();
 
-      let size = 0;
       try {
-        size = (await fs.stat(abs)).size;
+        await fs.stat(abs);
       } catch {
         throw new Error(`Missing portfolio screenshot for job ${id}: ${source}`);
       }
 
-      if (ext === ".webp" || ((ext === ".jpg" || ext === ".jpeg") && size < DIRECT_JPG_MAX_BYTES)) {
+      // WebP screenshots are already lean display assets → DIRECT.
+      // JPG/PNG always GENERATE card+lightbox widths so tiny thumbs (e.g. 100px
+      // flagship strip) do not download full 1920px masters. Oversized width
+      // targets clamp to intrinsic (no upscale).
+      if (ext === ".webp") {
         jobs.push({ id, strategy: "direct", source });
       } else {
-        // Card (~50–100vw) + detail/lightbox (~90vw). Two widths max.
         jobs.push({
           id,
           strategy: "generate",
@@ -685,16 +686,30 @@ async function processDirect(job, manifest, sourceBuf, sourceHash, meta) {
   };
 }
 
+/**
+ * Map requested widths onto the source without upscaling.
+ * Oversized targets clamp to intrinsic width (deduped) so lightbox/detail
+ * jobs still receive a near-full-resolution variant when 1280 > intrinsic.
+ */
+function resolveGenerateWidths(requested, intrinsicW) {
+  const req = Array.isArray(requested) ? requested : [];
+  if (!intrinsicW || intrinsicW < 1) {
+    return req.length > 0 ? [...req] : [];
+  }
+  const resolved = [];
+  for (const width of req) {
+    const clamped = Math.min(width, intrinsicW);
+    if (!resolved.includes(clamped)) resolved.push(clamped);
+  }
+  if (resolved.length === 0) resolved.push(intrinsicW);
+  return resolved.sort((a, b) => a - b);
+}
+
 async function processGenerate(job, manifest, sourceBuf, sourceHash, meta) {
   const cfgHash = configHash(job);
   const intrinsicW = meta.width ?? 0;
   const intrinsicH = meta.height ?? 0;
-  const widths = (job.widths ?? []).filter((w) => w <= intrinsicW);
-  const effectiveWidths =
-    widths.length > 0
-      ? widths
-      : [Math.min(intrinsicW, (job.widths ?? [intrinsicW]).at(-1) ?? intrinsicW)];
-
+  const effectiveWidths = resolveGenerateWidths(job.widths, intrinsicW);
   const expectedFiles = effectiveWidths.map((w) =>
     path.join(OUT_DIR, `${job.id}@${w}.webp`),
   );
@@ -903,9 +918,10 @@ async function writeDocs() {
 
 ## Portfolio heuristics
 
-- Existing \`.webp\` → \`direct\`
-- \`.jpg\` under 280 KB → \`direct\`
-- Larger JPG/PNG → \`generate\` widths \`[720, 1280]\` (card + lightbox), quality 84
+- Existing \`.webp\` → \`direct\` (already lean display assets)
+- \`.jpg\` / \`.png\` screenshots → \`generate\` widths \`[720, 1280]\` (card + lightbox), quality 84
+- Requested widths larger than the source clamp to intrinsic (no upscale), e.g. 1024px masters → \`[720, 1024]\`
+- Mid-size JPGs are not kept as \`direct\` when also used as tiny thumbs (flagship/gallery strips)
 
 ## Rules
 
