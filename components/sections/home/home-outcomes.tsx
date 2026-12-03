@@ -33,7 +33,11 @@ export function HomeOutcomes() {
             align="center"
             className="mt-3 font-display tracking-tight"
           >
-            {t("title")}
+            {t.rich("title", {
+              accent: (chunks) => (
+                <em className="italic text-primary dark:text-white">{chunks}</em>
+              ),
+            })}
           </Heading>
           <p className="mt-4 font-sans text-body-lg text-muted-foreground">
             {t("description")}

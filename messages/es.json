@@ -252,7 +252,7 @@
     },
     "outcomes": {
       "eyebrow": "Resultados de Negocio",
-      "title": "Tecnología que hace el trabajo más fácil.",
+      "title": "Tecnología que hace el trabajo más <accent>fácil.</accent>",
       "description": "Nos enfocamos en resultados prácticos: menos trabajo repetitivo, operaciones más claras y sistemas que crecen contigo.",
       "items": {
         "saveTime": {
@@ -271,7 +271,7 @@
     },
     "flagship": {
       "eyebrow": "Trabajo Seleccionado / 01",
-      "title": "Software que <br></br>habla por sí solo.",
+      "title": "Software que <br></br><em>habla</em> por sí solo.",
       "description": "Explora los productos digitales, sitios web y aplicaciones empresariales detrás de nuestro trabajo. Cada experiencia es distinta porque cada negocio es distinto.",
       "metaFlagship": "Proyecto Destacado",
       "metaOs": "Sitio web + Construction OS",
@@ -297,7 +297,7 @@
     },
     "projects": {
       "eyebrow": "Más del estudio",
-      "title": "Doce negocios. <br></br>Doce soluciones distintas.",
+      "title": "Doce negocios. <br></br>Doce soluciones distintas.<br></br>A la <accent>medida.</accent>",
       "description": "Desde hospitalidad y construcción hasta operaciones empresariales, pedidos en línea, retail, inmobiliaria, salud, fitness, carpintería, turismo de montaña y repostería artesanal — descubre cómo puede verse la tecnología a medida.",
       "viewCta": "Ver Proyecto",
       "demoCta": "Demo en Vivo",

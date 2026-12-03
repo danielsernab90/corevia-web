@@ -252,7 +252,7 @@
     },
     "outcomes": {
       "eyebrow": "Business Outcomes",
-      "title": "Technology that makes the work easier.",
+      "title": "Technology that makes the work <accent>easier.</accent>",
       "description": "We focus on practical results — less busywork, clearer operations, and systems that grow with you.",
       "items": {
         "saveTime": {
@@ -271,7 +271,7 @@
     },
     "flagship": {
       "eyebrow": "Selected Work / 01",
-      "title": "Software that <br></br>speaks for itself.",
+      "title": "Software that <br></br><em>speaks</em> for itself.",
       "description": "Explore the digital products, websites, and business applications behind our work. Every experience is different because every business is different.",
       "metaFlagship": "Flagship Project",
       "metaOs": "Website + Construction OS",
@@ -297,7 +297,7 @@
     },
     "projects": {
       "eyebrow": "More from the studio",
-      "title": "Twelve businesses. <br></br>Twelve different solutions.",
+      "title": "Twelve businesses. <br></br>Twelve different solutions.<br></br><accent>Custom built.</accent>",
       "description": "From hospitality and construction to business operations, online ordering, retail, real estate, healthcare, fitness, carpentry, mountain tourism, and artisan pastry — discover what tailored technology can look like.",
       "viewCta": "View Project",
       "demoCta": "Live Demo",

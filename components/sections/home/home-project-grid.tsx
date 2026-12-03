@@ -75,6 +75,9 @@ export function HomeProjectGrid() {
             >
               {t.rich("title", {
                 br: () => <br />,
+                accent: (chunks) => (
+                  <em className="italic text-primary dark:text-white">{chunks}</em>
+                ),
               })}
             </Heading>
           </div>

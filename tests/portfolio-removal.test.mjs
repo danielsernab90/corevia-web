@@ -133,6 +133,8 @@ test("hard-coded project counts in copy match the registry (12)", () => {
   const es = JSON.parse(read("messages/es.json")).Home.projects.title;
   assert.match(en, /Twelve businesses\..*Twelve different solutions\./);
   assert.match(es, /Doce negocios\..*Doce soluciones distintas\./);
+  assert.match(en, /<accent>Custom built\.<\/accent>/);
+  assert.match(es, /A la <accent>medida\.<\/accent>/);
   assert.doesNotMatch(en + es, /Thirteen|Trece/);
 });
 

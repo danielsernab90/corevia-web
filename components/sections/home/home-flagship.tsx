@@ -69,6 +69,7 @@ export function HomeFlagship() {
             >
               {t.rich("title", {
                 br: () => <br />,
+                em: (chunks) => <em className="italic">{chunks}</em>,
               })}
             </h2>
           </div>
