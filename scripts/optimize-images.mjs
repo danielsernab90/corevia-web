@@ -141,6 +141,30 @@ const MANUAL_JOBS = [
     source:
       "public/images/insights/excel-vs-custom-software/inversion-software-personalizado-crecimiento-empresarial.webp",
   },
+  {
+    id: "insights-inventory-featured",
+    strategy: "direct",
+    source:
+      "public/images/insights/inventory-management-software-small-businesses/software-inventarios-pequenas-empresas.webp",
+  },
+  {
+    id: "insights-inventory-operations",
+    strategy: "direct",
+    source:
+      "public/images/insights/inventory-management-software-small-businesses/como-funciona-sistema-control-inventarios.webp",
+  },
+  {
+    id: "insights-inventory-analytics",
+    strategy: "direct",
+    source:
+      "public/images/insights/inventory-management-software-small-businesses/beneficios-software-inventarios-reportes-ventas.webp",
+  },
+  {
+    id: "insights-inventory-integrations",
+    strategy: "direct",
+    source:
+      "public/images/insights/inventory-management-software-small-businesses/integracion-software-inventarios-facturacion.webp",
+  },
 
   // Heroes / consultation (oversized PNG masters)
   {
@@ -430,6 +454,12 @@ const MANUAL_JOBS = [
     id: "preserve-insights-og-excel",
     strategy: "preserve",
     source: "public/images/insights/excel-vs-custom-software/og.jpg",
+  },
+  {
+    id: "preserve-insights-og-inventory",
+    strategy: "preserve",
+    source:
+      "public/images/insights/inventory-management-software-small-businesses/og.jpg",
   },
   {
     id: "preserve-cinematic-poster-en",

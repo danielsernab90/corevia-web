@@ -19,6 +19,11 @@ import {
   scoreAssessment,
 } from "../lib/insights/business-readiness-assessment.ts";
 import {
+  INVENTORY_CALCULATOR_DEFAULTS,
+  calculateInventoryEfficiency,
+  sanitizeInventoryCalculatorInput,
+} from "../lib/insights/inventory-efficiency-calculator.ts";
+import {
   findPublishedArticleByAnySlug,
   getFeaturedArticle,
   getPublishedArticleBySlug,
@@ -512,6 +517,7 @@ test("third article: metadata, category, assessment, FAQ and figures", () => {
   assert.deepEqual(getRelatedArticles(third).map((a) => a.id), [
     "website-cost-colombia-2026",
     "business-processes-automate-ai-2026",
+    "inventory-management-software-small-businesses",
   ]);
   assert.equal(
     messages.en.Insights.categories.businessSoftware,
@@ -594,4 +600,137 @@ test("business readiness assessment scoring boundaries", () => {
   );
   assert.equal(scoreAssessment(allYes).score, 100);
   assert.equal(scoreAssessment(allYes).band, "high");
+});
+
+/* ---------------------------------------------------------- article 004 */
+
+const fourth = articles.find(
+  (a) => a.id === "inventory-management-software-small-businesses"
+);
+
+test("fourth article: metadata, category, calculator, FAQ, tables and figures", () => {
+  assert.ok(fourth);
+  assert.equal(fourth.status, "published");
+  assert.equal(fourth.featured, false);
+  assert.equal(fourth.category, "businessSoftware");
+  assert.equal(fourth.author, "corevia");
+  assert.equal(fourth.publishedAt, "2026-12-04");
+  assert.equal(fourth.faqSchema, false);
+  assert.deepEqual(fourth.related, [
+    "business-processes-automate-ai-2026",
+    "excel-vs-custom-software",
+  ]);
+  assert.equal(
+    fourth.locales.es.slug,
+    "software-inventarios-pequenas-empresas"
+  );
+  assert.equal(
+    fourth.locales.en.slug,
+    "inventory-management-software-small-businesses"
+  );
+  assert.equal(getFeaturedArticle()?.id, "website-cost-colombia-2026");
+  assert.deepEqual(getRelatedArticles(fourth).map((a) => a.id), [
+    "business-processes-automate-ai-2026",
+    "excel-vs-custom-software",
+  ]);
+
+  for (const locale of ["es", "en"]) {
+    const c = fourth.locales[locale];
+    assert.equal(c.faq.length, 9);
+    assert.ok(c.body.some((b) => b.type === "inventoryCalculator"));
+    assert.ok(!c.body.some((b) => b.type === "calculator"));
+    assert.ok(c.closingBody && c.closingBody.some((b) => b.type === "h2"));
+    assert.ok(c.imageDisclosure && c.imageDisclosure.length > 20);
+    assert.ok(c.cta?.button);
+
+    const h2 = c.body.filter((b) => b.type === "h2");
+    assert.equal(h2.length, 10);
+    assert.equal(c.closingBody.filter((b) => b.type === "h2").length, 1);
+
+    const figures = c.body.filter((b) => b.type === "figure");
+    assert.equal(figures.length, 3);
+    for (const figure of figures) {
+      const path = join(root, "public", figure.src);
+      assert.ok(existsSync(path), `missing figure ${figure.src}`);
+      assert.ok(statSync(path).size < 250_000);
+    }
+
+    const tables = c.body.filter((b) => b.type === "table");
+    assert.equal(tables.length, 4);
+
+    const example = tables.find((t) =>
+      t.rows.some((row) => row[0] === "Total")
+    );
+    assert.ok(example);
+    const total = example.rows.find((row) => row[0] === "Total");
+    assert.deepEqual(total.slice(1), ["115", "48", "67"]);
+  }
+
+  const featuredPath = join(root, "public", fourth.image.src);
+  const ogPath = join(root, "public", fourth.image.ogSrc);
+  assert.ok(existsSync(featuredPath));
+  assert.ok(existsSync(ogPath));
+  assert.ok(statSync(featuredPath).size < 200_000);
+
+  const esPricing = fourth.locales.es.body.find(
+    (b) =>
+      b.type === "table" &&
+      b.rows.some((row) => /800\.000/.test(row.join(" ")))
+  );
+  assert.ok(esPricing);
+  assert.ok(esPricing.rows.some((row) => /1\.500\.000/.test(row.join(" "))));
+
+  const enPricing = fourth.locales.en.body.find(
+    (b) =>
+      b.type === "table" &&
+      b.rows.some((row) => /COP 800,000/.test(row.join(" ")))
+  );
+  assert.ok(enPricing);
+  assert.ok(enPricing.rows.some((row) => /COP 1,500,000/.test(row.join(" "))));
+});
+
+test("inventory efficiency calculator default COP and USD cases", () => {
+  const cop = calculateInventoryEfficiency({
+    weeklyHours: INVENTORY_CALCULATOR_DEFAULTS.weeklyHours,
+    reductionPercentage: INVENTORY_CALCULATOR_DEFAULTS.reductionPercentage,
+    hourlyLaborCost: INVENTORY_CALCULATOR_DEFAULTS.hourlyLaborCostCop,
+    currency: "COP",
+  });
+  assert.equal(cop.weeklyHoursRecovered, 4.8);
+  assert.equal(cop.weeklyHoursAfterAutomation, 3.2);
+  assert.equal(cop.monthlyHoursRecovered, 20.8);
+  assert.equal(cop.annualHoursRecovered, 249.6);
+  assert.equal(cop.monthlyEconomicValue, 312_000);
+  assert.equal(cop.annualEconomicValue, 3_744_000);
+
+  const usd = calculateInventoryEfficiency({
+    weeklyHours: 8,
+    reductionPercentage: 60,
+    hourlyLaborCost: INVENTORY_CALCULATOR_DEFAULTS.hourlyLaborCostUsd,
+    currency: "USD",
+  });
+  assert.equal(usd.monthlyHoursRecovered, 20.8);
+  assert.equal(usd.annualHoursRecovered, 249.6);
+  assert.equal(usd.monthlyEconomicValue, 416);
+  assert.equal(usd.annualEconomicValue, 4_992);
+
+  const zero = calculateInventoryEfficiency({
+    weeklyHours: 8,
+    reductionPercentage: 60,
+    hourlyLaborCost: 0,
+    currency: "COP",
+  });
+  assert.equal(zero.monthlyEconomicValue, 0);
+  assert.equal(zero.annualEconomicValue, 0);
+
+  const sanitized = sanitizeInventoryCalculatorInput({
+    weeklyHours: -5,
+    reductionPercentage: Number.NaN,
+    hourlyLaborCost: -10,
+    currency: "USD",
+  });
+  assert.equal(sanitized.weeklyHours, 1);
+  assert.equal(sanitized.reductionPercentage, 10);
+  assert.equal(sanitized.hourlyLaborCost, 0);
+  assert.equal(sanitized.currency, "USD");
 });

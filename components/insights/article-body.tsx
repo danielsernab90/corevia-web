@@ -1,4 +1,5 @@
 import { AutomationCalculator } from "@/components/insights/automation-calculator";
+import { InventoryEfficiencyCalculator } from "@/components/insights/inventory-efficiency-calculator";
 import { SiteImage } from "@/components/shared/site-image";
 import { BusinessReadinessAssessment } from "@/components/insights/business-readiness-assessment";
 import { InlineText } from "@/components/insights/inline-text";
@@ -183,6 +184,8 @@ export function ArticleBody({ blocks }: { blocks: InsightBlock[] }) {
             );
           case "calculator":
             return <AutomationCalculator key={index} />;
+          case "inventoryCalculator":
+            return <InventoryEfficiencyCalculator key={index} />;
           case "assessment":
             return <BusinessReadinessAssessment key={index} />;
         }

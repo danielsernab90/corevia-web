@@ -72,8 +72,7 @@ canonical/hreflang tags and sitemap entries are all generated from the article d
 * Only one article should be `featured: true` at a time (the newest featured one is shown).
 
 ### Planned (not written — do not add placeholders)
-* 10 Business Processes You Can Automate
-* Excel vs. Custom Software: When Is It Time to Upgrade?
+* (none currently queued — add the next approved topic here before drafting)
 
 ### URLs and language switching
 * English: `/en/insights` and `/en/insights/<en-slug>`; Spanish: `/es/recursos` and `/es/recursos/<es-slug>`.

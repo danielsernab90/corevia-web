@@ -1506,6 +1506,32 @@
       },
       "disclaimer": "Estimación ilustrativa basada en 22 días laborales al mes, 260 días laborales al año y jornadas de ocho horas. Las estimaciones mensuales y anuales utilizan supuestos independientes. El valor del tiempo recuperado no representa necesariamente un ahorro directo de dinero. No incluye costos de implementación o mantenimiento. Los resultados reales dependen de los procesos y las condiciones de cada empresa."
     },
+    "inventoryCalculator": {
+      "title": "Calculadora de eficiencia en inventarios",
+      "description": "Descubre cuánto tiempo podrías recuperar al automatizar la gestión de tus productos.",
+      "inputs": {
+        "weeklyHours": "Horas semanales dedicadas al inventario",
+        "weeklyHoursValue": "{hours} h",
+        "reduction": "Reducción estimada del trabajo manual",
+        "hourlyCost": "Costo promedio por hora de trabajo",
+        "currency": "Moneda"
+      },
+      "comparison": {
+        "title": "Tu tiempo antes y después de automatizar",
+        "before": "Gestión manual semanal",
+        "after": "Gestión después de automatizar"
+      },
+      "results": {
+        "monthlyHours": "Tiempo recuperado al mes",
+        "monthlyValue": "Valor mensual estimado",
+        "annualHours": "Tiempo recuperado al año",
+        "annualValue": "Valor anual estimado"
+      },
+      "cta": "Descubre cómo automatizar tu negocio",
+      "reset": "Restablecer calculadora",
+      "disclaimer": "Estimación basada en 52 semanas al año. El valor económico del tiempo recuperado no necesariamente representa una reducción directa de gastos. Resultados ilustrativos, no garantizados."
+    },
+
     "networks": {
       "linkedin": "LinkedIn",
       "facebook": "Facebook",

@@ -1506,6 +1506,32 @@
       },
       "disclaimer": "Illustrative estimate based on 22 working days per month, 260 working days per year, and eight-hour workdays. Monthly and annual estimates use independent assumptions. The value of recovered time does not necessarily represent direct financial savings. Implementation and maintenance costs are not included. Actual results depend on each company's processes and circumstances."
     },
+    "inventoryCalculator": {
+      "title": "Inventory Efficiency Calculator",
+      "description": "Discover how much time you could reclaim by automating your inventory management.",
+      "inputs": {
+        "weeklyHours": "Weekly hours spent managing inventory",
+        "weeklyHoursValue": "{hours} h",
+        "reduction": "Estimated reduction in manual work",
+        "hourlyCost": "Average hourly labor cost",
+        "currency": "Currency"
+      },
+      "comparison": {
+        "title": "Your time before and after automation",
+        "before": "Weekly manual inventory management",
+        "after": "Inventory management after automation"
+      },
+      "results": {
+        "monthlyHours": "Monthly time reclaimed",
+        "monthlyValue": "Estimated monthly value",
+        "annualHours": "Annual time reclaimed",
+        "annualValue": "Estimated annual value"
+      },
+      "cta": "Discover how to automate your business",
+      "reset": "Reset calculator",
+      "disclaimer": "Estimate based on 52 weeks per year. The economic value of reclaimed time does not necessarily represent a direct reduction in expenses. Results are illustrative and are not guaranteed."
+    },
+
     "networks": {
       "linkedin": "LinkedIn",
       "facebook": "Facebook",

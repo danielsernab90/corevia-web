@@ -65,6 +65,10 @@ export type InsightBlock =
       type: "calculator";
     }
   | {
+      /** Interactive inventory efficiency calculator (client island). */
+      type: "inventoryCalculator";
+    }
+  | {
       /** Interactive Excel → custom-software readiness assessment (client island). */
       type: "assessment";
     };

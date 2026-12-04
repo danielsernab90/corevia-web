@@ -4,7 +4,7 @@
   "account": "coreviasoftware1@gmail.com",
   "rootFolderId": "1i0u1WUhhl5CcSrJky3eoj_zw0ayU2rmA",
   "projectFolderId": "1S2gYkSkjP7lb-w8G5A7YTqP6vsbSDZ2z",
-  "updatedAt": "2026-12-03T14:19:35.355670+00:00",
+  "updatedAt": "2026-12-04T14:03:31.587951+00:00",
   "entries": [
     {
       "originalRepositoryPath": "public/corevia-logo.png",
@@ -947,6 +947,139 @@
       "restorationInstructions": "Download Drive file 1RP-dJOXTw9cvTbMBAwJieW4lO-p41rcv to public/logos/COREVIA LOGO SVG.png then run npm run images:optimize",
       "localDeletionStatus": "removed",
       "localDeletedAt": "2026-12-03T14:22:00Z"
+    },
+    {
+      "originalRepositoryPath": "assets/article-004/1_Modern_Clothing_Inventory_Workspace.jpg",
+      "filename": "1_Modern_Clothing_Inventory_Workspace.jpg",
+      "assetCategory": "Insights",
+      "googleDriveFileId": "1k1w_nCBdXMJvKpy6lW2PDE9ypBcfG7yj",
+      "googleDriveParentFolderId": "1wIt4YopNnVLipvCYy3XQ7RXpMe-ZT_6Q",
+      "originalByteSize": 154574,
+      "sha256": "c6a9014f9742ce96d0438c8a8985a541c5e992c51924c7dec5b987b055374341",
+      "mimeType": "image/jpeg",
+      "dimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "insights-inventory-featured",
+      "relatedOptimizedOutputs": [
+        "/images/insights/inventory-management-software-small-businesses/software-inventarios-pequenas-empresas.webp",
+        "/images/insights/inventory-management-software-small-businesses/og.jpg"
+      ],
+      "relatedOptimizedOutputSha256": [],
+      "backupVerifiedAt": "2026-12-04T14:03:31.587951+00:00",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-editorial-article-004",
+      "restorationInstructions": "Download Drive file 1k1w_nCBdXMJvKpy6lW2PDE9ypBcfG7yj into Article-004-Inventory-Management-Software and re-run Sharp WebP conversion for software-inventarios-pequenas-empresas.webp / og.jpg",
+      "localDeletionStatus": "retained-outside-repo-attachments",
+      "localDeletedAt": null
+    },
+    {
+      "originalRepositoryPath": "assets/article-004/2_Modern_Clothing_Store_Inventory_Check.jpg",
+      "filename": "2_Modern_Clothing_Store_Inventory_Check.jpg",
+      "assetCategory": "Insights",
+      "googleDriveFileId": "1uxrX2yDKcuCVPv9m2vqzHFqCLLt5nNy_",
+      "googleDriveParentFolderId": "1wIt4YopNnVLipvCYy3XQ7RXpMe-ZT_6Q",
+      "originalByteSize": 147128,
+      "sha256": "075bf6f15a8dd4ae4d59abab54ac1956ab98b82209737815bb2b974c0df34da7",
+      "mimeType": "image/jpeg",
+      "dimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "insights-inventory-operations",
+      "relatedOptimizedOutputs": [
+        "/images/insights/inventory-management-software-small-businesses/como-funciona-sistema-control-inventarios.webp"
+      ],
+      "relatedOptimizedOutputSha256": [],
+      "backupVerifiedAt": "2026-12-04T14:03:31.587951+00:00",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-editorial-article-004",
+      "restorationInstructions": "Download Drive file 1uxrX2yDKcuCVPv9m2vqzHFqCLLt5nNy_ and regenerate como-funciona-sistema-control-inventarios.webp",
+      "localDeletionStatus": "retained-outside-repo-attachments",
+      "localDeletedAt": null
+    },
+    {
+      "originalRepositoryPath": "assets/article-004/3_Collaborative_Retail_Inventory_Planning.jpg",
+      "filename": "3_Collaborative_Retail_Inventory_Planning.jpg",
+      "assetCategory": "Insights",
+      "googleDriveFileId": "1o-3FDoRhWeDCEwE7906OqBK4t9Wa5JAa",
+      "googleDriveParentFolderId": "1wIt4YopNnVLipvCYy3XQ7RXpMe-ZT_6Q",
+      "originalByteSize": 149124,
+      "sha256": "560c41d3e38d29c57bf7987a6ab39205e5506d78d000ea0eaeade3c4284e791a",
+      "mimeType": "image/jpeg",
+      "dimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "insights-inventory-analytics",
+      "relatedOptimizedOutputs": [
+        "/images/insights/inventory-management-software-small-businesses/beneficios-software-inventarios-reportes-ventas.webp"
+      ],
+      "relatedOptimizedOutputSha256": [],
+      "backupVerifiedAt": "2026-12-04T14:03:31.587951+00:00",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-editorial-article-004",
+      "restorationInstructions": "Download Drive file 1o-3FDoRhWeDCEwE7906OqBK4t9Wa5JAa and regenerate beneficios-software-inventarios-reportes-ventas.webp",
+      "localDeletionStatus": "retained-outside-repo-attachments",
+      "localDeletedAt": null
+    },
+    {
+      "originalRepositoryPath": "assets/article-004/4_Corevia_Retail_Inventory_Dashboard_Setup.jpg",
+      "filename": "4_Corevia_Retail_Inventory_Dashboard_Setup.jpg",
+      "assetCategory": "Insights",
+      "googleDriveFileId": "1M_DDiUzjrC2OCi6NblpOU66xZG2ZBqa5",
+      "googleDriveParentFolderId": "1wIt4YopNnVLipvCYy3XQ7RXpMe-ZT_6Q",
+      "originalByteSize": 158967,
+      "sha256": "5280a79bcbd1fc7e1aa5f5c418c41483046fbe4987365e5ad5d7c216e4d98ed9",
+      "mimeType": "image/jpeg",
+      "dimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "insights-inventory-integrations",
+      "relatedOptimizedOutputs": [
+        "/images/insights/inventory-management-software-small-businesses/integracion-software-inventarios-facturacion.webp"
+      ],
+      "relatedOptimizedOutputSha256": [],
+      "backupVerifiedAt": "2026-12-04T14:03:31.587951+00:00",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-editorial-article-004",
+      "restorationInstructions": "Download Drive file 1M_DDiUzjrC2OCi6NblpOU66xZG2ZBqa5 and regenerate integracion-software-inventarios-facturacion.webp",
+      "localDeletionStatus": "retained-outside-repo-attachments",
+      "localDeletedAt": null
     }
   ]
 }
