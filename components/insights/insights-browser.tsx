@@ -1,6 +1,13 @@
 "use client";
 
-import { Boxes, CodeXml, Sparkles, Workflow, type LucideIcon } from "lucide-react";
+import {
+  Boxes,
+  CodeXml,
+  MapPinned,
+  Sparkles,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 
@@ -17,6 +24,7 @@ const CATEGORY_ICON: Record<string, LucideIcon> = {
   artificialIntelligence: Sparkles,
   businessAutomation: Workflow,
   businessSoftware: Boxes,
+  digitalMarketing: MapPinned,
 };
 
 type InsightsBrowserProps = {

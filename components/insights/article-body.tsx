@@ -1,7 +1,9 @@
 import { AutomationCalculator } from "@/components/insights/automation-calculator";
+import { DigitalVisibilityAssessment } from "@/components/insights/digital-visibility-assessment";
 import { InventoryEfficiencyCalculator } from "@/components/insights/inventory-efficiency-calculator";
 import { SiteImage } from "@/components/shared/site-image";
 import { BusinessReadinessAssessment } from "@/components/insights/business-readiness-assessment";
+import { VisibilityPromoPricing } from "@/components/insights/visibility-promo-pricing";
 import { InlineText } from "@/components/insights/inline-text";
 import type { InsightBlock } from "@/lib/insights/types";
 import { cn } from "@/lib/utils";
@@ -188,6 +190,10 @@ export function ArticleBody({ blocks }: { blocks: InsightBlock[] }) {
             return <InventoryEfficiencyCalculator key={index} />;
           case "assessment":
             return <BusinessReadinessAssessment key={index} />;
+          case "digitalVisibilityAssessment":
+            return <DigitalVisibilityAssessment key={index} />;
+          case "visibilityPricing":
+            return <VisibilityPromoPricing key={index} />;
         }
       })}
     </div>

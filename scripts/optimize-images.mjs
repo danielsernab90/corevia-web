@@ -165,6 +165,30 @@ const MANUAL_JOBS = [
     source:
       "public/images/insights/inventory-management-software-small-businesses/integracion-software-inventarios-facturacion.webp",
   },
+  {
+    id: "insights-google-visibility-featured",
+    strategy: "direct",
+    source:
+      "public/images/insights/how-to-get-your-business-on-google-and-google-maps/como-aparecer-en-google-y-google-maps.webp",
+  },
+  {
+    id: "insights-google-visibility-discovery",
+    strategy: "direct",
+    source:
+      "public/images/insights/how-to-get-your-business-on-google-and-google-maps/encontrar-negocios-locales-google-maps.webp",
+  },
+  {
+    id: "insights-google-visibility-profile",
+    strategy: "direct",
+    source:
+      "public/images/insights/how-to-get-your-business-on-google-and-google-maps/configurar-perfil-empresa-google.webp",
+  },
+  {
+    id: "insights-google-visibility-website",
+    strategy: "direct",
+    source:
+      "public/images/insights/how-to-get-your-business-on-google-and-google-maps/pagina-web-posicionamiento-google.webp",
+  },
 
   // Heroes / consultation (oversized PNG masters)
   {
@@ -460,6 +484,12 @@ const MANUAL_JOBS = [
     strategy: "preserve",
     source:
       "public/images/insights/inventory-management-software-small-businesses/og.jpg",
+  },
+  {
+    id: "preserve-insights-og-google-visibility",
+    strategy: "preserve",
+    source:
+      "public/images/insights/how-to-get-your-business-on-google-and-google-maps/og.jpg",
   },
   {
     id: "preserve-cinematic-poster-en",

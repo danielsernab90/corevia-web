@@ -4,7 +4,7 @@
   "account": "coreviasoftware1@gmail.com",
   "rootFolderId": "1i0u1WUhhl5CcSrJky3eoj_zw0ayU2rmA",
   "projectFolderId": "1S2gYkSkjP7lb-w8G5A7YTqP6vsbSDZ2z",
-  "updatedAt": "2026-12-04T14:03:31.587951+00:00",
+  "updatedAt": "2026-12-04T20:32:23.346387+00:00",
   "entries": [
     {
       "originalRepositoryPath": "public/corevia-logo.png",
@@ -1078,6 +1078,139 @@
       },
       "ownershipClassification": "corevia-owned-editorial-article-004",
       "restorationInstructions": "Download Drive file 1M_DDiUzjrC2OCi6NblpOU66xZG2ZBqa5 and regenerate integracion-software-inventarios-facturacion.webp",
+      "localDeletionStatus": "retained-outside-repo-attachments",
+      "localDeletedAt": null
+    },
+    {
+      "originalRepositoryPath": "assets/article-005/1_Cafe_Dashboard_Coffee_Maps_Growth.jpg",
+      "filename": "1_Cafe_Dashboard_Coffee_Maps_Growth.jpg",
+      "assetCategory": "Insights",
+      "googleDriveFileId": "1IcWlG17m37XBUtboIR6Na5eYgky1Z_Zb",
+      "googleDriveParentFolderId": "1HYaNmInBEHWK2WY7tBa5DmsTdxXBZ6jz",
+      "originalByteSize": 148569,
+      "sha256": "ce3835a6bb4612639113ec7beed83b77644d4b94f63d0ec3fd2c81edbd59bd6a",
+      "mimeType": "image/jpeg",
+      "dimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "insights-google-visibility-featured",
+      "relatedOptimizedOutputs": [
+        "/images/insights/how-to-get-your-business-on-google-and-google-maps/como-aparecer-en-google-y-google-maps.webp",
+        "/images/insights/how-to-get-your-business-on-google-and-google-maps/og.jpg"
+      ],
+      "relatedOptimizedOutputSha256": [],
+      "backupVerifiedAt": "2026-12-04T20:32:23.346387+00:00",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-editorial-article-005",
+      "restorationInstructions": "Download Drive file 1IcWlG17m37XBUtboIR6Na5eYgky1Z_Zb and regenerate como-aparecer-en-google-y-google-maps.webp / og.jpg",
+      "localDeletionStatus": "retained-outside-repo-attachments",
+      "localDeletedAt": null
+    },
+    {
+      "originalRepositoryPath": "assets/article-005/2_Cafe_Navigation_on_a_City_Street.jpg",
+      "filename": "2_Cafe_Navigation_on_a_City_Street.jpg",
+      "assetCategory": "Insights",
+      "googleDriveFileId": "1iq6hwkVWqrw1KuJzU8VQ6XPzR6A7lDxG",
+      "googleDriveParentFolderId": "1HYaNmInBEHWK2WY7tBa5DmsTdxXBZ6jz",
+      "originalByteSize": 155498,
+      "sha256": "911369bef3a5b96686edf4610d6c54c63ef68bbaa2c6d664463794ead606e42e",
+      "mimeType": "image/jpeg",
+      "dimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "insights-google-visibility-discovery",
+      "relatedOptimizedOutputs": [
+        "/images/insights/how-to-get-your-business-on-google-and-google-maps/encontrar-negocios-locales-google-maps.webp"
+      ],
+      "relatedOptimizedOutputSha256": [],
+      "backupVerifiedAt": "2026-12-04T20:32:23.346387+00:00",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-editorial-article-005",
+      "restorationInstructions": "Download Drive file 1iq6hwkVWqrw1KuJzU8VQ6XPzR6A7lDxG and regenerate encontrar-negocios-locales-google-maps.webp",
+      "localDeletionStatus": "retained-outside-repo-attachments",
+      "localDeletedAt": null
+    },
+    {
+      "originalRepositoryPath": "assets/article-005/3_Cafe_Branding_in_Action.jpg",
+      "filename": "3_Cafe_Branding_in_Action.jpg",
+      "assetCategory": "Insights",
+      "googleDriveFileId": "1szKG5MWqOJCjTyuSs-ThDkz9tvkJo6Jv",
+      "googleDriveParentFolderId": "1HYaNmInBEHWK2WY7tBa5DmsTdxXBZ6jz",
+      "originalByteSize": 165189,
+      "sha256": "836b76b446d8ed36934a65c4091feda60f7e5e4e8a6e217d0042c2916288c180",
+      "mimeType": "image/jpeg",
+      "dimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "insights-google-visibility-profile",
+      "relatedOptimizedOutputs": [
+        "/images/insights/how-to-get-your-business-on-google-and-google-maps/configurar-perfil-empresa-google.webp"
+      ],
+      "relatedOptimizedOutputSha256": [],
+      "backupVerifiedAt": "2026-12-04T20:32:23.346387+00:00",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-editorial-article-005",
+      "restorationInstructions": "Download Drive file 1szKG5MWqOJCjTyuSs-ThDkz9tvkJo6Jv and regenerate configurar-perfil-empresa-google.webp",
+      "localDeletionStatus": "retained-outside-repo-attachments",
+      "localDeletedAt": null
+    },
+    {
+      "originalRepositoryPath": "assets/article-005/4_Cafe_Urbana_Digital_Workspace.jpg",
+      "filename": "4_Cafe_Urbana_Digital_Workspace.jpg",
+      "assetCategory": "Insights",
+      "googleDriveFileId": "1YMeA77I3d1mvi5VEplfPLWoWIql56WZv",
+      "googleDriveParentFolderId": "1HYaNmInBEHWK2WY7tBa5DmsTdxXBZ6jz",
+      "originalByteSize": 176926,
+      "sha256": "5081e1765f18adfcbf4d4683082a32a5404015974fd03b10d6104d3a61f22012",
+      "mimeType": "image/jpeg",
+      "dimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "hasAlpha": false,
+      "relatedSharpJobId": "insights-google-visibility-website",
+      "relatedOptimizedOutputs": [
+        "/images/insights/how-to-get-your-business-on-google-and-google-maps/pagina-web-posicionamiento-google.webp"
+      ],
+      "relatedOptimizedOutputSha256": [],
+      "backupVerifiedAt": "2026-12-04T20:32:23.346387+00:00",
+      "verification": {
+        "uploadSizeMatched": true,
+        "independentDownload": true,
+        "sha256Matched": true,
+        "byteForByteEqual": true,
+        "imageOpened": true,
+        "permissionsPrivateOwnerOnly": true
+      },
+      "ownershipClassification": "corevia-owned-editorial-article-005",
+      "restorationInstructions": "Download Drive file 1YMeA77I3d1mvi5VEplfPLWoWIql56WZv and regenerate pagina-web-posicionamiento-google.webp",
       "localDeletionStatus": "retained-outside-repo-attachments",
       "localDeletedAt": null
     }

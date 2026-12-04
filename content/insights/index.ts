@@ -1,6 +1,7 @@
 import type { InsightArticle } from "../../lib/insights/types.ts";
 import { businessProcessesAutomateAi2026 } from "./business-processes-automate-ai-2026.ts";
 import { excelVsCustomSoftware } from "./excel-vs-custom-software.ts";
+import { howToGetYourBusinessOnGoogleAndGoogleMaps } from "./how-to-get-your-business-on-google-and-google-maps.ts";
 import { inventoryManagementSoftwareSmallBusinesses } from "./inventory-management-software-small-businesses.ts";
 import { websiteCostColombia2026 } from "./website-cost-colombia-2026.ts";
 
@@ -14,4 +15,5 @@ export const articles: InsightArticle[] = [
   businessProcessesAutomateAi2026,
   excelVsCustomSoftware,
   inventoryManagementSoftwareSmallBusinesses,
+  howToGetYourBusinessOnGoogleAndGoogleMaps,
 ];

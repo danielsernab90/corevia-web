@@ -1412,7 +1412,8 @@
       "webDevelopment": "Desarrollo Web",
       "artificialIntelligence": "Inteligencia Artificial y Automatización",
       "businessAutomation": "Automatización Empresarial",
-      "businessSoftware": "Software a la Medida"
+      "businessSoftware": "Software a la Medida",
+      "digitalMarketing": "Marketing Digital y SEO"
     },
     "list": {
       "featured": "Artículo destacado",
@@ -1530,6 +1531,95 @@
       "cta": "Descubre cómo automatizar tu negocio",
       "reset": "Restablecer calculadora",
       "disclaimer": "Estimación basada en 52 semanas al año. El valor económico del tiempo recuperado no necesariamente representa una reducción directa de gastos. Resultados ilustrativos, no garantizados."
+    },
+    "digitalVisibility": {
+      "title": "Evalúa la presencia digital de tu negocio",
+      "description": "Selecciona las herramientas y características con las que cuenta actualmente tu empresa.",
+      "eligibility": {
+        "question": "¿Tu negocio atiende clientes de manera presencial, en un local o a domicilio?",
+        "yes": "Sí.",
+        "onlineOnly": "No, funciona exclusivamente por internet.",
+        "unsure": "No estoy seguro.",
+        "onlineOnlyNote": "Las preguntas del Perfil de Empresa en Google se ocultan para negocios exclusivamente digitales, de modo que no se evalúen requisitos que generalmente no aplican.",
+        "unsureNote": "La elegibilidad para el Perfil de Empresa en Google debe evaluarse por separado. Consulta las <link>directrices oficiales de elegibilidad de Google</link> antes de crear un perfil."
+      },
+      "groups": {
+        "profile": "Perfil de Empresa en Google",
+        "general": "Página web y contacto digital"
+      },
+      "questions": {
+        "hasProfile": "Mi negocio cuenta con un Perfil de Empresa en Google.",
+        "profileVerified": "Mi Perfil de Empresa en Google está verificado.",
+        "profileUpdated": "Los horarios y datos de contacto de mi Perfil de Empresa en Google están actualizados.",
+        "profilePhotos": "Tengo fotografías de buena calidad en mi Perfil de Empresa en Google.",
+        "profileReviews": "Mi negocio cuenta con reseñas auténticas en Google.",
+        "hasWebsite": "Tengo una página web propia.",
+        "websiteMobile": "Mi página está adaptada a celulares.",
+        "websiteSeo": "Mi página cuenta con optimización para Google.",
+        "easyContact": "Mis clientes pueden contactarme fácilmente por internet.",
+        "tracksPresence": "Realizo seguimiento a mi presencia digital."
+      },
+      "dependencies": {
+        "needsProfile": "Disponible después de indicar que cuentas con un Perfil de Empresa en Google.",
+        "needsWebsite": "Disponible después de indicar que tienes una página web."
+      },
+      "results": {
+        "completed": "{completed} de {total} elementos aplicables completados",
+        "selectEligibility": "Selecciona una opción de elegibilidad para comenzar.",
+        "recommendationsTitle": "Próximos pasos recomendados"
+      },
+      "bands": {
+        "initial": "Presencia inicial",
+        "developing": "En desarrollo",
+        "established": "Bien establecida",
+        "consolidated": "Presencia consolidada"
+      },
+      "recommendations": {
+        "configureProfile": "Si eres elegible, configura un Perfil de Empresa en Google.",
+        "verifyProfile": "Completa la verificación del Perfil de Empresa en Google.",
+        "updateProfileInfo": "Actualiza la información comercial, los horarios y los datos de contacto.",
+        "addPhotos": "Agrega fotografías auténticas y de buena calidad.",
+        "encourageReviews": "Invita de manera general a tus clientes a dejar reseñas auténticas, sin incentivos.",
+        "buildWebsite": "Desarrolla una página web profesional.",
+        "improveMobile": "Mejora la usabilidad móvil de tu página web.",
+        "improveSeo": "Mejora los fundamentos técnicos de SEO de tu página web.",
+        "addContact": "Agrega WhatsApp, opciones de llamada o formularios de contacto.",
+        "addTracking": "Implementa un seguimiento adecuado del rendimiento.",
+        "keepImproving": "Continúa monitoreando y mejorando tu presencia digital. Una configuración sólida no garantiza posiciones en los resultados de búsqueda.",
+        "checkEligibility": "Revisa las directrices oficiales de elegibilidad de Google antes de crear un Perfil de Empresa."
+      },
+      "cta": "Agenda tu consulta gratuita",
+      "reset": "Restablecer evaluación",
+      "disclaimer": "Evaluación educativa de CoreVia Software. No representa una puntuación oficial de Google ni predice posiciones en los resultados de búsqueda."
+    },
+    "visibilityPricing": {
+      "caption": "Referencia de inversión para servicios de visibilidad digital en Colombia",
+      "columns": {
+        "service": "Servicio",
+        "investment": "Inversión de referencia"
+      },
+      "rows": {
+        "profileFree": "Creación autónoma del Perfil de Empresa en Google",
+        "profileSetup": "Configuración y optimización profesional del Perfil de Empresa",
+        "landing": "Desarrollo de Landing Page",
+        "professional": "Desarrollo de Página Web Profesional",
+        "premium": "Desarrollo de Página Web Premium",
+        "domain": "Dominio personalizado",
+        "hosting": "Hosting y mantenimiento",
+        "seo": "Estrategia continua de posicionamiento SEO"
+      },
+      "free": "Gratis",
+      "from": "Desde",
+      "approx": "Aproximadamente",
+      "perYear": "al año",
+      "hostingNote": "Según las necesidades del proyecto",
+      "seoNote": "Según el alcance",
+      "activeBadge": "Referencias promocionales vigentes",
+      "expiredBadge": "Referencias promocionales históricas",
+      "activeNote": "Los valores de desarrollo web y configuración profesional son referencias promocionales vigentes para servicios en Colombia hasta el 14 de diciembre de 2026. No constituyen precios permanentes ni garantizados.",
+      "expiredNote": "Los valores anteriores correspondieron a referencias promocionales de la oferta de visibilidad de CoreVia de diciembre de 2026, finalizada el 14 de diciembre de 2026. Se muestran con fines educativos y no son cotizaciones actuales.",
+      "requestCurrent": "Solicita la cotización actual",
+      "googleFreeNote": "Importante: Google no cobra una mensualidad por mantener un Perfil de Empresa gratuito. Los servicios profesionales de configuración, administración y optimización son independientes de Google."
     },
 
     "networks": {

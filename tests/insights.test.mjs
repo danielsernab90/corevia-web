@@ -24,6 +24,15 @@ import {
   sanitizeInventoryCalculatorInput,
 } from "../lib/insights/inventory-efficiency-calculator.ts";
 import {
+  scoreDigitalVisibility,
+  sanitizeVisibilityAnswers,
+} from "../lib/insights/digital-visibility-assessment.ts";
+import {
+  DECEMBER_2026_VISIBILITY_PROMO,
+  isDecember2026VisibilityPromoActive,
+  isPromoActive,
+} from "../lib/insights/promotional-pricing.ts";
+import {
   findPublishedArticleByAnySlug,
   getFeaturedArticle,
   getPublishedArticleBySlug,
@@ -244,6 +253,7 @@ test("featured, categories and related only reflect published content", () => {
     "webDevelopment",
     "artificialIntelligence",
     "businessSoftware",
+    "digitalMarketing",
   ]);
   assert.deepEqual(
     getRelatedArticles(first).map((a) => a.id),
@@ -733,4 +743,205 @@ test("inventory efficiency calculator default COP and USD cases", () => {
   assert.equal(sanitized.reductionPercentage, 10);
   assert.equal(sanitized.hourlyLaborCost, 0);
   assert.equal(sanitized.currency, "USD");
+});
+
+/* ---------------------------------------------------------- article 005 */
+
+const fifth = articles.find(
+  (a) => a.id === "how-to-get-your-business-on-google-and-google-maps"
+);
+
+test("fifth article: metadata, category, assessment, FAQ, tables and figures", () => {
+  assert.ok(fifth);
+  assert.equal(fifth.status, "published");
+  assert.equal(fifth.featured, false);
+  assert.equal(fifth.category, "digitalMarketing");
+  assert.equal(fifth.author, "corevia");
+  assert.equal(fifth.publishedAt, "2026-12-04");
+  assert.equal(fifth.faqSchema, false);
+  assert.deepEqual(fifth.related, [
+    "website-cost-colombia-2026",
+    "inventory-management-software-small-businesses",
+  ]);
+  assert.equal(fifth.locales.es.slug, "como-aparecer-en-google-y-google-maps");
+  assert.equal(
+    fifth.locales.en.slug,
+    "how-to-get-your-business-on-google-and-google-maps"
+  );
+  assert.equal(getFeaturedArticle()?.id, "website-cost-colombia-2026");
+  assert.equal(
+    messages.en.Insights.categories.digitalMarketing,
+    "Digital Marketing & SEO"
+  );
+  assert.equal(
+    messages.es.Insights.categories.digitalMarketing,
+    "Marketing Digital y SEO"
+  );
+
+  for (const locale of ["es", "en"]) {
+    const c = fifth.locales[locale];
+    assert.equal(c.faq.length, 10);
+    assert.ok(c.body.some((b) => b.type === "digitalVisibilityAssessment"));
+    assert.ok(c.body.some((b) => b.type === "visibilityPricing"));
+    assert.ok(c.closingBody && c.closingBody.some((b) => b.type === "h2"));
+    assert.ok(c.imageDisclosure && /Google/i.test(c.imageDisclosure));
+    assert.ok(c.cta?.button);
+
+    const h2 = c.body.filter((b) => b.type === "h2");
+    assert.equal(h2.length, 10);
+    assert.equal(c.closingBody.filter((b) => b.type === "h2").length, 1);
+
+    const figures = c.body.filter((b) => b.type === "figure");
+    assert.equal(figures.length, 3);
+    for (const figure of figures) {
+      const path = join(root, "public", figure.src);
+      assert.ok(existsSync(path), `missing figure ${figure.src}`);
+      assert.ok(statSync(path).size < 250_000);
+    }
+
+    const tables = c.body.filter((b) => b.type === "table");
+    assert.equal(tables.length, 4);
+  }
+
+  const featuredPath = join(root, "public", fifth.image.src);
+  const ogPath = join(root, "public", fifth.image.ogSrc);
+  assert.ok(existsSync(featuredPath));
+  assert.ok(existsSync(ogPath));
+
+  const esReviews = fifth.locales.es.body
+    .filter((b) => b.type === "ul")
+    .flatMap((b) => b.items)
+    .join("\n");
+  assert.match(esReviews, /reseñas auténticas/i);
+  assert.doesNotMatch(esReviews, /clientes satisfechos/i);
+
+  const enReviews = fifth.locales.en.body
+    .filter((b) => b.type === "ul")
+    .flatMap((b) => b.items)
+    .join("\n");
+  assert.match(enReviews, /authentic reviews/i);
+  assert.match(enReviews, /without offering incentives/i);
+  assert.match(
+    enReviews,
+    /without offering incentives or selectively requesting only positive feedback/i
+  );
+});
+
+test("digital visibility assessment scoring, eligibility and dependencies", () => {
+  const zero = scoreDigitalVisibility({
+    eligibility: "inPerson",
+    answers: {},
+  });
+  assert.equal(zero.applicableCount, 10);
+  assert.equal(zero.completedCount, 0);
+  assert.equal(zero.scorePercent, 0);
+  assert.equal(zero.band, "initial");
+
+  const half = scoreDigitalVisibility({
+    eligibility: "inPerson",
+    answers: {
+      hasProfile: true,
+      profileVerified: true,
+      profileUpdated: true,
+      profilePhotos: true,
+      profileReviews: true,
+    },
+  });
+  assert.equal(half.completedCount, 5);
+  assert.equal(half.scorePercent, 50);
+  assert.equal(half.band, "developing");
+
+  const full = scoreDigitalVisibility({
+    eligibility: "inPerson",
+    answers: Object.fromEntries(
+      [
+        "hasProfile",
+        "profileVerified",
+        "profileUpdated",
+        "profilePhotos",
+        "profileReviews",
+        "hasWebsite",
+        "websiteMobile",
+        "websiteSeo",
+        "easyContact",
+        "tracksPresence",
+      ].map((id) => [id, true])
+    ),
+  });
+  assert.equal(full.scorePercent, 100);
+  assert.equal(full.band, "consolidated");
+  assert.ok(full.recommendations.includes("keepImproving"));
+
+  const onlineThree = scoreDigitalVisibility({
+    eligibility: "onlineOnly",
+    answers: {
+      hasWebsite: true,
+      websiteMobile: true,
+      websiteSeo: true,
+      hasProfile: true,
+    },
+  });
+  assert.equal(onlineThree.applicableCount, 5);
+  assert.equal(onlineThree.completedCount, 3);
+  assert.equal(onlineThree.scorePercent, 60);
+  assert.ok(!onlineThree.applicableIds.includes("hasProfile"));
+
+  const onlineFull = scoreDigitalVisibility({
+    eligibility: "onlineOnly",
+    answers: {
+      hasWebsite: true,
+      websiteMobile: true,
+      websiteSeo: true,
+      easyContact: true,
+      tracksPresence: true,
+    },
+  });
+  assert.equal(onlineFull.scorePercent, 100);
+
+  const unsure = scoreDigitalVisibility({
+    eligibility: "unsure",
+    answers: { hasWebsite: true },
+  });
+  assert.equal(unsure.applicableCount, 5);
+  assert.ok(unsure.recommendations.includes("checkEligibility"));
+
+  const sanitized = sanitizeVisibilityAnswers({
+    hasProfile: false,
+    profileVerified: true,
+    hasWebsite: false,
+    websiteSeo: true,
+  });
+  assert.equal(sanitized.profileVerified, undefined);
+  assert.equal(sanitized.websiteSeo, undefined);
+
+  const dependent = scoreDigitalVisibility({
+    eligibility: "inPerson",
+    answers: { profileVerified: true, websiteMobile: true },
+  });
+  assert.equal(dependent.completedCount, 0);
+  assert.ok(dependent.disabledIds.includes("profileVerified"));
+  assert.ok(dependent.disabledIds.includes("websiteMobile"));
+});
+
+test("december 2026 visibility promo expiration helper", () => {
+  assert.equal(
+    isPromoActive(DECEMBER_2026_VISIBILITY_PROMO.endsAtIso, new Date("2026-12-14T23:00:00-05:00")),
+    true
+  );
+  assert.equal(
+    isPromoActive(DECEMBER_2026_VISIBILITY_PROMO.endsAtIso, new Date("2026-12-15T00:00:00-05:00")),
+    false
+  );
+  assert.equal(
+    DECEMBER_2026_VISIBILITY_PROMO.amountsCop.businessProfileSetup,
+    100_000
+  );
+  assert.equal(DECEMBER_2026_VISIBILITY_PROMO.amountsCop.landingPage, 199_000);
+  assert.equal(
+    DECEMBER_2026_VISIBILITY_PROMO.amountsCop.professionalWebsite,
+    399_000
+  );
+  assert.equal(DECEMBER_2026_VISIBILITY_PROMO.amountsCop.premiumWebsite, 699_000);
+  // Current clock during Dec 4 2026 should still be active.
+  assert.equal(isDecember2026VisibilityPromoActive(new Date("2026-12-04T15:00:00-05:00")), true);
 });

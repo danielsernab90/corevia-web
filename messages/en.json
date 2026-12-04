@@ -1412,7 +1412,8 @@
       "webDevelopment": "Web Development",
       "artificialIntelligence": "Artificial Intelligence & Automation",
       "businessAutomation": "Business Automation",
-      "businessSoftware": "Custom Software Development"
+      "businessSoftware": "Custom Software Development",
+      "digitalMarketing": "Digital Marketing & SEO"
     },
     "list": {
       "featured": "Featured article",
@@ -1530,6 +1531,95 @@
       "cta": "Discover how to automate your business",
       "reset": "Reset calculator",
       "disclaimer": "Estimate based on 52 weeks per year. The economic value of reclaimed time does not necessarily represent a direct reduction in expenses. Results are illustrative and are not guaranteed."
+    },
+    "digitalVisibility": {
+      "title": "Assess Your Business's Digital Presence",
+      "description": "Select the tools and features your business currently has in place.",
+      "eligibility": {
+        "question": "Does your business serve customers in person, at a physical location or at their location?",
+        "yes": "Yes.",
+        "onlineOnly": "No, my business operates exclusively online.",
+        "unsure": "I'm not sure.",
+        "onlineOnlyNote": "Google Business Profile questions are hidden for exclusively online businesses so they are not scored against requirements that generally do not apply.",
+        "unsureNote": "Google Business Profile eligibility should be evaluated separately. Review Google's <link>official eligibility guidelines</link> before creating a profile."
+      },
+      "groups": {
+        "profile": "Google Business Profile",
+        "general": "Website and digital contact"
+      },
+      "questions": {
+        "hasProfile": "My business has a Google Business Profile.",
+        "profileVerified": "My Google Business Profile is verified.",
+        "profileUpdated": "My Google Business Profile hours and contact details are up to date.",
+        "profilePhotos": "I have good-quality photographs on my Google Business Profile.",
+        "profileReviews": "My business has authentic customer reviews on Google.",
+        "hasWebsite": "I have my own website.",
+        "websiteMobile": "My website is adapted for mobile phones.",
+        "websiteSeo": "My website includes basic optimization for Google.",
+        "easyContact": "Customers can contact me easily online.",
+        "tracksPresence": "I monitor the performance of my digital presence."
+      },
+      "dependencies": {
+        "needsProfile": "Available after you indicate that you have a Google Business Profile.",
+        "needsWebsite": "Available after you indicate that you have a website."
+      },
+      "results": {
+        "completed": "{completed} of {total} applicable items completed",
+        "selectEligibility": "Choose an eligibility option to begin.",
+        "recommendationsTitle": "Recommended next steps"
+      },
+      "bands": {
+        "initial": "Getting started",
+        "developing": "Developing",
+        "established": "Well established",
+        "consolidated": "Strong digital presence"
+      },
+      "recommendations": {
+        "configureProfile": "If eligible, configure a Google Business Profile.",
+        "verifyProfile": "Complete Google Business Profile verification.",
+        "updateProfileInfo": "Update business information, hours and contact details.",
+        "addPhotos": "Add authentic, high-quality photographs.",
+        "encourageReviews": "Invite customers generally to leave authentic reviews, without incentives.",
+        "buildWebsite": "Develop a professional website.",
+        "improveMobile": "Improve mobile usability of your website.",
+        "improveSeo": "Improve technical SEO fundamentals on your website.",
+        "addContact": "Add WhatsApp, calling options or contact forms.",
+        "addTracking": "Implement appropriate performance tracking.",
+        "keepImproving": "Continue monitoring and improving your digital presence. A strong setup does not guarantee search rankings.",
+        "checkEligibility": "Review Google's official eligibility guidelines before creating a Business Profile."
+      },
+      "cta": "Schedule your free consultation",
+      "reset": "Reset assessment",
+      "disclaimer": "An educational assessment by CoreVia Software. This is not an official Google score and does not predict search rankings."
+    },
+    "visibilityPricing": {
+      "caption": "Reference investment for digital visibility services in Colombia",
+      "columns": {
+        "service": "Service",
+        "investment": "Reference investment"
+      },
+      "rows": {
+        "profileFree": "Self-serve Google Business Profile creation",
+        "profileSetup": "Professional Google Business Profile setup and optimization",
+        "landing": "Landing page development",
+        "professional": "Professional website development",
+        "premium": "Premium website development",
+        "domain": "Custom domain",
+        "hosting": "Hosting and maintenance",
+        "seo": "Ongoing SEO strategy"
+      },
+      "free": "Free",
+      "from": "Starting at",
+      "approx": "Approximately",
+      "perYear": "per year",
+      "hostingNote": "According to project needs",
+      "seoNote": "According to scope",
+      "activeBadge": "Current promotional references",
+      "expiredBadge": "Historical promotional references",
+      "activeNote": "Website development and professional setup amounts are current promotional references for services in Colombia and remain available through December 14, 2026. They are not permanent guaranteed prices.",
+      "expiredNote": "The amounts above were promotional references associated with CoreVia's December 2026 visibility offer, which ended on December 14, 2026. They are shown for educational context and are not current quotes.",
+      "requestCurrent": "Request current pricing",
+      "googleFreeNote": "Important: Google does not charge a monthly fee to maintain a free Business Profile. Professional setup, administration and optimization services are independent of Google."
     },
 
     "networks": {

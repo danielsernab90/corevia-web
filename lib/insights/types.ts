@@ -18,6 +18,7 @@ export const INSIGHT_CATEGORY_IDS = [
   "artificialIntelligence",
   "businessAutomation",
   "businessSoftware",
+  "digitalMarketing",
 ] as const;
 export type InsightCategoryId = (typeof INSIGHT_CATEGORY_IDS)[number];
 
@@ -71,6 +72,14 @@ export type InsightBlock =
   | {
       /** Interactive Excel → custom-software readiness assessment (client island). */
       type: "assessment";
+    }
+  | {
+      /** Interactive Google / local-visibility self-assessment (client island). */
+      type: "digitalVisibilityAssessment";
+    }
+  | {
+      /** Dec 2026 promotional pricing table with maintainable expiration. */
+      type: "visibilityPricing";
     };
 
 export type InsightFaq = { question: string; answer: string };
