@@ -332,7 +332,7 @@
     },
     "solutions": {
       "eyebrow": "Solutions",
-      "title": "One partner. Multiple capabilities.",
+      "title": "One partner. <accent>Multiple</accent> capabilities.",
       "description": "From custom business software to automation, dashboards, digital platforms, integrations, and growth support — we build what your business actually needs.",
       "cta": "Explore Services",
       "items": {
@@ -364,7 +364,7 @@
     },
     "process": {
       "eyebrow": "How We Work",
-      "title": "A straightforward process.",
+      "title": "A <accent>straightforward</accent> process.",
       "description": "Clear steps from the first conversation to a system that can grow with you.",
       "steps": {
         "discover": {
@@ -387,7 +387,7 @@
     },
     "credibility": {
       "eyebrow": "The Human Approach",
-      "title": "Software built by a team that talks to you.",
+      "title": "Software built by a <accent>team</accent> that talks to you.",
       "description": "When you reach out, you work directly with the person guiding your project — the same team building it.",
       "body": "No ticket queues. No account managers in between. Founder-led delivery with clarity from first conversation through launch.",
       "cta": "About CoreVia",

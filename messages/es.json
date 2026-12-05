@@ -332,7 +332,7 @@
     },
     "solutions": {
       "eyebrow": "Soluciones",
-      "title": "Un solo socio. Múltiples capacidades.",
+      "title": "Un solo socio. <accent>Múltiples</accent> capacidades.",
       "description": "Desde software empresarial a medida hasta automatización, paneles, plataformas digitales, integraciones y apoyo al crecimiento — construimos lo que tu negocio realmente necesita.",
       "cta": "Explorar Servicios",
       "items": {
@@ -364,7 +364,7 @@
     },
     "process": {
       "eyebrow": "Cómo Trabajamos",
-      "title": "Un proceso sencillo.",
+      "title": "Un proceso <accent>sencillo.</accent>",
       "description": "Pasos claros desde la primera conversación hasta un sistema que puede crecer contigo.",
       "steps": {
         "discover": {
@@ -387,7 +387,7 @@
     },
     "credibility": {
       "eyebrow": "El Enfoque Humano",
-      "title": "Software construido por un equipo que habla contigo.",
+      "title": "Software construido por un <accent>equipo</accent> que habla contigo.",
       "description": "Cuando nos contactas, trabajas directamente con la persona que guía tu proyecto — el mismo equipo que lo construye.",
       "body": "Sin colas de tickets. Sin gerentes de cuenta en el medio. Entrega liderada por el fundador, con claridad desde la primera conversación hasta el lanzamiento.",
       "cta": "Sobre CoreVia",
