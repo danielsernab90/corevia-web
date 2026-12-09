@@ -37,8 +37,8 @@ export const teamMembers: readonly TeamMember[] = [
   {
     id: "johana",
     nameKey: "johana",
-    imageSrc: "/images/team/johana-arcila.png",
-    imageObjectPosition: "center 18%",
+    imageSrc: "/images/team/johana-arcila.jpg",
+    imageObjectPosition: "center 22%",
     initials: "JA",
   },
 ] as const;

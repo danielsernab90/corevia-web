@@ -230,7 +230,7 @@ const MANUAL_JOBS = [
   {
     id: "team-johana-arcila",
     strategy: "generate",
-    source: "public/images/team/johana-arcila.png",
+    source: "public/images/team/johana-arcila.jpg",
     widths: [420, 840],
     quality: 82,
     preserveAlpha: false,

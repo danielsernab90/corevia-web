@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "generatedAt": "2026-12-09T14:23:57.700Z",
+  "generatedAt": "2026-12-09T14:48:20.584Z",
   "images": {
     "portfolio-summit-and-stone-image-3-00-30": {
       "id": "portfolio-summit-and-stone-image-3-00-30",
@@ -3664,37 +3664,37 @@
     "team-johana-arcila": {
       "id": "team-johana-arcila",
       "strategy": "generate",
-      "source": "public/images/team/johana-arcila.png",
-      "sourceHash": "070d84021a80c454dce136428dbd176d3fe0613faa964208db761a5082a62283",
-      "configHash": "63988669964ae41572f9854ee5f353a6f0fdf8e548e658c62f75fc601b8b900f",
-      "sourceBytes": 640241,
-      "intrinsicWidth": 681,
+      "source": "public/images/team/johana-arcila.jpg",
+      "sourceHash": "3abf5155bb6f3ba32a21891f3fb92beaffaae03e8384158b02a713ce7f3a74dd",
+      "configHash": "311894d15ed5299c7af4ba4736b1a1af575135d28eb5e07e7210786092d36cf9",
+      "sourceBytes": 181681,
+      "intrinsicWidth": 778,
       "intrinsicHeight": 1024,
       "quality": 82,
       "preserveAlpha": false,
       "widths": [
         420,
-        681
+        778
       ],
       "outputs": [
         {
           "width": 420,
-          "height": 632,
+          "height": 553,
           "path": "/images/optimized/team-johana-arcila@420.webp",
-          "bytes": 20218,
-          "sha256": "8e1c9fdd259fda36464f6b91efc7844fc04a2d65285dcf7ed6014bb6b463d0ea",
+          "bytes": 30458,
+          "sha256": "702d95daee4747167505707187085547eccdb1a5d4ac96c24f3d4ad983895e2c",
           "format": "webp"
         },
         {
-          "width": 681,
+          "width": 778,
           "height": 1024,
-          "path": "/images/optimized/team-johana-arcila@681.webp",
-          "bytes": 48202,
-          "sha256": "46d58395792871ef98bef30a2b1ee0788aa52efecb40f923a01ddb07b9585fab",
+          "path": "/images/optimized/team-johana-arcila@778.webp",
+          "bytes": 95120,
+          "sha256": "cdd9cd855fcf9b48319fcb954692c0ca5a6f7832f8a33845170097c9a5e19b4b",
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-03T14:20:31.844Z"
+      "updatedAt": "2026-12-09T14:48:20.584Z"
     },
     "team-sofia-villa": {
       "id": "team-sofia-villa",
@@ -5974,7 +5974,7 @@
     {
       "id": "team-johana-arcila",
       "strategy": "generate",
-      "source": "public/images/team/johana-arcila.png",
+      "source": "public/images/team/johana-arcila.jpg",
       "archived": false
     },
     {
