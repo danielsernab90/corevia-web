@@ -12,36 +12,56 @@ import {
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (p) => readFileSync(join(root, p), "utf8");
-const SLUG = "dra-lida-uribe-berrio";
 
-// ── Removed project is gone everywhere ───────────────────────────────────────
+const REMOVED = [
+  {
+    slug: "dra-lida-uribe-berrio",
+    needles: ["dra-lida-uribe-berrio", "Lida Uribe", "dra-lida"],
+  },
+  {
+    slug: "odontologia-miguel-maya",
+    needles: [
+      "odontologia-miguel-maya",
+      "Miguel Maya",
+      "Odontología Miguel Maya",
+    ],
+  },
+];
 
-test("the removed slug is registered for permanent removal", () => {
-  assert.ok(REMOVED_PROJECT_SLUGS.includes(SLUG));
+const ACTIVE_COUNT = 11;
+const KEEP = [
+  "montana-inmobiliaria",
+  "as-maderas",
+  "summit-and-stone",
+  "cgs-operations-hub",
+  "ath-fitness",
+];
+
+// ── Removed projects are gone everywhere ─────────────────────────────────────
+
+test("removed slugs are registered for permanent removal", () => {
+  for (const { slug } of REMOVED) {
+    assert.ok(REMOVED_PROJECT_SLUGS.includes(slug), slug);
+  }
 });
 
-test("registry no longer contains the project and order stays contiguous", () => {
+test("registry no longer contains removed projects and order stays contiguous", () => {
   const registry = JSON.parse(read("lib/portfolio/registry.data.json"));
   const ids = registry.projects.map((p) => p.id);
-  assert.ok(!ids.includes(SLUG));
-  assert.equal(ids.length, 12);
+  for (const { slug } of REMOVED) {
+    assert.ok(!ids.includes(slug), slug);
+  }
+  assert.equal(ids.length, ACTIVE_COUNT);
   assert.deepEqual(
     registry.projects.map((p) => p.displayOrder).sort((a, b) => a - b),
-    Array.from({ length: 12 }, (_, i) => i + 1)
+    Array.from({ length: ACTIVE_COUNT }, (_, i) => i + 1)
   );
-  // Unrelated projects must still be present.
-  for (const keep of [
-    "montana-inmobiliaria",
-    "odontologia-miguel-maya",
-    "as-maderas",
-    "summit-and-stone",
-  ]) {
+  for (const keep of KEEP) {
     assert.ok(ids.includes(keep), `${keep} must remain`);
   }
 });
 
-test("no source, message or registry file references the removed project", () => {
-  const needles = [SLUG, "Lida Uribe", "dra-lida"];
+test("no source, message or registry file references removed projects", () => {
   const skip = new Set(["node_modules", ".next", ".git", "dist", "test-results"]);
   const hits = [];
   const walk = (dir) => {
@@ -52,44 +72,59 @@ test("no source, message or registry file references the removed project", () =>
       if (statSync(abs).isDirectory()) {
         walk(rel);
       } else if (/\.(ts|tsx|mjs|json|md|css)$/.test(name)) {
-        // The slug list + this test legitimately mention the slug.
-        if (rel === "lib/removed-routes.ts" || rel === "tests/portfolio-removal.test.mjs") continue;
+        // The slug list + this test legitimately mention removed slugs.
+        if (rel === "lib/removed-routes.ts" || rel === "tests/portfolio-removal.test.mjs") {
+          continue;
+        }
         const text = readFileSync(abs, "utf8");
-        if (needles.some((n) => text.includes(n))) hits.push(rel);
+        for (const { needles } of REMOVED) {
+          if (needles.some((n) => text.includes(n))) hits.push(rel);
+        }
       }
     }
   };
   for (const dir of ["app", "components", "lib", "messages", "scripts", "tests", "public"]) {
     walk(dir);
   }
-  assert.deepEqual(hits, []);
+  assert.deepEqual([...new Set(hits)], []);
 });
 
-test("project assets and gallery manifest were deleted", () => {
-  assert.equal(existsSync(join(root, "public/images/portfolio", SLUG)), false);
+test("removed project assets and gallery manifests were deleted", () => {
+  for (const { slug } of REMOVED) {
+    assert.equal(existsSync(join(root, "public/images/portfolio", slug)), false);
+  }
   assert.equal(existsSync(join(root, "dra-lida-gallery-manifest.json")), false);
 });
 
-test("home grid, messages and validator no longer list the project", () => {
-  assert.doesNotMatch(read("components/sections/home/home-project-grid.tsx"), new RegExp(SLUG));
+test("home grid, messages and validator no longer list removed projects", () => {
+  const homeGrid = read("components/sections/home/home-project-grid.tsx");
+  const validator = read("scripts/validate-portfolio-assets.mjs");
+  for (const { slug } of REMOVED) {
+    assert.doesNotMatch(homeGrid, new RegExp(slug));
+    assert.doesNotMatch(validator, new RegExp(slug));
+  }
   for (const locale of ["en", "es"]) {
     const home = JSON.parse(read(`messages/${locale}.json`)).Home.projects;
-    assert.equal(home.categories[SLUG], undefined);
-    assert.equal(home.blurbs[SLUG], undefined);
-    // every remaining home card still has copy
-    for (const id of Object.keys(home.categories)) assert.ok(home.blurbs[id], `${locale}:${id}`);
+    for (const { slug } of REMOVED) {
+      assert.equal(home.categories[slug], undefined);
+      assert.equal(home.blurbs[slug], undefined);
+    }
+    for (const id of Object.keys(home.categories)) {
+      assert.ok(home.blurbs[id], `${locale}:${id}`);
+    }
   }
-  assert.doesNotMatch(read("scripts/validate-portfolio-assets.mjs"), new RegExp(SLUG));
 });
 
 // ── 410 Gone handling ────────────────────────────────────────────────────────
 
 test("removed project URLs resolve to a Gone locale in EN, ES and bare paths", () => {
-  assert.equal(matchRemovedProjectPath(`/en/work/${SLUG}`), "en");
-  assert.equal(matchRemovedProjectPath(`/es/work/${SLUG}`), "es");
-  assert.equal(matchRemovedProjectPath(`/work/${SLUG}`), "en");
-  assert.equal(matchRemovedProjectPath(`/es/work/${SLUG}/`), "es");
-  assert.equal(matchRemovedProjectPath(`/es/work/${SLUG.toUpperCase()}`), "es");
+  for (const { slug } of REMOVED) {
+    assert.equal(matchRemovedProjectPath(`/en/work/${slug}`), "en");
+    assert.equal(matchRemovedProjectPath(`/es/work/${slug}`), "es");
+    assert.equal(matchRemovedProjectPath(`/work/${slug}`), "en");
+    assert.equal(matchRemovedProjectPath(`/es/work/${slug}/`), "es");
+    assert.equal(matchRemovedProjectPath(`/es/work/${slug.toUpperCase()}`), "es");
+  }
 });
 
 test("other portfolio URLs are never treated as removed", () => {
@@ -97,12 +132,12 @@ test("other portfolio URLs are never treated as removed", () => {
     "/en/work",
     "/es/work",
     "/en/work/montana-inmobiliaria",
-    "/es/work/odontologia-miguel-maya",
-    "/en/work/as-maderas",
+    "/es/work/as-maderas",
+    "/en/work/summit-and-stone",
     "/en/services",
     "/",
-    `/en/blog/${SLUG}`,
-    `/en/work-${SLUG}`,
+    "/en/blog/odontologia-miguel-maya",
+    "/en/work-odontologia-miguel-maya",
   ]) {
     assert.equal(matchRemovedProjectPath(path), null, path);
   }
@@ -128,14 +163,14 @@ test("middleware answers 410 for removed projects before i18n routing", () => {
   assert.ok(mw.indexOf("matchRemovedProjectPath") < mw.indexOf("intlMiddleware(request)"));
 });
 
-test("hard-coded project counts in copy match the registry (12)", () => {
+test("hard-coded project counts in copy match the registry (11)", () => {
   const en = JSON.parse(read("messages/en.json")).Home.projects.title;
   const es = JSON.parse(read("messages/es.json")).Home.projects.title;
-  assert.match(en, /Twelve businesses\..*Twelve different solutions\./);
-  assert.match(es, /Doce negocios\..*Doce soluciones distintas\./);
+  assert.match(en, /Eleven businesses\..*Eleven different solutions\./);
+  assert.match(es, /Once negocios\..*Once soluciones distintas\./);
   assert.match(en, /<accent>Custom built\.<\/accent>/);
   assert.match(es, /A la <accent>medida\.<\/accent>/);
-  assert.doesNotMatch(en + es, /Thirteen|Trece/);
+  assert.doesNotMatch(en + es, /Twelve|Doce|Thirteen|Trece/);
 });
 
 // ── Grid balance ─────────────────────────────────────────────────────────────
@@ -180,7 +215,6 @@ test("no API key material or recipient is logged", () => {
     assert.doesNotMatch(src, /\$\{apiKey/, file);
   }
   const route = read("app/api/inquiry/route.ts");
-  // no log line interpolates the recipient or sender
   for (const line of route.split("\n").filter((l) => /console\.(log|warn|error)/.test(l))) {
     assert.doesNotMatch(line, /\$\{(to|from)\}/, line);
   }

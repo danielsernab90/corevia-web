@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "generatedAt": "2026-12-04T20:32:15.138Z",
+  "generatedAt": "2026-12-09T14:23:57.700Z",
   "images": {
     "portfolio-summit-and-stone-image-3-00-30": {
       "id": "portfolio-summit-and-stone-image-3-00-30",
@@ -2460,251 +2460,6 @@
       ],
       "updatedAt": "2026-12-03T14:20:29.273Z"
     },
-    "portfolio-odontologia-miguel-maya-image-1-17-44": {
-      "id": "portfolio-odontologia-miguel-maya-image-1-17-44",
-      "strategy": "generate",
-      "source": "public/images/portfolio/odontologia-miguel-maya/image-1.17.44.png",
-      "sourceHash": "9d5d73ab76f1447b06ea1887c739f196d58431a64591ddad4d736d5e531f5e8f",
-      "configHash": "62006034e5f0d41fa9f7409f3cb8815c4bea0110ef79ffd02c837a24a9867b7f",
-      "sourceBytes": 435678,
-      "intrinsicWidth": 1024,
-      "intrinsicHeight": 518,
-      "quality": 84,
-      "preserveAlpha": true,
-      "widths": [
-        720,
-        1024
-      ],
-      "outputs": [
-        {
-          "width": 720,
-          "height": 364,
-          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-17-44@720.webp",
-          "bytes": 23832,
-          "sha256": "c48702bb45ea494d60331cdee3a1f560d6e882f0003b14461fe418e6b22c59b9",
-          "format": "webp"
-        },
-        {
-          "width": 1024,
-          "height": 518,
-          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-17-44@1024.webp",
-          "bytes": 36550,
-          "sha256": "b1568a85e56e09133b3c3ffc7b46c3824ff557def7f7d74450d0599acaf5d6f0",
-          "format": "webp"
-        }
-      ],
-      "updatedAt": "2026-12-03T14:20:29.364Z"
-    },
-    "portfolio-odontologia-miguel-maya-image-1-17-55": {
-      "id": "portfolio-odontologia-miguel-maya-image-1-17-55",
-      "strategy": "generate",
-      "source": "public/images/portfolio/odontologia-miguel-maya/image-1.17.55.png",
-      "sourceHash": "f7c3030b7920d30235b6250ba315bb397ae8ab66a0ab9de82f6c9bd46fa8e355",
-      "configHash": "2cc7af46bc9eed2244b0044d97014815a0ce18c9fe14c2291a2637afc4bebd1f",
-      "sourceBytes": 104864,
-      "intrinsicWidth": 1024,
-      "intrinsicHeight": 518,
-      "quality": 84,
-      "preserveAlpha": true,
-      "widths": [
-        720,
-        1024
-      ],
-      "outputs": [
-        {
-          "width": 720,
-          "height": 364,
-          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-17-55@720.webp",
-          "bytes": 14220,
-          "sha256": "ffeab23f275c9d2e7a82fe2375da94ad5b79bf106ebe1dc18cc452674f5eb1ee",
-          "format": "webp"
-        },
-        {
-          "width": 1024,
-          "height": 518,
-          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-17-55@1024.webp",
-          "bytes": 21970,
-          "sha256": "2198de1cc90a74aae2fd66415f5006a037f6bd71bbd92c12855ae04ee650c8b2",
-          "format": "webp"
-        }
-      ],
-      "updatedAt": "2026-12-03T14:20:29.437Z"
-    },
-    "portfolio-odontologia-miguel-maya-image-1-18-01": {
-      "id": "portfolio-odontologia-miguel-maya-image-1-18-01",
-      "strategy": "generate",
-      "source": "public/images/portfolio/odontologia-miguel-maya/image-1.18.01.png",
-      "sourceHash": "f7c5031a085703123a70ccb50d0def97ec6f501433cdffc58a7e5e72ecc329e9",
-      "configHash": "565975443acb4bbb627550d327aad78b220ae6022f0974c10e7bebe24f94a94e",
-      "sourceBytes": 441767,
-      "intrinsicWidth": 1024,
-      "intrinsicHeight": 518,
-      "quality": 84,
-      "preserveAlpha": true,
-      "widths": [
-        720,
-        1024
-      ],
-      "outputs": [
-        {
-          "width": 720,
-          "height": 364,
-          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-18-01@720.webp",
-          "bytes": 25804,
-          "sha256": "9dfe6747bf7418808a9dc0577abbdad20da0c4294c47282aa8b0c53eb234bafb",
-          "format": "webp"
-        },
-        {
-          "width": 1024,
-          "height": 518,
-          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-18-01@1024.webp",
-          "bytes": 40476,
-          "sha256": "cb1605fde8f7232e04db23c6f98abbe0c5763723918ddb4444adb87cb07644e9",
-          "format": "webp"
-        }
-      ],
-      "updatedAt": "2026-12-03T14:20:29.529Z"
-    },
-    "portfolio-odontologia-miguel-maya-image-1-18-08": {
-      "id": "portfolio-odontologia-miguel-maya-image-1-18-08",
-      "strategy": "generate",
-      "source": "public/images/portfolio/odontologia-miguel-maya/image-1.18.08.png",
-      "sourceHash": "d9aca07358404015bb78e82696d4e71d7ab41730a874719cb3a741d7a6c07e8b",
-      "configHash": "44eb778a0e87c6a9995292e002fdbe9371cc376f1e119c71c769c554dd7db3c7",
-      "sourceBytes": 262996,
-      "intrinsicWidth": 1024,
-      "intrinsicHeight": 518,
-      "quality": 84,
-      "preserveAlpha": true,
-      "widths": [
-        720,
-        1024
-      ],
-      "outputs": [
-        {
-          "width": 720,
-          "height": 364,
-          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-18-08@720.webp",
-          "bytes": 18180,
-          "sha256": "9438c45902be2aeb4a9cb59f314722b8c502a8e53a0d9f799ad3704e56272fe5",
-          "format": "webp"
-        },
-        {
-          "width": 1024,
-          "height": 518,
-          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-18-08@1024.webp",
-          "bytes": 27916,
-          "sha256": "30e28623234bc6b6d68783ab5c708d3f53d73916822d44e8b169ca48a2dd536f",
-          "format": "webp"
-        }
-      ],
-      "updatedAt": "2026-12-03T14:20:29.611Z"
-    },
-    "portfolio-odontologia-miguel-maya-image-1-18-14": {
-      "id": "portfolio-odontologia-miguel-maya-image-1-18-14",
-      "strategy": "generate",
-      "source": "public/images/portfolio/odontologia-miguel-maya/image-1.18.14.png",
-      "sourceHash": "c6a2e598b4bd13f4e47aab831c35271987fe78fd62f90098083b1a35bd02ec2f",
-      "configHash": "c58ecfa94559fb087dfa14634d886849d204a53241c946e6f8bbceaa611dac1d",
-      "sourceBytes": 110849,
-      "intrinsicWidth": 1024,
-      "intrinsicHeight": 518,
-      "quality": 84,
-      "preserveAlpha": true,
-      "widths": [
-        720,
-        1024
-      ],
-      "outputs": [
-        {
-          "width": 720,
-          "height": 364,
-          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-18-14@720.webp",
-          "bytes": 16392,
-          "sha256": "6a29ea78f1cd8fa452b732bc56416cf5e6533ba325d9c35d9e1ae710bc73209d",
-          "format": "webp"
-        },
-        {
-          "width": 1024,
-          "height": 518,
-          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-18-14@1024.webp",
-          "bytes": 27348,
-          "sha256": "5840ec087ec81909777016e017380db9dadda6ba1c0fe30fd4c478317be7bb58",
-          "format": "webp"
-        }
-      ],
-      "updatedAt": "2026-12-03T14:20:29.684Z"
-    },
-    "portfolio-odontologia-miguel-maya-image-1-18-21": {
-      "id": "portfolio-odontologia-miguel-maya-image-1-18-21",
-      "strategy": "generate",
-      "source": "public/images/portfolio/odontologia-miguel-maya/image-1.18.21.png",
-      "sourceHash": "6dd910dcecedd9439109cb3f2bca3569dd1af7b49b02d76ab6dcd8432bd5a4df",
-      "configHash": "cd8b87381935f889f6fbe37e460355a3a0d72e9d40a2f051d0959e9cc3034384",
-      "sourceBytes": 120100,
-      "intrinsicWidth": 1024,
-      "intrinsicHeight": 518,
-      "quality": 84,
-      "preserveAlpha": true,
-      "widths": [
-        720,
-        1024
-      ],
-      "outputs": [
-        {
-          "width": 720,
-          "height": 364,
-          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-18-21@720.webp",
-          "bytes": 18136,
-          "sha256": "ef7d07287682892c16fc60496f072d8d85ee76dfa612478d69103b648d802789",
-          "format": "webp"
-        },
-        {
-          "width": 1024,
-          "height": 518,
-          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-18-21@1024.webp",
-          "bytes": 29376,
-          "sha256": "d0e4dfc7e5a42d43e6aa7f8b997d8d6104bc2426130baec49fc24b81f5690f53",
-          "format": "webp"
-        }
-      ],
-      "updatedAt": "2026-12-03T14:20:29.756Z"
-    },
-    "portfolio-odontologia-miguel-maya-image-1-18-28": {
-      "id": "portfolio-odontologia-miguel-maya-image-1-18-28",
-      "strategy": "generate",
-      "source": "public/images/portfolio/odontologia-miguel-maya/image-1.18.28.png",
-      "sourceHash": "0220af63f6d4260197f3ffcf2a5fc168f603ca6d234d2c6bb8da73c1d96fe380",
-      "configHash": "718a59885c0a7e99bfe952a553d3af828fedb7058405f3cb446306c3f6cf4561",
-      "sourceBytes": 326631,
-      "intrinsicWidth": 1024,
-      "intrinsicHeight": 518,
-      "quality": 84,
-      "preserveAlpha": true,
-      "widths": [
-        720,
-        1024
-      ],
-      "outputs": [
-        {
-          "width": 720,
-          "height": 364,
-          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-18-28@720.webp",
-          "bytes": 28832,
-          "sha256": "3bb2ab9fbc49df377dc4f1268b2d22a6e44620ce65c47a5e329c54ffe24af64c",
-          "format": "webp"
-        },
-        {
-          "width": 1024,
-          "height": 518,
-          "path": "/images/optimized/portfolio-odontologia-miguel-maya-image-1-18-28@1024.webp",
-          "bytes": 51222,
-          "sha256": "f5019f4cd909e5cf7a89e8fc888f9423590c1570f60ae2b8c311e55ff069a869",
-          "format": "webp"
-        }
-      ],
-      "updatedAt": "2026-12-03T14:20:29.849Z"
-    },
     "portfolio-as-maderas-as-maderas-homepage-hero": {
       "id": "portfolio-as-maderas-as-maderas-homepage-hero",
       "strategy": "generate",
@@ -3750,7 +3505,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.108Z",
+      "updatedAt": "2026-12-09T14:23:57.671Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -3804,7 +3559,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.110Z",
+      "updatedAt": "2026-12-09T14:23:57.673Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -3849,7 +3604,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.110Z",
+      "updatedAt": "2026-12-09T14:23:57.673Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -3894,7 +3649,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.111Z",
+      "updatedAt": "2026-12-09T14:23:57.673Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4140,7 +3895,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.116Z",
+      "updatedAt": "2026-12-09T14:23:57.680Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4185,7 +3940,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.117Z",
+      "updatedAt": "2026-12-09T14:23:57.680Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4230,7 +3985,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.117Z",
+      "updatedAt": "2026-12-09T14:23:57.681Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4275,7 +4030,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.117Z",
+      "updatedAt": "2026-12-09T14:23:57.681Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4320,7 +4075,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.118Z",
+      "updatedAt": "2026-12-09T14:23:57.681Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4365,7 +4120,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.118Z",
+      "updatedAt": "2026-12-09T14:23:57.682Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4410,7 +4165,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.118Z",
+      "updatedAt": "2026-12-09T14:23:57.682Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4455,7 +4210,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.119Z",
+      "updatedAt": "2026-12-09T14:23:57.682Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4500,7 +4255,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.119Z",
+      "updatedAt": "2026-12-09T14:23:57.682Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4545,7 +4300,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.119Z",
+      "updatedAt": "2026-12-09T14:23:57.683Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4590,7 +4345,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.120Z",
+      "updatedAt": "2026-12-09T14:23:57.683Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4635,7 +4390,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.120Z",
+      "updatedAt": "2026-12-09T14:23:57.683Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4680,7 +4435,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.120Z",
+      "updatedAt": "2026-12-09T14:23:57.683Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4725,7 +4480,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.121Z",
+      "updatedAt": "2026-12-09T14:23:57.684Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4770,7 +4525,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.121Z",
+      "updatedAt": "2026-12-09T14:23:57.684Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4815,7 +4570,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.121Z",
+      "updatedAt": "2026-12-09T14:23:57.684Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4860,7 +4615,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.122Z",
+      "updatedAt": "2026-12-09T14:23:57.684Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -4905,7 +4660,7 @@
           "format": "webp"
         }
       ],
-      "updatedAt": "2026-12-04T20:32:15.122Z",
+      "updatedAt": "2026-12-09T14:23:57.685Z",
       "archived": true,
       "externalBackup": {
         "provider": "google-drive",
@@ -5950,48 +5705,6 @@
       "id": "portfolio-montana-inmobiliaria-image-1-09-05",
       "strategy": "generate",
       "source": "public/images/portfolio/montana-inmobiliaria/image-1.09.05.png",
-      "archived": false
-    },
-    {
-      "id": "portfolio-odontologia-miguel-maya-image-1-17-44",
-      "strategy": "generate",
-      "source": "public/images/portfolio/odontologia-miguel-maya/image-1.17.44.png",
-      "archived": false
-    },
-    {
-      "id": "portfolio-odontologia-miguel-maya-image-1-17-55",
-      "strategy": "generate",
-      "source": "public/images/portfolio/odontologia-miguel-maya/image-1.17.55.png",
-      "archived": false
-    },
-    {
-      "id": "portfolio-odontologia-miguel-maya-image-1-18-01",
-      "strategy": "generate",
-      "source": "public/images/portfolio/odontologia-miguel-maya/image-1.18.01.png",
-      "archived": false
-    },
-    {
-      "id": "portfolio-odontologia-miguel-maya-image-1-18-08",
-      "strategy": "generate",
-      "source": "public/images/portfolio/odontologia-miguel-maya/image-1.18.08.png",
-      "archived": false
-    },
-    {
-      "id": "portfolio-odontologia-miguel-maya-image-1-18-14",
-      "strategy": "generate",
-      "source": "public/images/portfolio/odontologia-miguel-maya/image-1.18.14.png",
-      "archived": false
-    },
-    {
-      "id": "portfolio-odontologia-miguel-maya-image-1-18-21",
-      "strategy": "generate",
-      "source": "public/images/portfolio/odontologia-miguel-maya/image-1.18.21.png",
-      "archived": false
-    },
-    {
-      "id": "portfolio-odontologia-miguel-maya-image-1-18-28",
-      "strategy": "generate",
-      "source": "public/images/portfolio/odontologia-miguel-maya/image-1.18.28.png",
       "archived": false
     },
     {

@@ -29,7 +29,6 @@ const SECONDARY_PROJECT_IDS = [
   "perritos-gourmet",
   "la-gallinita",
   "montana-inmobiliaria",
-  "odontologia-miguel-maya",
   "as-maderas",
   "glamping-el-paraiso",
   "cremebrulee",

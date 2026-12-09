@@ -26,7 +26,6 @@ const expectedCounts = {
   "perritos-gourmet": 8,
   "la-gallinita": 12,
   "montana-inmobiliaria": 8,
-  "odontologia-miguel-maya": 7,
   "as-maderas": 7,
   "glamping-el-paraiso": 4,
   "cremebrulee": 5,

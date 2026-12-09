@@ -7,6 +7,7 @@
  */
 export const REMOVED_PROJECT_SLUGS: readonly string[] = [
   "dra-lida-uribe-berrio",
+  "odontologia-miguel-maya",
 ];
 
 const LOCALE_PREFIX = /^\/(en|es)(?=\/|$)/;
