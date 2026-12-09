@@ -189,6 +189,24 @@ const MANUAL_JOBS = [
     source:
       "public/images/insights/how-to-get-your-business-on-google-and-google-maps/pagina-web-posicionamiento-google.webp",
   },
+  {
+    id: "insights-landing-vs-website-featured",
+    strategy: "direct",
+    source:
+      "public/images/insights/landing-page-vs-professional-website/006-landing-page-vs-professional-website.webp",
+  },
+  {
+    id: "insights-landing-vs-website-landing-example",
+    strategy: "direct",
+    source:
+      "public/images/insights/landing-page-vs-professional-website/006-landing-page-example.webp",
+  },
+  {
+    id: "insights-landing-vs-website-professional-example",
+    strategy: "direct",
+    source:
+      "public/images/insights/landing-page-vs-professional-website/006-professional-website-example.webp",
+  },
 
   // Heroes / consultation (oversized PNG masters)
   {
@@ -490,6 +508,12 @@ const MANUAL_JOBS = [
     strategy: "preserve",
     source:
       "public/images/insights/how-to-get-your-business-on-google-and-google-maps/og.jpg",
+  },
+  {
+    id: "preserve-insights-og-landing-vs-website",
+    strategy: "preserve",
+    source:
+      "public/images/insights/landing-page-vs-professional-website/og.jpg",
   },
   {
     id: "preserve-cinematic-poster-en",

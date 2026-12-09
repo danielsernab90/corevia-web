@@ -257,7 +257,11 @@ test("featured, categories and related only reflect published content", () => {
   ]);
   assert.deepEqual(
     getRelatedArticles(first).map((a) => a.id),
-    ["business-processes-automate-ai-2026", "excel-vs-custom-software"]
+    [
+      "business-processes-automate-ai-2026",
+      "excel-vs-custom-software",
+      "landing-page-vs-professional-website",
+    ]
   );
 });
 
@@ -944,4 +948,89 @@ test("december 2026 visibility promo expiration helper", () => {
   assert.equal(DECEMBER_2026_VISIBILITY_PROMO.amountsCop.premiumWebsite, 699_000);
   // Current clock during Dec 4 2026 should still be active.
   assert.equal(isDecember2026VisibilityPromoActive(new Date("2026-12-04T15:00:00-05:00")), true);
+});
+
+/* ---------------------------------------------------------- article 006 */
+
+const sixth = articles.find(
+  (a) => a.id === "landing-page-vs-professional-website"
+);
+
+test("sixth article: metadata, category, figures, tables, FAQ and links", () => {
+  assert.ok(sixth);
+  assert.equal(sixth.status, "published");
+  assert.equal(sixth.featured, false);
+  assert.equal(sixth.category, "webDevelopment");
+  assert.equal(sixth.author, "corevia");
+  assert.equal(sixth.publishedAt, "2026-12-09");
+  assert.equal(sixth.faqSchema, false);
+  assert.deepEqual(sixth.related, [
+    "website-cost-colombia-2026",
+    "how-to-get-your-business-on-google-and-google-maps",
+  ]);
+  assert.equal(sixth.locales.es.slug, "landing-page-vs-pagina-web-profesional");
+  assert.equal(sixth.locales.en.slug, "landing-page-vs-professional-website");
+  assert.equal(getFeaturedArticle()?.id, "website-cost-colombia-2026");
+
+  for (const locale of ["es", "en"]) {
+    const c = sixth.locales[locale];
+    assert.equal(c.faq.length, 8);
+    assert.ok(c.imageDisclosure && /ilustrativ|Illustrative|IA|AI/i.test(c.imageDisclosure));
+    assert.ok(c.cta?.button);
+    assert.ok(c.seoTitle.length <= 60);
+    assert.ok(c.metaDescription.length >= 90 && c.metaDescription.length <= 160);
+
+    const h2 = c.body.filter((b) => b.type === "h2");
+    assert.equal(h2.length, 12);
+    assert.equal(c.closingBody.filter((b) => b.type === "h2").length, 1);
+
+    const figures = c.body.filter((b) => b.type === "figure");
+    assert.equal(figures.length, 2);
+    for (const figure of figures) {
+      const path = join(root, "public", figure.src);
+      assert.ok(existsSync(path), `missing figure ${figure.src}`);
+      assert.ok(statSync(path).size < 300_000);
+    }
+
+    const tables = c.body.filter((b) => b.type === "table");
+    assert.equal(tables.length, 2);
+  }
+
+  const featuredPath = join(root, "public", sixth.image.src);
+  const ogPath = join(root, "public", sixth.image.ogSrc);
+  assert.ok(existsSync(featuredPath));
+  assert.ok(existsSync(ogPath));
+  assert.ok(statSync(featuredPath).size < 300_000);
+
+  const esText = sixth.locales.es.body
+    .filter((b) => b.type === "p")
+    .map((b) => b.text)
+    .join("\n");
+  assert.match(esText, /Crèmebrûlée/);
+  assert.match(esText, /Diana Conto Coach/);
+  assert.match(esText, /cuanto-cuesta-una-pagina-web-en-colombia-2026/);
+  assert.match(esText, /como-aparecer-en-google-y-google-maps/);
+  assert.match(esText, /services#websites/);
+  assert.doesNotMatch(esText, /\$199\.?000|199\.000|promo/i);
+
+  const enText = sixth.locales.en.body
+    .filter((b) => b.type === "p")
+    .map((b) => b.text)
+    .join("\n");
+  assert.match(enText, /Crèmebrûlée/);
+  assert.match(enText, /Diana Conto Coach/);
+  assert.match(enText, /how-much-does-a-website-cost-in-colombia-2026/);
+  assert.match(enText, /how-to-get-your-business-on-google-and-google-maps/);
+  assert.match(enText, /services#websites/);
+  assert.doesNotMatch(enText, /promotional pricing|December promo/i);
+});
+
+test("sixth article is newest published webDevelopment card after featured", () => {
+  const published = getPublishedArticles();
+  assert.ok(published.some((a) => a.id === "landing-page-vs-professional-website"));
+  assert.equal(published.length, 6);
+  const newest = [...published].sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt)
+  )[0];
+  assert.equal(newest.id, "landing-page-vs-professional-website");
 });
