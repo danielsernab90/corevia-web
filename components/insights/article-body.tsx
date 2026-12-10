@@ -1,6 +1,8 @@
 import { AutomationCalculator } from "@/components/insights/automation-calculator";
 import { DigitalVisibilityAssessment } from "@/components/insights/digital-visibility-assessment";
 import { InventoryEfficiencyCalculator } from "@/components/insights/inventory-efficiency-calculator";
+import { PosGrowthLevels } from "@/components/insights/pos-growth-levels";
+import { PosWorkflowDiagram } from "@/components/insights/pos-workflow-diagram";
 import { SiteImage } from "@/components/shared/site-image";
 import { BusinessReadinessAssessment } from "@/components/insights/business-readiness-assessment";
 import { VisibilityPromoPricing } from "@/components/insights/visibility-promo-pricing";
@@ -194,6 +196,10 @@ export function ArticleBody({ blocks }: { blocks: InsightBlock[] }) {
             return <DigitalVisibilityAssessment key={index} />;
           case "visibilityPricing":
             return <VisibilityPromoPricing key={index} />;
+          case "posWorkflow":
+            return <PosWorkflowDiagram key={index} block={block} />;
+          case "posGrowthLevels":
+            return <PosGrowthLevels key={index} block={block} />;
         }
       })}
     </div>

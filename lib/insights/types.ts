@@ -80,6 +80,25 @@ export type InsightBlock =
   | {
       /** Dec 2026 promotional pricing table with maintainable expiration. */
       type: "visibilityPricing";
+    }
+  | {
+      /** Responsive POS connectivity workflow diagram (no chart library). */
+      type: "posWorkflow";
+      customerLabel: string;
+      systemLabel: string;
+      modules: [string, string, string, string];
+      caption: string;
+    }
+  | {
+      /** Illustrative POS implementation levels (not commercial packages). */
+      type: "posGrowthLevels";
+      heading: string;
+      disclaimer: string;
+      levels: {
+        title: string;
+        audience: string;
+        features: string[];
+      }[];
     };
 
 export type InsightFaq = { question: string; answer: string };

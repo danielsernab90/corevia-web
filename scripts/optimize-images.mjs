@@ -207,6 +207,24 @@ const MANUAL_JOBS = [
     source:
       "public/images/insights/landing-page-vs-professional-website/006-professional-website-example.webp",
   },
+  {
+    id: "insights-pos-featured",
+    strategy: "direct",
+    source:
+      "public/images/insights/pos-systems-for-small-businesses/007-pos-system-small-business.webp",
+  },
+  {
+    id: "insights-pos-restaurant",
+    strategy: "direct",
+    source:
+      "public/images/insights/pos-systems-for-small-businesses/007-restaurant-pos-order-management.webp",
+  },
+  {
+    id: "insights-pos-analytics",
+    strategy: "direct",
+    source:
+      "public/images/insights/pos-systems-for-small-businesses/007-pos-sales-analytics-dashboard.webp",
+  },
 
   // Heroes / consultation (oversized PNG masters)
   {
@@ -514,6 +532,11 @@ const MANUAL_JOBS = [
     strategy: "preserve",
     source:
       "public/images/insights/landing-page-vs-professional-website/og.jpg",
+  },
+  {
+    id: "preserve-insights-og-pos",
+    strategy: "preserve",
+    source: "public/images/insights/pos-systems-for-small-businesses/og.jpg",
   },
   {
     id: "preserve-cinematic-poster-en",

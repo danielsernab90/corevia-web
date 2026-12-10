@@ -531,7 +531,7 @@ test("third article: metadata, category, assessment, FAQ and figures", () => {
   assert.deepEqual(getRelatedArticles(third).map((a) => a.id), [
     "website-cost-colombia-2026",
     "business-processes-automate-ai-2026",
-    "inventory-management-software-small-businesses",
+    "pos-systems-for-small-businesses",
   ]);
   assert.equal(
     messages.en.Insights.categories.businessSoftware,
@@ -539,7 +539,7 @@ test("third article: metadata, category, assessment, FAQ and figures", () => {
   );
   assert.equal(
     messages.es.Insights.categories.businessSoftware,
-    "Software a la Medida"
+    "Desarrollo de Software a Medida"
   );
 
   for (const locale of ["es", "en"]) {
@@ -646,6 +646,7 @@ test("fourth article: metadata, category, calculator, FAQ, tables and figures", 
   assert.deepEqual(getRelatedArticles(fourth).map((a) => a.id), [
     "business-processes-automate-ai-2026",
     "excel-vs-custom-software",
+    "pos-systems-for-small-businesses",
   ]);
 
   for (const locale of ["es", "en"]) {
@@ -1025,12 +1026,93 @@ test("sixth article: metadata, category, figures, tables, FAQ and links", () => 
   assert.doesNotMatch(enText, /promotional pricing|December promo/i);
 });
 
-test("sixth article is newest published webDevelopment card after featured", () => {
+test("sixth article remains published in webDevelopment with Article 007 newer", () => {
   const published = getPublishedArticles();
   assert.ok(published.some((a) => a.id === "landing-page-vs-professional-website"));
-  assert.equal(published.length, 6);
-  const newest = [...published].sort((a, b) =>
-    b.publishedAt.localeCompare(a.publishedAt)
-  )[0];
-  assert.equal(newest.id, "landing-page-vs-professional-website");
+  assert.ok(published.length >= 6);
+  assert.equal(published[0].id, "pos-systems-for-small-businesses");
+});
+
+/* ---------------------------------------------------------- article 007 */
+
+const seventh = articles.find((a) => a.id === "pos-systems-for-small-businesses");
+
+test("seventh article: POS metadata, components, figures, tables and FAQ", () => {
+  assert.ok(seventh);
+  assert.equal(seventh.status, "published");
+  assert.equal(seventh.featured, false);
+  assert.equal(seventh.category, "businessSoftware");
+  assert.equal(seventh.author, "corevia");
+  assert.equal(seventh.publishedAt, "2026-12-09");
+  assert.equal(seventh.faqSchema, false);
+  assert.equal(seventh.locales.es.slug, "sistemas-pos-para-pequenos-negocios");
+  assert.equal(seventh.locales.en.slug, "pos-systems-for-small-businesses");
+  assert.equal(getFeaturedArticle()?.id, "website-cost-colombia-2026");
+  assert.equal(
+    messages.es.Insights.categories.businessSoftware,
+    "Desarrollo de Software a Medida"
+  );
+  assert.equal(
+    messages.en.Insights.categories.businessSoftware,
+    "Custom Software Development"
+  );
+
+  for (const locale of ["es", "en"]) {
+    const c = seventh.locales[locale];
+    assert.equal(c.faq.length, 12);
+    assert.ok(c.imageDisclosure);
+    assert.ok(c.cta?.button);
+    assert.ok(c.seoTitle.length <= 60);
+    assert.ok(c.metaDescription.length >= 90 && c.metaDescription.length <= 160);
+
+    const h2 = c.body.filter((b) => b.type === "h2");
+    assert.equal(h2.length, 15);
+    assert.equal(c.closingBody.filter((b) => b.type === "h2").length, 1);
+    assert.ok(c.body.some((b) => b.type === "posWorkflow"));
+    assert.ok(c.body.some((b) => b.type === "posGrowthLevels"));
+
+    const figures = c.body.filter((b) => b.type === "figure");
+    assert.equal(figures.length, 2);
+    for (const figure of figures) {
+      const path = join(root, "public", figure.src);
+      assert.ok(existsSync(path), `missing figure ${figure.src}`);
+      assert.ok(statSync(path).size < 300_000);
+    }
+
+    const tables = c.body.filter((b) => b.type === "table");
+    assert.equal(tables.length, 3);
+
+    const growth = c.body.find((b) => b.type === "posGrowthLevels");
+    assert.equal(growth.levels.length, 3);
+    const growthText = JSON.stringify(growth);
+    assert.doesNotMatch(growthText, /\$|COP|USD|precio|price/i);
+  }
+
+  const featuredPath = join(root, "public", seventh.image.src);
+  const ogPath = join(root, "public", seventh.image.ogSrc);
+  assert.ok(existsSync(featuredPath));
+  assert.ok(existsSync(ogPath));
+
+  const esBlob = JSON.stringify(seventh.locales.es.body);
+  assert.match(esBlob, /Gestionar un negocio implica/);
+  assert.match(esBlob, /dian\.gov\.co/);
+  assert.match(esBlob, /siigo\.com/);
+  assert.match(esBlob, /software-inventarios-pequenas-empresas/);
+  assert.match(esBlob, /excel-vs-software-a-la-medida/);
+  assert.match(esBlob, /landing-page-vs-pagina-web-profesional/);
+  assert.doesNotMatch(esBlob, /\$299|199\.000|399\.000|promo/i);
+
+  const enBlob = JSON.stringify(seventh.locales.en.body);
+  assert.match(enBlob, /Running a business involves/);
+  assert.match(enBlob, /dian\.gov\.co/);
+  assert.match(enBlob, /inventory-management-software-small-businesses/);
+  assert.match(enBlob, /excel-vs-custom-software/);
+  assert.match(enBlob, /landing-page-vs-professional-website/);
+});
+
+test("seventh article is newest published card", () => {
+  const published = getPublishedArticles();
+  assert.equal(published[0].id, "pos-systems-for-small-businesses");
+  assert.equal(published.length, 7);
+  assert.ok(published.some((a) => a.id === "landing-page-vs-professional-website"));
 });

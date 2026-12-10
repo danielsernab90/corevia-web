@@ -21,11 +21,13 @@ export function selectPublished(
 ): InsightArticle[] {
   return list
     .filter((article) => article.status === "published")
-    .sort((a, b) =>
-      a.publishedAt === b.publishedAt
-        ? a.id.localeCompare(b.id)
-        : b.publishedAt.localeCompare(a.publishedAt)
-    );
+    .sort((a, b) => {
+      if (a.publishedAt !== b.publishedAt) {
+        return b.publishedAt.localeCompare(a.publishedAt);
+      }
+      // Same calendar day: later registry order counts as newer.
+      return list.indexOf(b) - list.indexOf(a);
+    });
 }
 
 export function getPublishedArticles(): InsightArticle[] {

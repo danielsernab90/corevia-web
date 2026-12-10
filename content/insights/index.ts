@@ -4,6 +4,7 @@ import { excelVsCustomSoftware } from "./excel-vs-custom-software.ts";
 import { howToGetYourBusinessOnGoogleAndGoogleMaps } from "./how-to-get-your-business-on-google-and-google-maps.ts";
 import { inventoryManagementSoftwareSmallBusinesses } from "./inventory-management-software-small-businesses.ts";
 import { landingPageVsProfessionalWebsite } from "./landing-page-vs-professional-website.ts";
+import { posSystemsForSmallBusinesses } from "./pos-systems-for-small-businesses.ts";
 import { websiteCostColombia2026 } from "./website-cost-colombia-2026.ts";
 
 /**
@@ -18,4 +19,5 @@ export const articles: InsightArticle[] = [
   inventoryManagementSoftwareSmallBusinesses,
   howToGetYourBusinessOnGoogleAndGoogleMaps,
   landingPageVsProfessionalWebsite,
+  posSystemsForSmallBusinesses,
 ];
