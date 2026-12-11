@@ -67,13 +67,16 @@ test("Google reviews UI copy is localized in EN and ES", () => {
   const es = JSON.parse(read("messages/es.json")).Home.googleReviews;
 
   assert.equal(en.eyebrow, "Reviews & Experiences");
-  assert.equal(en.title, "Trust is built on results.");
+  assert.equal(en.title, "Trust is built on <accent>results.</accent>");
   assert.equal(en.leaveReview, "Leave Us a Review");
   assert.equal(en.viewAll, "View All Google Reviews");
   assert.equal(en.translatedLabel, "Translated from Spanish");
 
   assert.equal(es.eyebrow, "Opiniones y Experiencias");
-  assert.equal(es.title, "La confianza se construye con resultados.");
+  assert.equal(
+    es.title,
+    "La confianza se construye con <accent>resultados.</accent>"
+  );
   assert.equal(es.leaveReview, "Déjanos tu opinión");
   assert.equal(es.viewAll, "Ver todas las reseñas en Google");
   assert.equal(es.translatedLabel, "Traducido del inglés");
@@ -87,4 +90,14 @@ test("Google reviews section avoids AggregateRating schema and paid APIs", () =>
   assert.match(component, /GOOGLE_BUSINESS_PROFILE_URL/);
   assert.match(component, /rel="noopener noreferrer"/);
   assert.match(component, /target="_blank"/);
+});
+
+test("Google reviews heading is centered with theme-aware accent italics", () => {
+  const component = read("components/sections/home/home-google-reviews.tsx");
+  assert.match(component, /align="center"/);
+  assert.match(component, /t\.rich\("title"/);
+  assert.match(
+    component,
+    /italic text-primary dark:text-white/
+  );
 });

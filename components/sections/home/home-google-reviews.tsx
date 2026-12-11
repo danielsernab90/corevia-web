@@ -337,9 +337,16 @@ export function HomeGoogleReviews() {
             <Heading
               id="home-google-reviews-heading"
               size="h2"
+              align="center"
               className="mt-3 font-display tracking-tight"
             >
-              {t("title")}
+              {t.rich("title", {
+                accent: (chunks) => (
+                  <em className="italic text-primary dark:text-white">
+                    {chunks}
+                  </em>
+                ),
+              })}
             </Heading>
             <p className="mt-3 inline-flex items-center justify-center gap-1.5 font-sans text-xs font-medium tracking-wide text-muted-foreground uppercase">
               <GoogleMark />
