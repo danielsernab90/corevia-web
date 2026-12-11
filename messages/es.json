@@ -414,6 +414,24 @@
       "asideTitle": "Responsabilidad directa",
       "asideBody": "Cada proyecto recibe atención enfocada de principio a fin. Te mantienes en contacto con quienes construyen tu software — el mismo compromiso desde la primera conversación hasta la entrega."
     },
+    "googleReviews": {
+      "eyebrow": "Opiniones y Experiencias",
+      "title": "La confianza se construye con resultados.",
+      "googleAttribution": "Reseña de Google",
+      "expand": "Leer más",
+      "collapse": "Leer menos",
+      "viewOriginal": "Ver original",
+      "viewTranslation": "Ver traducción",
+      "translatedLabel": "Traducido del inglés",
+      "leaveReview": "Déjanos tu opinión",
+      "viewAll": "Ver todas las reseñas en Google",
+      "opensInNewTab": "(se abre en una pestaña nueva)",
+      "ratingLabel": "{rating} de 5 estrellas de {name}",
+      "carouselLabel": "Reseñas de Google",
+      "previous": "Reseña anterior",
+      "next": "Reseña siguiente",
+      "carouselStatus": "{current} de {total}"
+    },
     "finalCta": {
       "title": "Construyamos algo que funcione para tu negocio.",
       "description": "Cuéntanos qué quieres resolver — te ayudamos a explorar qué es posible para tus operaciones, clientes y crecimiento.",

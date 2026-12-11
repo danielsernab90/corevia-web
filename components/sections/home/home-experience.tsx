@@ -1,6 +1,7 @@
 import { HomeCredibility } from "@/components/sections/home/home-credibility";
 import { HomeFinalCta } from "@/components/sections/home/home-final-cta";
 import { HomeFlagship } from "@/components/sections/home/home-flagship";
+import { HomeGoogleReviews } from "@/components/sections/home/home-google-reviews";
 import { HomeHero } from "@/components/sections/home/home-hero";
 import { HomeOutcomes } from "@/components/sections/home/home-outcomes";
 import { HomeProcess } from "@/components/sections/home/home-process";
@@ -19,6 +20,7 @@ export function HomeExperience() {
       <HomeSolutions />
       <HomeProcess />
       <HomeCredibility />
+      <HomeGoogleReviews />
       <HomeFinalCta />
     </>
   );

@@ -414,6 +414,24 @@
       "asideTitle": "Direct accountability",
       "asideBody": "Every project gets focused attention from start to finish. You stay in touch with the people building your software — the same commitment from first conversation through delivery."
     },
+    "googleReviews": {
+      "eyebrow": "Reviews & Experiences",
+      "title": "Trust is built on results.",
+      "googleAttribution": "Google Review",
+      "expand": "Read more",
+      "collapse": "Read less",
+      "viewOriginal": "View original",
+      "viewTranslation": "View translation",
+      "translatedLabel": "Translated from Spanish",
+      "leaveReview": "Leave Us a Review",
+      "viewAll": "View All Google Reviews",
+      "opensInNewTab": "(opens in a new tab)",
+      "ratingLabel": "{rating} out of 5 stars from {name}",
+      "carouselLabel": "Google reviews",
+      "previous": "Previous review",
+      "next": "Next review",
+      "carouselStatus": "{current} of {total}"
+    },
     "finalCta": {
       "title": "Let's Build Something That Works for Your Business.",
       "description": "Tell us what you're trying to solve — we'll help you explore what's possible for your operations, customers, and growth.",
