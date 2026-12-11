@@ -1,7 +1,7 @@
 {
   "projectId": "cgs-operations-hub",
   "cover": "cgs-operations-project-management.webp",
-  "liveUrl": "https://cgs-operations.vercel.app",
+  "liveUrl": "https://cgs-operations-demo.vercel.app",
   "images": [
     {
       "file": "cgs-operations-project-management.webp",

@@ -599,7 +599,7 @@
         }
       ],
       "demo": {
-        "url": "https://cgs-operations.vercel.app",
+        "url": "https://cgs-operations-demo.vercel.app",
         "status": "interactive-fictional-demo",
         "statusLabel": {
           "en": "Functional demonstration",

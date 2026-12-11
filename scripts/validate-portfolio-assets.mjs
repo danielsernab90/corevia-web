@@ -145,7 +145,7 @@ if (!cgs) {
   if (JSON.stringify(cgs.categoryTags) !== JSON.stringify(["software"])) {
     errors.push("cgs-operations-hub must be tagged software only");
   }
-  if (cgs.demo.url !== "https://cgs-operations.vercel.app") {
+  if (cgs.demo.url !== "https://cgs-operations-demo.vercel.app") {
     errors.push(`cgs-operations-hub demo URL is ${cgs.demo.url}`);
   }
   if (cgs.name.en !== "CGS Operations Hub" || cgs.name.es !== "CGS Operations Hub") {
