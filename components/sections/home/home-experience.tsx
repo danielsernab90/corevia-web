@@ -6,11 +6,13 @@ import { HomeOutcomes } from "@/components/sections/home/home-outcomes";
 import { HomeProcess } from "@/components/sections/home/home-process";
 import { HomeProjectGrid } from "@/components/sections/home/home-project-grid";
 import { HomeSolutions } from "@/components/sections/home/home-solutions";
+import { ServicesMarquee } from "@/components/sections/home/services-marquee";
 
 export function HomeExperience() {
   return (
     <>
       <HomeHero />
+      <ServicesMarquee />
       <HomeOutcomes />
       <HomeFlagship />
       <HomeProjectGrid />

@@ -251,6 +251,28 @@
       "secondaryCta": "Explore Our Work",
       "whatsappCta": "Chat on WhatsApp"
     },
+    "servicesMarquee": {
+      "ariaLabel": "CoreVia services",
+      "pause": "Pause services banner",
+      "resume": "Resume services banner",
+      "items": [
+        "Web Development",
+        "Custom Software",
+        "Artificial Intelligence",
+        "Process Automation",
+        "App Development",
+        "Digital Marketing",
+        "SEO",
+        "Google & Google Maps",
+        "E-Commerce",
+        "System Integrations",
+        "Digital Platforms",
+        "Data Analytics",
+        "UX/UI Design",
+        "Digital Transformation",
+        "Business Solutions"
+      ]
+    },
     "outcomes": {
       "eyebrow": "Business Outcomes",
       "title": "Technology that makes the work <accent>easier.</accent>",

@@ -437,6 +437,34 @@
   }
 }
 
+/* Homepage services marquee — continuous LTR scroll (content moves left → right). */
+@keyframes services-marquee-ltr {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-services-marquee {
+  animation: services-marquee-ltr var(--services-marquee-duration, 48s) linear infinite;
+  will-change: transform;
+}
+
+.services-marquee[data-paused="true"] .animate-services-marquee,
+.services-marquee:hover .animate-services-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-services-marquee {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

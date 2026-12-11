@@ -251,6 +251,28 @@
       "secondaryCta": "Explorar Nuestro Trabajo",
       "whatsappCta": "Chatear por WhatsApp"
     },
+    "servicesMarquee": {
+      "ariaLabel": "Servicios de CoreVia",
+      "pause": "Pausar banner de servicios",
+      "resume": "Reanudar banner de servicios",
+      "items": [
+        "Desarrollo Web",
+        "Software a Medida",
+        "Inteligencia Artificial",
+        "Automatización de Procesos",
+        "Desarrollo de Aplicaciones",
+        "Marketing Digital",
+        "Posicionamiento SEO",
+        "Google y Google Maps",
+        "Comercio Electrónico",
+        "Integraciones de Sistemas",
+        "Plataformas Digitales",
+        "Análisis de Datos",
+        "Diseño UX/UI",
+        "Transformación Digital",
+        "Soluciones Empresariales"
+      ]
+    },
     "outcomes": {
       "eyebrow": "Resultados de Negocio",
       "title": "Tecnología que hace el trabajo más <accent>fácil.</accent>",
